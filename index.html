@@ -2154,6 +2154,12 @@ body.pc .ncard2:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(30,
 body.pc .ncard2.pc-on{outline:2.5px solid #2D7BEF;outline-offset:1px}
 body.pc.ne-open{overflow:auto}
 body.pc .note-editor{left:auto;right:24px;top:var(--pcEdTop,24px);bottom:24px;width:390px;z-index:30;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(11,58,92,.28)}
+/* MyWorld_1.65 : note en grand sur PC (bouton dans la barre de la note, Échap ou clic à côté = retour au panneau) */
+.pc-big-btn{display:none!important}
+body.pc .pc-big-btn{display:grid!important}
+body.pc.pc-big .note-editor{left:max(24px,calc(50% - 480px));right:max(24px,calc(50% - 480px));width:auto;top:24px!important;bottom:24px;z-index:61;box-shadow:0 24px 70px rgba(5,15,30,.45)}
+#pcVeil{position:fixed;inset:0;z-index:60;background:rgba(8,18,32,.5);cursor:zoom-out;animation:pcVeilIn .2s ease-out}
+@keyframes pcVeilIn{from{opacity:0}to{opacity:1}}
 body.pc .sheet-wrap,body.pc .add-wrap{align-items:center}
 body.pc .sheet{border-radius:22px;max-height:84vh}
 body.pc .add-sheet{border-radius:28px}
@@ -3055,10 +3061,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.64";
+var APP_VERSION = "MyWorld_1.65";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.65", "d": "2026-12-02", "t": "Ordinateur : note en grand", "l": ["Sur ordinateur, le bouton flèches en haut de la note ouverte l'agrandit au milieu de l'écran.", "Échap, un clic à côté ou le même bouton la remet sur le côté."]},
   {"v": "1.64", "d": "2026-12-02", "t": "Ordinateur : ciel épuré", "l": ["Sur ordinateur, le ciel n'affiche plus de texte et la météo est en haut à droite, à côté des réglages.", "Le bouton Accueil disparaît : un clic sur « My World » ramène à l'accueil."]},
   {"v": "1.63", "d": "2026-12-01", "t": "My World sur ordinateur", "l": ["Sur un écran d'ordinateur, My World s'affiche en grand : le ciel en haut avec le menu, ta journée à gauche, tes notes en grille et la note ouverte à droite.", "C'est la même appli et les mêmes données que sur ton téléphone : tout est synchronisé.", "Raccourcis : Ctrl K pour chercher une note, Échap pour la fermer."]},
   {"v": "1.62", "d": "2026-12-01", "t": "Accueil : le mois dans la semaine", "l": ["La date en haut à gauche de l'accueil a disparu.", "Le bloc de la semaine affiche le mois que tu regardes, et il change quand tu fais glisser les semaines."]},
@@ -4917,6 +4924,22 @@ function pcEdTop(){
   document.body.style.setProperty("--pcEdTop", Math.max(16, Math.round(b)) + "px");
 }
 window.addEventListener("scroll", function(){ if (NE) pcEdTop(); }, {passive:true});
+var PC_BIG_IC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+var PC_SMALL_IC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
+/* MyWorld_1.65 : agrandir / réduire la note ouverte (PC) */
+function pcBig(on){
+  var el = document.getElementById("noteEd"), b = document.body;
+  if (on === undefined) on = !b.classList.contains("pc-big");
+  if (!el || !b.classList.contains("pc")) on = false;
+  b.classList.toggle("pc-big", on);
+  var v = document.getElementById("pcVeil");
+  if (on && !v){ v = document.createElement("div"); v.id = "pcVeil"; v.setAttribute("data-act", "pc-big"); v.setAttribute("aria-hidden", "true"); document.body.appendChild(v); }
+  if (!on && v) v.remove();
+  var bt = el && el.querySelector(".pc-big-btn");
+  if (bt){ bt.setAttribute("aria-pressed", String(on)); bt.setAttribute("aria-label", on ? "Réduire la note" : "Agrandir la note"); bt.innerHTML = on ? PC_SMALL_IC : PC_BIG_IC; }
+  if (el && el.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) el.animate([{opacity:.6, transform:"scale(.97)"}, {opacity:1, transform:"none"}], {duration:180, easing:"cubic-bezier(.2,0,0,1)"});
+  if (!on) pcEdTop();
+}
 function pcMark(id){
   document.querySelectorAll(".ncard2.pc-on").forEach(function(c){ c.classList.remove("pc-on"); });
   if (id) document.querySelectorAll(".ncard2").forEach(function(c){ if (c.dataset.id === id) c.classList.add("pc-on"); });
@@ -4932,7 +4955,7 @@ document.addEventListener("keydown", function(e){
   }
   if (e.key === "Escape"){
     var m = document.getElementById("pcMenu"); if (m && !m.hidden){ e.preventDefault(); pcMenuClose(); return; }
-    if (NE && !document.querySelector(".sheet-wrap") && document.getElementById("addRoot").hidden){ var pop = document.getElementById("nePop"); if (pop && !pop.hidden) return; e.preventDefault(); neBack(); }
+    if (NE && !document.querySelector(".sheet-wrap") && document.getElementById("addRoot").hidden){ var pop = document.getElementById("nePop"); if (pop && !pop.hidden) return; e.preventDefault(); if (document.body.classList.contains("pc-big")) pcBig(false); else neBack(); }
   }
 });
 if (PC_MQ){ var pcChange = function(){ try { if (S.view){ render(); if (NE) pcEdTop(); } } catch(e){} };
@@ -7803,7 +7826,7 @@ function openNote(id, preset, from){
   var bg = noteBg(n.bg), pr = notePrefs();
   var el = document.createElement("div"); el.id = "noteEd"; el.className = "note-editor bg-" + bg.id + (bg.dark ? " dark" : ""); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Note");
   el.style.cssText = noteBgStyle(bg.id) + "--nfs:" + ({petite:15, moyenne:17, grande:19})[pr.size] + "px";
-  el.innerHTML = '<div class="ne-top"><button type="button" class="ne-ic" data-act="ne-back" aria-label="Retour">' + ICON.back + '</button><span style="flex:1"></span><button type="button" class="ne-ic" data-act="ne-undo" aria-label="Annuler">' + ICON.undo + '</button><button type="button" class="ne-ic" data-act="ne-redo" aria-label="Rétablir">' + ICON.redo + '</button><button type="button" class="ne-ic" data-act="ne-bg" aria-label="Fond de la note">' + ICON.palette + '</button><button type="button" class="ne-ic" data-act="ne-menu" aria-label="Plus d\'options" aria-haspopup="menu" aria-expanded="false">' + ICON.more + '</button></div>'
+  el.innerHTML = '<div class="ne-top"><button type="button" class="ne-ic" data-act="ne-back" aria-label="Retour">' + ICON.back + '</button><span style="flex:1"></span><button type="button" class="ne-ic pc-big-btn" data-act="pc-big" aria-label="Agrandir la note" aria-pressed="false">' + PC_BIG_IC + '</button><button type="button" class="ne-ic" data-act="ne-undo" aria-label="Annuler">' + ICON.undo + '</button><button type="button" class="ne-ic" data-act="ne-redo" aria-label="Rétablir">' + ICON.redo + '</button><button type="button" class="ne-ic" data-act="ne-bg" aria-label="Fond de la note">' + ICON.palette + '</button><button type="button" class="ne-ic" data-act="ne-menu" aria-label="Plus d\'options" aria-haspopup="menu" aria-expanded="false">' + ICON.more + '</button></div>'
     + '<div class="ne-scroll"><input class="ne-title" id="neTitle" type="text" placeholder="Titre" value="' + h(n.title) + '" maxlength="120" aria-label="Titre"><p class="ne-meta"><span id="neDate"></span><span class="ne-sep"></span><span id="neCount"></span><button type="button" class="ne-folder" data-act="ne-folder" id="neFolder"></button></p>'
     + '<div class="ne-body" id="neBody" contenteditable="true" data-ph="Commence à écrire…" aria-label="Contenu de la note">' + cleanHTML(n.html) + '</div></div>'
     + '<div class="ne-bar" id="neBar"><div class="nb-stage"><div class="nb-row nb-base"><button type="button" class="ne-ic" data-act="ne-rec" aria-label="Note vocale">' + ICON.wave + '</button><button type="button" class="ne-ic" data-act="ne-img" aria-label="Ajouter une photo">' + ICON.image + '</button><button type="button" class="ne-ic" data-act="ne-draw" aria-label="Dessiner">' + ICON.draw + '</button><button type="button" class="ne-ic" data-act="ne-todo" aria-label="Liste à cocher">' + ICON.check + '</button><button type="button" class="ne-ic nb-cp" data-act="ne-copy" aria-label="Texte à copier">' + ICON.copy + '</button></div>'
@@ -8121,7 +8144,7 @@ function closeNote(skipHistory, noAnim){
   if (el){ el.id = ""; if (document.activeElement && el.contains(document.activeElement)) document.activeElement.blur();
     if (noAnim) el.remove(); else if (pcOn()) el.animate([{opacity:1, transform:"none"}, {opacity:0, transform:"translateX(24px)"}], {duration:160, easing:"ease-in"}).onfinish = function(){ el.remove(); }; else neAnimClose(el, nid, function(){ el.remove(); }); }
   document.body.classList.remove("ne-open");
-  NE = null; S.fwFi = null; pcMark(null);
+  NE = null; S.fwFi = null; pcMark(null); document.body.classList.remove("pc-big"); var pcv = document.getElementById("pcVeil"); if (pcv) pcv.remove();
   if (!skipHistory && history.state && history.state.ne) history.back();
 }
 function neBack(){ if (history.state && history.state.ne) history.back(); else closeNote(true); }
@@ -8498,6 +8521,7 @@ document.addEventListener("click", function(e){
   if (act === "pc-more"){ pcMore(b); return; }   /* MyWorld_1.63 : version PC */
   if (act === "pc-go"){ pcMenuClose(); if (b.dataset.app === "reglages") S.regOpen = ""; location.hash = b.dataset.app; return; }
   if (act === "pc-add"){ addOpen("text"); return; }
+  if (act === "pc-big"){ pcBig(); return; }
   if (act === "tm-open"){ var tmx = TM.list.find(function(z){ return z.id === b.dataset.id; }); if (!tmx) return; var tme = new Date(tmx.end);
     openSheet(tmName(tmx), '<div class="tm-end"><p class="tm-end-n" id="tmLeft">' + tmFmt(tmx.end - Date.now()) + '</p><p class="tm-end-d">' + durLbl(tmx.sec) + ' · fin à ' + tme.getHours() + ' h ' + pad(tme.getMinutes()) + '</p><div class="tm-end-act"><button type="button" class="btn light rg-danger" data-act="tm-stop" data-id="' + tmx.id + '">Arrêter</button><button type="button" class="btn green" data-act="tm-ok">Continuer</button></div></div>');
     var tmi = setInterval(function(){ var el = document.getElementById("tmLeft"), z = TM.list.find(function(q){ return q.id === tmx.id; }); if (!el || !z){ clearInterval(tmi); return; } el.textContent = tmFmt(z.end - Date.now()); }, 250); return; }
