@@ -2978,10 +2978,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.58";
+var APP_VERSION = "MyWorld_1.59";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.59", "d": "2026-12-01", "t": "Dictée : le mot déclencheur", "l": ["« Nouveau rendez-vous le 5 décembre avec Will » remplit le 5 décembre et le quoi « Rdv avec Will » (plus « Nouveau rendez-vous »). Pareil pour « nouveau rappel », « crée un rendez-vous », « nouvel anniversaire »…", "Quand la dictée coupe « rendez-vous » en « rendez », c'est quand même compris."]},
   {"v": "1.58", "d": "2026-12-01", "t": "Rappels : une seule liste", "l": ["« À faire » et rappels ne font plus qu'une page Rappels : en retard, à venir (avec tes rendez-vous et anniversaires des 30 prochains jours) et sans date. Plus d'onglets.", "Un seul formulaire Rappel ou Anniversaire : le + de la page, le nouveau + du mois sur le jour choisi, et l'écran « Je n'ai pas bien compris », bien plus simple.", "Cocher un rappel ne donne plus d'XP."]},
   {"v": "1.57", "d": "2026-12-01", "t": "Import des vidéos WhatsApp", "l": ["Vidéos › Ajouter › « Importer une discussion WhatsApp » : choisis l'export (.txt) du groupe et la date de départ, toutes les vidéos arrivent dans « À voir » avec le bon prénom.", "Les titres et vignettes se remplissent petit à petit, en commençant par les plus anciennes (l'ordre de la soirée)."]},
   {"v": "1.56", "d": "2026-11-24", "t": "Vidéos Facebook qui ne se lisent pas", "l": ["Quand Facebook ne laisse pas lire une vidéo hors de son appli (souvent parce qu'elle n'est pas publique), la soirée affiche « Ouvrir dans Facebook » au lieu d'un écran noir.", "« Essayer quand même » lance le lecteur si tu veux vérifier. Pareil dans « Nos vidéos » d'Alessia."]},
@@ -5254,8 +5255,16 @@ function relRewrite(text){
   }
   return text;
 }
+/* MyWorld_1.59 : « nouveau rendez-vous … », « crée un rappel … », « ajoute un nouvel anniversaire … » : le déclencheur n'est pas le « quoi ».
+   La dictée coupe parfois « rendez-vous » en « rendez ». */
+function trigFix(text){
+  var t = String(text || ""), m = t.match(/^\s*((?:cr[ée]{1,2}(?:r|s|z)?|ajoute(?:r|s|z)?|mets?|mettre|programme(?:r|s|z)?|planifie(?:r|s|z)?|note(?:r|s|z)?|prends?|prendre|fixe(?:r|s|z)?)(?:[\s-]+(?:moi|nous))?\s+)?((?:un|une)\s+)?((?:nouve(?:au|l|lle))\s+)?(?=(?:rdv|rendez|rappel|anniv|note|[àa] faire)(?![a-zà-ÿ]))/i);
+  if (m && (m[1] || m[3]) && m[0].length) t = t.slice(m[0].length);
+  return t.replace(/^\s*rendez(?![\s-]*vous)(?![a-zà-ÿ])/i, "rendez-vous");
+}
 function localParse(text){
   var co0 = parseCourses(text); if (co0) return co0;
+  text = trigFix(text);
   text = relRewrite(text);
   text = wordsToDigits(text);
   /* titres de notes gardés comme mots-clés : « films à voir Dune » → ajoute Dune à la note */
@@ -5381,10 +5390,13 @@ function splitStructure(raw){
   var core = x.replace(/\s+/g, " ").replace(/^[\s,.;:-]+|[\s,.;:-]+$/g, "").replace(/\s+(à|a|au|avec|et|de|pour|chez)$/i, "").trim();
   var core2 = core.replace(/^(rendez-vous|rdv|rencard)\s+(pour\s+|afin d[e']\s*)?(?=(aller\s+)?\S+(er|ir|re)\b)/i, "").replace(/^(pour\s+)?aller\s+(?=\S+(er|ir|re)\b)/i, "").trim();
   if (core2 && core2 !== core && core2.split(/\s+/).length >= 1) core = core2;
+  /* 1.59 : « rendez-vous le 5 décembre avec Will » : pas de quoi, juste les personnes → « Rdv avec Will » */
+  if (/^chez\s/i.test(core)) core = "Rdv " + core.charAt(0).toLowerCase() + core.slice(1);
+  if (!core || /^(rendez-vous|rdv|rencard)$/i.test(core)){ if (people.length) return {core:"Rdv avec " + joinEt(people), people:people, place:place, placeRaw:placeRaw}; if (place) core = "Rdv"; }
   return {core: rewriteCore(cap(core || raw)), people:people, place:place, placeRaw:placeRaw};
 }
 function eventTitle(f){
-  var ppl = f.people && f.people.length ? " (" + f.people.join(" + ") + ")" : "";
+  var cn = normS(f.core || ""), ppl = f.people && f.people.length && !f.people.every(function(p){ return cn.indexOf(normS(p)) >= 0; }) ? " (" + f.people.join(" + ") + ")" : "";
   return [(f.core || "") + ppl, f.place || "", f.time ? fmtTime(f.time) : ""].filter(function(v){ return v && v.trim(); }).join(" - ");
 }
 
@@ -5436,7 +5448,7 @@ function guessCatPlain(F){ return guessCat(F.core, F.place, splitPeople(F.people
 /* « Repas crêpes avec Alex et Sindija » + Avec = Alex, Sindija → « Repas crêpes » */
 function stripWithFromCore(core, ppl){
   if (!ppl.length) return core;
-  var m = core.match(/^(.*\S)\s+avec\s+(.+)$/i); if (!m) return core;
+  var m = core.match(/^(.*\S)\s+avec\s+(.+)$/i); if (!m || /^(rdv|rendez-vous|rencard)$/i.test(m[1].trim())) return core;   /* 1.59 : « Rdv avec Will » reste entier */
   var names = m[2].split(/\s*(?:,|\s+et\s+|&|\+)\s*/).map(normS).filter(Boolean), have = ppl.map(normS);
   return names.length && names.every(function(n){ return have.indexOf(n) >= 0; }) ? m[1].replace(/[\s,]+$/, "") : core;
 }
@@ -5862,6 +5874,14 @@ function wfSwitch(F0, k, text){
   var F = Object.assign({}, F0), kind = WF_ACTS[k].kind;
   if (F.kind === kind) return F;
   if (!F.core || F0.kind === "courses" || F0.kind === "note-add" || F0.kind === "note") F.core = cap(stripPolite(String(text).trim()).replace(/[.!?]+$/, ""));
+  /* 1.59 : le formulaire Rappel n'a pas de champs « Avec » / « Où » : ils rejoignent le quoi (« Rdv avec Will ») */
+  if (kind === "rappel" && F0.kind === "event"){
+    var ppl0 = splitPeople(F.people), cn0 = normS(F.core || "");
+    var miss = ppl0.filter(function(p){ return cn0.indexOf(normS(p)) < 0; });
+    if (miss.length) F.core = (F.core ? F.core + " avec " : "Rdv avec ") + joinEt(miss);
+    if ((F.place || "").trim() && cn0.indexOf(normS(F.place)) < 0) F.core += /^chez\s/i.test(F.place) ? " chez " + F.place.replace(/^chez\s+/i, "") : " à " + F.place;
+    F.people = ""; F.place = "";
+  }
   F.kind = kind;
   if ((kind === "event" || kind === "birthday" || kind === "todo") && !F.date) F.date = iso(today());
   if (kind === "todo") F.later = false;
@@ -6164,7 +6184,7 @@ function phActLbl(a){
   return l + (x ? " · " + x : "");
 }
 /* ---------- MyWorld_1.43 : « Apprends à ton App » (entraînement de la voix, piste C + karaoké de B) ---------- */
-var VX_VER = "1.54";
+var VX_VER = "1.59";
 /* Phrases d'entraînement : à enrichir à chaque nouvelle fonction (v = version qui les ajoute → badge « Nouveau ») */
 var VX_CAT = [
   {id:"kw-afaire1", g:"kw", t:"À faire : rappeler le garage"},
@@ -6200,6 +6220,8 @@ var VX_CAT = [
   {id:"op-anniv", g:"open", t:"Ouvre les anniversaires", v:"1.48"},
   {id:"kw-anniv2", g:"kw", t:"Anniv de Camille le 3 décembre", v:"1.48"},
   {id:"op-videos", g:"open", t:"Ouvre les vidéos", v:"1.54"},
+  {id:"kw-nrdv159", g:"kw", t:"Nouveau rendez-vous le 5 décembre avec Will", v:"1.59"},
+  {id:"kw-nrap159", g:"kw", t:"Nouveau rappel demain acheter du pain", v:"1.59"},
   {id:"kw-films1", g:"kw", t:"Ajoute Interstellar à mes films", v:"1.51"},
   {id:"op-films", g:"open", t:"Ouvre mes films", v:"1.51"}
 ].map(function(x){ x.v = x.v || "1.43"; return x; });
