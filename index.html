@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<!-- MyWorld_1.66 : le code de connexion et de données (Firebase) est demandé tout de suite, en parallèle de la lecture de la page.
+     À garder en phase avec les imports de app-firebase.js (version 10.12.2). -->
+<link rel="modulepreload" href="app-firebase.js">
+<link rel="modulepreload" href="firebase-config.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
 <title>My World</title>
 <meta name="theme-color" content="#0F1012">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1687,7 +1694,11 @@ body.scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .ht-nx .ht-ic{background:#FAD3CB;color:#A8402F}
 .ht-late{position:absolute;top:0;right:-9px;width:7px;height:7px;border-radius:50%;background:#E0533D}
 .hgame{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:14px;padding:16px;border:0;border-radius:20px;font:inherit;color:#fff;text-align:left;cursor:pointer;
-  background:linear-gradient(120deg,#2A1F6B,#5B3FD6,#3B2A92,#7A4FE0,#2A1F6B);background-size:300% 300%;animation:hgBg 9s ease-in-out infinite;box-shadow:0 12px 28px rgba(42,31,107,.32)}
+  background:#3B2A92;box-shadow:0 12px 28px rgba(42,31,107,.32)}
+/* MyWorld_1.66 : même dégradé qui ondule, mais déplacé (transform) au lieu de repeindre le fond à chaque image ; en pause hors de l'écran */
+.hgame::before{content:"";position:absolute;left:0;top:-100%;width:300%;height:300%;background:linear-gradient(120deg,#2A1F6B,#5B3FD6,#3B2A92,#7A4FE0,#2A1F6B);animation:hgBg 9s ease-in-out infinite;will-change:transform;pointer-events:none}
+.hgame.hg-off::before,.hgame.hg-off .hg-ic,.hgame.hg-off .hg-soon,.hgame.hg-off .hg-shine,.hgame.hg-off .hg-stars i,
+body.ne-open:not(.pc) .hgame::before,body.ne-open:not(.pc) .hgame *,body.game-on .hgame::before,body.game-on .hgame *{animation-play-state:paused}
 .hg-ic{position:relative;z-index:1;width:48px;height:48px;flex:none;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#FFE29A;animation:hgFloat 3.2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,226,154,.45)}
 .hg-ic svg{filter:drop-shadow(0 0 6px rgba(255,214,110,.6))}
 .hg-tx{position:relative;z-index:1;flex:1;min-width:0}.hg-tx b{display:block;font-size:16px;font-weight:900}.hg-tx small{font-size:12.5px;font-weight:700;opacity:.82}
@@ -1696,12 +1707,12 @@ body.scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .hg-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:hgTw 3s ease-in-out infinite}
 .hg-stars i:nth-child(1){left:22%;top:20%;animation-delay:0s}.hg-stars i:nth-child(2){left:48%;top:70%;animation-delay:.6s}.hg-stars i:nth-child(3){left:66%;top:18%;animation-delay:1.2s}
 .hg-stars i:nth-child(4){left:84%;top:62%;animation-delay:1.8s}.hg-stars i:nth-child(5){left:36%;top:44%;animation-delay:2.4s;width:2px;height:2px}.hg-stars i:nth-child(6){left:92%;top:24%;animation-delay:.9s;width:2px;height:2px}.hg-stars i:nth-child(7){left:58%;top:48%;animation-delay:2.1s;width:2px;height:2px}
-@keyframes hgBg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes hgBg{0%,100%{transform:translateX(0)}50%{transform:translateX(-66.6667%)}}
 @keyframes hgFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-3deg)}}
 @keyframes hgPulse{0%,100%{opacity:.75}50%{opacity:1}}
 @keyframes hgShine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
 @keyframes hgTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:scale(1.4)}}
-@media (prefers-reduced-motion:reduce){.hgame,.hg-ic,.hg-soon,.hg-shine,.hg-stars i{animation:none}.hg-stars i{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.hgame::before,.hg-ic,.hg-soon,.hg-shine,.hg-stars i{animation:none}.hg-stars i{opacity:.6}}
 .hn-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px;margin:0 -2px}.hn-row::-webkit-scrollbar{display:none}
 .hn-card{position:relative;flex:none;width:138px;height:104px;display:flex;flex-direction:column;gap:4px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;color:var(--text);text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 8px 18px rgba(30,30,45,.06)}
 .hn-card b{font-size:13.5px;font-weight:900;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
@@ -2332,13 +2343,25 @@ var LUNE = (function(){
   }
   /* carte de la face visible, calculée une seule fois */
   var MAP = null, MS = 160;
+  /* MyWorld_1.66 : la carte ne change jamais. Son calcul prenait ≈ 0,5 s (2 s sur un téléphone lent) au 1er dessin du ciel,
+     à chaque lancement, la nuit ou quand la lune est levée : elle est maintenant calculée une seule fois par téléphone puis
+     gardée (localStorage, 16 bits par point, écart invisible). Si albedo() change un jour, changer MAP_KEY. */
+  var MAP_KEY = "mw-lune-carte-160-v1";
   function map(){
     if (MAP) return MAP;
+    var k;
+    try { var sv = localStorage.getItem(MAP_KEY);
+      if (sv){ var bin = atob(sv); if (bin.length === MS * MS * 2){ MAP = new Float32Array(MS * MS);
+        for (k = 0; k < MS * MS; k++) MAP[k] = (bin.charCodeAt(2 * k) | (bin.charCodeAt(2 * k + 1) << 8)) / 65535;
+        return MAP; } } } catch(e){ MAP = null; }
     MAP = new Float32Array(MS * MS);
     for (var y = 0; y < MS; y++) for (var x = 0; x < MS; x++){
       var nx = (x + .5) / MS * 2 - 1, ny = 1 - (y + .5) / MS * 2, r2 = nx * nx + ny * ny;
       MAP[y * MS + x] = r2 > 1 ? 0 : albedo([nx, ny, Math.sqrt(1 - r2)]);
     }
+    try { var parts = [];
+      for (k = 0; k < MS * MS; k += 2048){ var ch = []; for (var j = k; j < Math.min(MS * MS, k + 2048); j++){ var q = Math.round(Math.max(0, Math.min(1, MAP[j])) * 65535); ch.push(q & 255, q >> 8); } parts.push(String.fromCharCode.apply(null, ch)); }
+      localStorage.setItem(MAP_KEY, btoa(parts.join(""))); } catch(e){}
     return MAP;
   }
   /* image de la lune pour une phase (0 nouvelle, 0,5 pleine) et un diamètre en pixels ; mise en cache */
@@ -2775,7 +2798,10 @@ var DECO = (function(){
   function noelB(per){
     var dust = [], cross = 12.5, stars = []; per = per || 19;
     for (var i = 0; i < 9; i++) stars.push([Math.random(), Math.random(), R(0, 6)]);
-    return function(ctx, W, H, hy, top, t, dt, st){
+    /* MyWorld_1.66 : le ciel ne passe à 60 images/s que pendant le passage du traîneau (et sa poussière dorée), 30 le reste du temps */
+    noelDraw.fast = function(t){ var ph = t % per; return ph < cross + 2.2 || ph > per - .4; };
+    return noelDraw;
+    function noelDraw(ctx, W, H, hy, top, t, dt, st){
       ctx.globalCompositeOperation = "lighter";
       stars.forEach(function(s){ halo(ctx, "#FFF4D6", s[0] * W, top + s[1] * (hy - top) * .7, 3.5, st.night * (.35 + .35 * Math.sin(t * 1.3 + s[2]))); });
       var ph = t % per, on = ph < cross, u = ph / cross, x = W + 90 - (W + 230) * u, y = top + (hy - top) * .62 - Math.sin(u * Math.PI) * (hy - top) * .32 + Math.sin(t * 2) * 1.4;
@@ -3061,10 +3087,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.65";
+var APP_VERSION = "MyWorld_1.66";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.66", "d": "2026-12-02", "t": "Plus rapide, moins gourmande", "l": ["L'appli s'ouvre plus vite, surtout le soir quand la lune est levée.", "Le ciel animé et le bouton du jeu se mettent en pause quand tu ne les vois pas : moins de batterie utilisée.", "Rien ne change à l'écran."]},
   {"v": "1.65", "d": "2026-12-02", "t": "Ordinateur : note en grand", "l": ["Sur ordinateur, le bouton flèches en haut de la note ouverte l'agrandit au milieu de l'écran.", "Échap, un clic à côté ou le même bouton la remet sur le côté."]},
   {"v": "1.64", "d": "2026-12-02", "t": "Ordinateur : ciel épuré", "l": ["Sur ordinateur, le ciel n'affiche plus de texte et la météo est en haut à droite, à côté des réglages.", "Le bouton Accueil disparaît : un clic sur « My World » ramène à l'accueil."]},
   {"v": "1.63", "d": "2026-12-01", "t": "My World sur ordinateur", "l": ["Sur un écran d'ordinateur, My World s'affiche en grand : le ciel en haut avec le menu, ta journée à gauche, tes notes en grille et la note ouverte à droite.", "C'est la même appli et les mêmes données que sur ton téléphone : tout est synchronisé.", "Raccourcis : Ctrl K pour chercher une note, Échap pour la fermer."]},
@@ -4091,6 +4118,7 @@ function hnBind(){
   try { var n = +localStorage.getItem("mw-hn-hint") || 0; if (n < 3 && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)){ localStorage.setItem("mw-hn-hint", n + 1); wrap.classList.add("hn-hint"); wrap.addEventListener("animationend", function(){ wrap.classList.remove("hn-hint"); }, { once: true }); } } catch(e){}
 }
 setInterval(function(){
+  if (document.hidden) return;   /* MyWorld_1.66 */
   var c = document.getElementById("svcCard"); if (!c || S.view !== "accueil") return;
   var html = svcCardHTML(selDay()); if (!html){ c.remove(); return; }
   var tmp = document.createElement("div"); tmp.innerHTML = html; if (tmp.firstChild.outerHTML !== c.outerHTML) c.replaceWith(tmp.firstChild);
@@ -4961,7 +4989,20 @@ document.addEventListener("keydown", function(e){
 if (PC_MQ){ var pcChange = function(){ try { if (S.view){ render(); if (NE) pcEdTop(); } } catch(e){} };
   if (PC_MQ.addEventListener) PC_MQ.addEventListener("change", pcChange); else if (PC_MQ.addListener) PC_MQ.addListener(pcChange); }
 
+/* MyWorld_1.66 : le bouton animé du jeu (accueil) se met en pause quand il n'est pas à l'écran (aucun changement visible) */
+var HG_IO = null;
+function hgWatch(){
+  var b = document.querySelector(".hgame"); if (!b || !window.IntersectionObserver) return;
+  if (!HG_IO) HG_IO = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("hg-off", !e.isIntersecting); }); });
+  HG_IO.disconnect(); HG_IO.observe(b);
+}
+/* MyWorld_1.66 : quand plusieurs collections arrivent coup sur coup (au lancement : 11 rendus complets en 0,3 s),
+   on ne redessine qu'une fois par image. render() reste immédiat partout ailleurs. */
+var RQ = 0;
+function renderSoon(){ if (!RQ) RQ = requestAnimationFrame(function(){ RQ = 0; render(); }); }
 function render(){
+  if (RQ){ cancelAnimationFrame(RQ); RQ = 0; }
+  S._rAt = Date.now();
   var v = S.view, pc = pcOn(), pcH = pc && pcHomeView(v);
   document.body.classList.toggle("pc", pc);
   if (v !== "voix" && VX && (VX.rec || VX.ph === "listen")){ vxStop(); VX.ph = "idle"; }
@@ -4986,6 +5027,7 @@ function render(){
   if (S.evOpen && !document.getElementById("evRoot").hidden) openEvent(S.evOpen.gid, S.evOpen.did, S.evOpen.d, true);
   document.querySelectorAll("nav.tabs a").forEach(function(a){ if (a.dataset.tab === v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }); var nap = document.querySelector(".nav-apps"); if (nap) nap.classList.toggle("cur", isApp(v));
   if (NE) pcEdTop();
+  if (v === "accueil") hgWatch();
   if (window.SKY_REMEASURE) SKY_REMEASURE();
   gameSync();
 }
@@ -5037,13 +5079,28 @@ function gameOff(){
     var safe = Math.max(0, parseFloat(getComputedStyle(hero).paddingTop) - 26), top = safe + 8, vis = strip ? H - strip.offsetHeight * .5 : H;
     return { H: H, W: wrap.clientWidth, top: top, hy: Math.round(top + (vis - top) * (S.view === "accueil" ? .8 : .7)) };
   }
-  function frame(now){
-    requestAnimationFrame(frame);
-    if (document.hidden || document.body.classList.contains("game-on")) return;   /* MyWorld_1.1 : pause pendant le jeu */
-    var fast = st && (SKY.busy(st) || fetes.length);
-    if (now - last < (reduce ? 30000 : fast ? 15 : 31)) return; last = now;
-    if (!M || now - mAt > 500){ M = measure(); mAt = now; if (!M) return; }
-    if (window.scrollY > M.H + 40 && tone) return;                       /* bandeau hors écran : rien à dessiner */
+  /* MyWorld_1.66 : économie de batterie, sans rien changer à ce qu'on voit.
+     - Le ciel s'endort (plus aucune image calculée, plus aucun réveil) quand on ne peut pas le voir : appli cachée, jeu ouvert,
+       note ouverte en plein écran (téléphone), soirée vidéos, mode caisse, vue de l'année, ou bandeau sorti de l'écran.
+       Il se réveille tout seul : retour dans l'appli, défilement vers le haut, changement de page ou de calque.
+     - À 30 images/s, la boucle attend avec un minuteur puis se cale sur l'écran : 2 réveils par image au lieu de 4 sur un
+       écran 120 Hz (2 au lieu de 2 sur un écran 60 Hz), même rythme d'images qu'avant.
+     - 60 images/s seulement quand il pleut, neige, fait de l'orage, ou qu'une fête bouge vraiment (ex. traîneau de Noël). */
+  var raf = 0, tmo = 0, asleep = false;
+  function covered(){
+    var b = document.body;
+    if (document.hidden || b.classList.contains("game-on")) return true;   /* MyWorld_1.1 : pause pendant le jeu */
+    if (b.classList.contains("ne-open") && !b.classList.contains("pc")) return true;   /* note ouverte en plein écran sur le téléphone */
+    return !!document.querySelector("#vdRoot:not([hidden]),#fidRoot:not([hidden]),#beYear:not([hidden])");
+  }
+  function frame(now){   /* renvoie le délai avant la prochaine image, ou -1 pour s'endormir */
+    if (covered()) return -1;
+    var fast = st && (SKY.busy(st) || fetes.some(function(f){ return !f.fast || f.fast(fT); }));
+    var per = reduce ? 30000 : fast ? 15 : 31;
+    if (now - last < per) return per - (now - last);
+    last = now;
+    if (!M || now - mAt > 500){ M = measure(); mAt = now; if (!M) return per; }
+    if (window.scrollY > M.H + 40 && tone) return -1;                       /* bandeau hors écran : rien à dessiner */
     var c = code(); if (!st || now - stAt > 5000 || c !== stCode){ var p = mtPlace(); st = SKY.state(new Date(), p.lat, p.lon, SKY.wx(c)); stAt = now; stCode = c;
       var F = fetesDuJour(), k = F.map(function(f){ return f.name + (f.season || ""); }).join(",");
       if (k !== fKey){ fKey = k; fetes = F.map(function(f){ return DECO.make(f.name, { season: f.season, per: 60 }); }); } }
@@ -5060,11 +5117,31 @@ function gameOff(){
       document.body.classList.toggle("sky-light", tone.light);
       if (!spl){ var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = tone.bar; }
     }
+    return per;
   }
-  requestAnimationFrame(frame);
-  window.addEventListener("resize", function(){ M = null; });
-  window.SKY_SET_TONE_NOW = function(){ tone = null; };
-  window.SKY_REMEASURE = function(){ M = null; };
+  function loop(now){
+    raf = 0; var next;
+    try { next = frame(now); } catch(e){ next = 31; }
+    if (next < 0){ asleep = true; return; }
+    schedule(next);
+  }
+  function schedule(delay){
+    if (raf || tmo) return;
+    if (delay <= 17) raf = requestAnimationFrame(loop);
+    else tmo = setTimeout(function(){ tmo = 0; raf = requestAnimationFrame(loop); }, Math.max(0, delay - 9));
+  }
+  function wake(){ if (!asleep) return; asleep = false; schedule(0); }
+  schedule(0);
+  window.addEventListener("resize", function(){ M = null; wake(); });
+  window.addEventListener("scroll", function(){ if (asleep && (!M || window.scrollY <= M.H + 40)) wake(); }, { passive: true });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) wake(); });
+  if (window.MutationObserver){
+    var mo = new MutationObserver(function(){ if (asleep) wake(); });
+    mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    ["vdRoot", "fidRoot", "beYear", "gameRoot"].forEach(function(id){ var el = document.getElementById(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["hidden"] }); });
+  }
+  window.SKY_SET_TONE_NOW = function(){ tone = null; wake(); };
+  window.SKY_REMEASURE = function(){ M = null; wake(); };
 })();
 
 /* ---------- toasts, célébrations ---------- */
@@ -5160,7 +5237,7 @@ function watchCal(){
   var t = today(), start = addDays(t, -7), end = addDays(t, 62);
   calRange = {start: iso(start), end: iso(end)};
   mcp.watchTool(GC, "list_events", {calendarId:CAL, startTime: iso(start) + "T00:00:00", endTime: iso(end) + "T23:59:00", orderBy:"startTime", pageSize:250}, function(ev){
-    if (ev.type === "data"){ S.gcal = normEvents(ev.result && ev.result.payload); if (!ev.cached) S.gcalState = "ok"; render(); }
+    if (ev.type === "data"){ S.gcal = normEvents(ev.result && ev.result.payload); if (!ev.cached) S.gcalState = "ok"; renderSoon(); }
     else calError(ev.error);
   }, {refetchInterval: 300000});
 }
@@ -7267,7 +7344,7 @@ var ICON = {
   close:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
 function noteCard(n){
-  var bg = noteBg(n.bg), thumb = n.thumb ? '<div class="nc-img"><img data-mid="' + h(n.thumb) + '" alt=""></div>' : "";
+  var bg = noteBg(n.bg), thumb = n.thumb ? '<div class="nc-img"><img data-mid="' + h(n.thumb) + '" alt="" decoding="async"></div>' : "";
   var preview = (n.text || "").split("\n").filter(function(l){ return l.trim(); }).slice(0, 5).join("\n");
   var sel = S.nSel && S.nSel.indexOf(n._id) >= 0;
   return '<button type="button" class="ncard2 bg-' + bg.id + (bg.dark ? " dark" : "") + (sel ? " sel" : "") + (NE && NE.note._id === n._id ? " pc-on" : "") + '" data-act="note-open" data-id="' + h(n._id) + '" style="' + noteBgStyle(bg.id) + '"' + (S.nSel ? ' aria-pressed="' + sel + '"' : '') + '>'
@@ -10230,14 +10307,16 @@ navHint();
 /* ---------- démarrage ---------- */
 function snap(col, key, order){
   var ref = db.collection(col); if (order) ref = ref.orderBy(order[0], order[1]).limit(order[2]);
-  ref.onSnapshot(function(s){ S[key] = s.docs.map(function(d){ var o = Object.assign({}, d.data()); o._id = d.id; return o; }); if (key === "notes") S.notesLoaded = true; S.dbState = "ok"; render(); if (key === "items" || key === "notes") markReady(key); }, function(e){ if (e && e.code === "revoked"){ S.dbState = "off"; render(); } });
+  ref.onSnapshot(function(s){ S[key] = s.docs.map(function(d){ var o = Object.assign({}, d.data()); o._id = d.id; return o; }); if (key === "notes") S.notesLoaded = true; S.dbState = "ok"; renderSoon(); if (key === "items" || key === "notes") markReady(key); }, function(e){ if (e && e.code === "revoked"){ S.dbState = "off"; render(); } });
 }
 applyMonth(); route();
 tmLoad(); if (TM.list.length){ tmRender(); tmRun(); }
-setInterval(render, 600000);
+/* MyWorld_1.66 : redessin de sécurité toutes les 10 min seulement si l'appli est affichée ; au retour, seulement s'il date de plus de 10 min */
+setInterval(function(){ if (!document.hidden) render(); }, 600000);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden && Date.now() - (S._rAt || 0) > 600000) render(); });
 
 var readyParts = {items:0, notes:0, settings:0}, readySent = false;
-function markReady(k){ readyParts[k] = 1; if (!readySent && readyParts.items && readyParts.notes && readyParts.settings){ readySent = true; window.dispatchEvent(new Event("carnet-ready")); } }
+function markReady(k){ readyParts[k] = 1; if (!readySent && readyParts.items && readyParts.notes && readyParts.settings){ readySent = true; if (RQ) render(); window.dispatchEvent(new Event("carnet-ready")); } }
 /* Partage depuis une autre appli (ex. Notes Xiaomi → Partager → My World) : la note arrive dans tes notes */
 (function(){
   try {
@@ -10267,7 +10346,7 @@ window.startData = function(dbApi, calApi){
   snap("items","items"); snap("log","log"); snap("gazette","gazette",["addedAt","desc",80]); snap("notes","notes"); snap("sleep","sleep",["s","desc",400]); snap("mood","mood");
   setTimeout(function(){ slSync(false); }, 2500);
   setTimeout(vidSnap, 1500);   /* MyWorld_1.54 : liste commune de vidéos */
-  db.doc("settings/main").onSnapshot(function(s){ S.settings = s.exists ? s.data() : null; render(); markReady("settings"); }, function(){ markReady("settings"); });
+  db.doc("settings/main").onSnapshot(function(s){ S.settings = s.exists ? s.data() : null; renderSoon(); markReady("settings"); }, function(){ markReady("settings"); });
   watchCal();
 };
 })();

@@ -127,8 +127,13 @@ function makeCal(email){
     return { payload: j };
   }
   async function runWatch(w){
+    w.at = Date.now();
     try {
       const r = await listEvents(w.args);
+      /* MyWorld_1.66 : si l'agenda n'a pas changé depuis la dernière lecture, rien à réécrire ni à redessiner */
+      const js = JSON.stringify(r.payload.events);
+      if (js === w.last) return;
+      w.last = js;
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), events: r.payload.events })); } catch(e){}
       w.cb({ type: "data", result: r });
     } catch(e){ w.cb({ type: "error", error: e }); }
@@ -146,7 +151,10 @@ function makeCal(email){
       /* d'abord le dernier agenda connu (marche hors connexion) */
       try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); if (c && c.events) cb({ type: "data", result: { payload: { events: c.events } }, cached: true }); } catch(e){}
       runWatch(w);
-      setInterval(() => runWatch(w), (opts && opts.refetchInterval) || 300000);
+      /* MyWorld_1.66 : pas de rechargement quand l'appli est cachée ; au retour, seulement si le dernier a plus de 5 min */
+      const every = (opts && opts.refetchInterval) || 300000;
+      setInterval(() => { if (document.visibilityState === "visible") runWatch(w); }, every);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - (w.at || 0) > every) runWatch(w); });
     },
     invalidate: () => watchers.forEach(runWatch),
     /* à appeler depuis un appui sur un bouton : ouvre la fenêtre Google si besoin */

@@ -72,7 +72,8 @@ self.addEventListener("fetch", (e) => {
   /* MyWorld_1.19 : la page et le code de l'appli viennent directement de la copie de CETTE version (ouverture instantanée,
      tous les fichiers de la même version) ; la vérification ci-dessus remplace la copie quand le code en ligne a changé */
   if (sameOrigin && SHELL_PATHS.has(url.pathname)){
-    if (req.mode === "navigate") e.waitUntil(refreshCode(false));
+    /* MyWorld_1.66 : la comparaison avec la version en ligne attend 3 s, pour ne pas ralentir l'ouverture de l'appli */
+    if (req.mode === "navigate") e.waitUntil(new Promise((r) => setTimeout(r, 3000)).then(() => refreshCode(false)));
     e.respondWith(caches.open(VERSION).then((c) => c.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === "navigate" ? c.match("index.html") : null))).then((hit) => hit || fetch(req)).catch(() => caches.match("index.html")));
     return;
   }
