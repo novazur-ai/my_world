@@ -2118,9 +2118,13 @@ body.pc .hd.pc-hero{height:auto;padding:0 0 8px;container-type:normal}
 .pc-mi:hover,.pc-mi:focus-visible{background:#EEF3F8}
 .pc-mic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px}
 .pc-mic svg{width:18px;height:18px}
-.pc-greet{position:relative;z-index:2;display:flex;align-items:flex-end;gap:20px;max-width:1440px;margin:0 auto;padding:28px 32px 50px;box-sizing:border-box}
+.pc-greet{position:relative;z-index:2;height:118px}
 .pc-gt{flex:1;min-width:0}
-body.pc .pc-greet .wpill,body.pc .pc-greet .wp-duo{position:relative;right:auto;top:auto;flex:none}
+.pc-bar .wpill{position:static;flex:none;width:100px;height:40px}
+.pc-bar .wp-duo{flex:none}
+.pc-bar .wp-news{height:40px}
+.pc-logo{cursor:pointer;border-radius:10px;padding:4px 6px;margin-left:-6px}
+.pc-logo:hover{background:rgba(255,255,255,.14)}
 .pc-side .ht{aspect-ratio:auto;min-height:104px}
 .pc-greet h1{font-family:var(--f-hand);font-size:40px;font-weight:900;line-height:1.1;color:#FFFFFF;text-shadow:0 1px 8px rgba(0,0,0,.25)}
 .pc-sub{margin-top:6px;font-size:15px;font-weight:800;color:rgba(255,255,255,.95);text-shadow:0 1px 6px rgba(0,0,0,.25)}
@@ -3051,10 +3055,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.63";
+var APP_VERSION = "MyWorld_1.64";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.64", "d": "2026-12-02", "t": "Ordinateur : ciel épuré", "l": ["Sur ordinateur, le ciel n'affiche plus de texte et la météo est en haut à droite, à côté des réglages.", "Le bouton Accueil disparaît : un clic sur « My World » ramène à l'accueil."]},
   {"v": "1.63", "d": "2026-12-01", "t": "My World sur ordinateur", "l": ["Sur un écran d'ordinateur, My World s'affiche en grand : le ciel en haut avec le menu, ta journée à gauche, tes notes en grille et la note ouverte à droite.", "C'est la même appli et les mêmes données que sur ton téléphone : tout est synchronisé.", "Raccourcis : Ctrl K pour chercher une note, Échap pour la fermer."]},
   {"v": "1.62", "d": "2026-12-01", "t": "Accueil : le mois dans la semaine", "l": ["La date en haut à gauche de l'accueil a disparu.", "Le bloc de la semaine affiche le mois que tu regardes, et il change quand tu fais glisser les semaines."]},
   {"v": "1.61", "d": "2026-12-01", "t": "Courses : liste dite d'un trait", "l": ["« Lait des pommes de terre du gel douche des cotons-tiges » donne 4 articles : chaque « du, des, de la, un, une, deux… » commence un nouvel article (« pommes de terre » reste entier).", "Marche avec l'ajout en bloc et avec « courses … » au +."]},
@@ -4873,21 +4878,22 @@ function pcGreetHTML(){
   if (p.name) bits.push(p.name);
   if (st && st.rise) bits.push("lever " + pcHm(st.rise));
   if (st && st.set) bits.push("coucher " + pcHm(st.set));
-  return '<div class="pc-greet"><div class="pc-gt"><h1>' + h(g) + '</h1><p class="pc-sub">' + h(bits.join(" · ")) + '</p></div>' + newsPillHTML() + '</div>';
+  /* MyWorld_1.64 : plus de salutation ni de ligne date / soleil (demande de Théo) : le ciel reste libre, le titre reste pour les lecteurs d'écran */
+  return '<div class="pc-greet"><h1 class="sr">' + h(g + " · " + bits.join(" · ")) + '</h1></div>';
 }
 var PC_GEAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 var PC_MIC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-var PC_NAV = [["accueil","Accueil"],["listes","Rappels"],["courses","Courses"],["videos","Vidéos"]];
+var PC_NAV = [["listes","Rappels"],["courses","Courses"],["videos","Vidéos"]];   /* MyWorld_1.64 : plus de bouton Accueil, le logo My World y ramène */
 function pcBarHTML(){
-  var v = S.view, cur = pcHomeView(v) ? "accueil" : v, inNav = PC_NAV.some(function(l){ return l[0] === cur; });
+  var v = S.view, cur = pcHomeView(v) ? "accueil" : v, inNav = cur === "accueil" || PC_NAV.some(function(l){ return l[0] === cur; });
   var nav = PC_NAV.map(function(l){ return '<a href="#' + l[0] + '" class="pc-nl"' + (cur === l[0] ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join("")
     + '<button type="button" class="pc-nl" data-act="pc-more" aria-expanded="false" aria-controls="pcMenu"' + (inNav ? '' : ' aria-current="page"') + '>Plus<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
   var menu = FAN_APPS.filter(function(a){ return !a.soon && a.k !== "notes" && a.k !== "reglages" && !PC_NAV.some(function(l){ return l[0] === a.k; }); }).map(function(a){
     return '<button type="button" class="pc-mi" data-act="pc-go" data-app="' + h(a.k) + '"><span class="pc-mic" style="background:' + a.bg + ';color:' + a.ink + '">' + a.ic + '</span>' + h(a.n) + '</button>'; }).join("");
   var search = pcHomeView(v) ? '<label class="pc-search">' + ICON.search + '<span class="sr">Rechercher des notes</span><input id="noteSearch" type="search" placeholder="Chercher une note…" value="' + h(S.noteQuery) + '" autocomplete="off"><kbd aria-hidden="true">Ctrl K</kbd></label>' : "";
   var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="pc-ic" data-act="add-open" aria-label="Dicter">' + PC_MIC + '</button>' : "";
-  return '<div class="pc-bar"><a href="#accueil" class="pc-logo">My World</a><nav class="pc-nav" aria-label="Menu">' + nav + '</nav><span class="pc-sp"></span>' + search + mic
-    + '<button type="button" class="pc-add" data-act="pc-add">' + LT_PLUS + 'Ajouter</button><button type="button" class="pc-ic" data-act="pc-go" data-app="reglages" aria-label="Réglages">' + PC_GEAR + '</button>'
+  return '<div class="pc-bar"><a href="#accueil" class="pc-logo" aria-label="My World, accueil"' + (cur === "accueil" ? ' aria-current="page"' : '') + '>My World</a><nav class="pc-nav" aria-label="Menu">' + nav + '</nav><span class="pc-sp"></span>' + search + mic
+    + '<button type="button" class="pc-add" data-act="pc-add">' + LT_PLUS + 'Ajouter</button>' + (ensureMeteo(), newsPillHTML()) + '<button type="button" class="pc-ic" data-act="pc-go" data-app="reglages" aria-label="Réglages">' + PC_GEAR + '</button>'
     + '<div class="pc-menu" id="pcMenu" hidden>' + menu + '</div></div>';
 }
 function pcHomeHTML(){
