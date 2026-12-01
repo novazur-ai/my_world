@@ -1623,7 +1623,17 @@ body.scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .co-add{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid #E1E8EF;border-radius:16px;padding:6px 6px 6px 14px}
 .co-add input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-weight:700;font-size:16px;color:var(--ink);padding:8px 0}
 .co-add button{flex:none;width:42px;height:42px;border:0;border-radius:12px;display:grid;place-items:center;cursor:pointer}
-.co-mic{background:var(--acc-soft,#E3ECF6);color:var(--acc,#2D5F94)}.co-plus{background:var(--ink,#16202C);color:#fff}
+.co-mic{background:var(--acc-soft,#E3ECF6);color:var(--acc,#2D5F94)}
+.co-bulk{display:flex;align-items:center;gap:10px;width:100%;margin-top:-4px;padding:12px 14px;border-radius:16px;border:1.5px dashed #9FC7C0;background:#F1FAF8;color:#1E6B60;font:inherit;font-weight:800;font-size:15px;text-align:left;cursor:pointer}
+.co-bulk small{margin-left:auto;font-size:12px;font-weight:700;color:#4F8A82}
+.co-blk{margin-top:-4px;padding:12px 14px 14px;border-radius:16px;background:#1E6B60;color:#fff;box-shadow:0 8px 22px rgba(30,107,96,.28)}
+.co-blk-h{display:flex;align-items:center;gap:10px}.co-blk-h b{flex:1;font-size:15px}
+.co-pulse{width:12px;height:12px;border-radius:50%;background:#FF6B5A;box-shadow:0 0 0 0 rgba(255,107,90,.6);animation:coPulse 1.3s infinite}
+@keyframes coPulse{0%{box-shadow:0 0 0 0 rgba(255,107,90,.6)}70%{box-shadow:0 0 0 10px rgba(255,107,90,0)}100%{box-shadow:0 0 0 0 rgba(255,107,90,0)}}
+@media (prefers-reduced-motion:reduce){.co-pulse{animation:none}}
+.co-blk-ok{height:38px;padding:0 16px;border-radius:19px;border:0;background:#fff;color:#1E6B60;font:inherit;font-weight:800;cursor:pointer}
+.co-blk-int{margin:8px 0 0;font-size:14px;line-height:1.4;color:#D8EEEA;min-height:20px}
+.co-blk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.co-blk-chips span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.18);font-size:13px;font-weight:700}.co-plus{background:var(--ink,#16202C);color:#fff}
 .co-prog{display:flex;align-items:center;gap:10px;margin:2px 4px -4px;font-weight:800;font-size:13px;color:#5B6B7C;font-variant-numeric:tabular-nums}
 .co-bar{flex:1;height:6px;border-radius:6px;background:#E2E8EF;overflow:hidden}.co-bar i{display:block;height:100%;background:#3FAE7A;border-radius:6px;transition:width .3s}
 .co-grp{margin:0;padding:12px 16px 4px;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#5B6B7C;display:flex;align-items:center;gap:7px}
@@ -2978,10 +2988,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.59";
+var APP_VERSION = "MyWorld_1.60";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.60", "d": "2026-12-01", "t": "Courses : ajout en bloc", "l": ["Nouveau bouton « Ajout en bloc » dans Courses : le micro reste ouvert et chaque article que tu dis est ajouté tout de suite (« lait », « deux baguettes », « du beurre et des œufs »…).", "« C'est tout » ou le bouton Terminé pour finir, avec Annuler pour tout retirer."]},
   {"v": "1.59", "d": "2026-12-01", "t": "Dictée : le mot déclencheur", "l": ["« Nouveau rendez-vous le 5 décembre avec Will » remplit le 5 décembre et le quoi « Rdv avec Will » (plus « Nouveau rendez-vous »). Pareil pour « nouveau rappel », « crée un rendez-vous », « nouvel anniversaire »…", "Quand la dictée coupe « rendez-vous » en « rendez », c'est quand même compris."]},
   {"v": "1.58", "d": "2026-12-01", "t": "Rappels : une seule liste", "l": ["« À faire » et rappels ne font plus qu'une page Rappels : en retard, à venir (avec tes rendez-vous et anniversaires des 30 prochains jours) et sans date. Plus d'onglets.", "Un seul formulaire Rappel ou Anniversaire : le + de la page, le nouveau + du mois sur le jour choisi, et l'écran « Je n'ai pas bien compris », bien plus simple.", "Cocher un rappel ne donne plus d'XP."]},
   {"v": "1.57", "d": "2026-12-01", "t": "Import des vidéos WhatsApp", "l": ["Vidéos › Ajouter › « Importer une discussion WhatsApp » : choisis l'export (.txt) du groupe et la date de départ, toutes les vidéos arrivent dans « À voir » avec le bon prénom.", "Les titres et vignettes se remplissent petit à petit, en commençant par les plus anciennes (l'ordre de la soirée)."]},
@@ -8466,7 +8477,7 @@ function coRow(x){
 }
 function coursesHTML(){
   var all = coOpen().sort(function(a, b){ return String(a.createdAt).localeCompare(String(b.createdAt)); }), todo = all.filter(function(x){ return !x.done; }), done = all.filter(function(x){ return x.done; });
-  var html = '<form class="co-add" id="fCo" autocomplete="off"><input id="coIn" type="text" placeholder="Ajouter un article…" aria-label="Ajouter un article" enterkeyhint="done"><button type="button" class="co-mic" data-act="co-mic" aria-label="Dicter des articles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></button><button type="submit" class="co-plus" aria-label="Ajouter">' + LT_PLUS + '</button></form>';
+  var html = '<form class="co-add" id="fCo" autocomplete="off"><input id="coIn" type="text" placeholder="Ajouter un article…" aria-label="Ajouter un article" enterkeyhint="done"><button type="button" class="co-mic" data-act="co-mic" aria-label="Dicter des articles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></button><button type="submit" class="co-plus" aria-label="Ajouter">' + LT_PLUS + '</button></form>' + coBulkHTML();
   if (all.length){
     html += '<div class="co-prog" aria-label="' + done.length + ' sur ' + all.length + ' dans le panier"><span>' + done.length + ' / ' + all.length + '</span><span class="co-bar"><i style="width:' + Math.round(done.length / all.length * 100) + '%"></i></span></div>';
     var groups = "";
@@ -8520,7 +8531,76 @@ function coHist(id){
   openSheet("Courses du " + d.getDate() + " " + MOIS[d.getMonth()], '<div class="lt-card">' + L.map(function(it, i){ return '<div class="lt-row"><span class="lt-mid"><span class="lt-t">' + h(it.t) + (it.q > 1 ? ' <span class="co-q">×' + it.q + '</span>' : '') + '</span>' + (it.d ? '' : '<span class="lt-s">pas pris</span>') + '</span><button type="button" class="mini" data-act="co-readd" data-id="' + h(id) + '" data-i="' + i + '">Ajouter</button></div>'; }).join("") + '</div>'
     + '<div class="co-btns"><button type="button" class="btn-line danger" data-act="co-hdel" data-id="' + h(id) + '">Supprimer</button><button type="button" class="btn-ink" data-act="co-readd" data-id="' + h(id) + '" data-i="all">Tout reprendre</button></div>');
 }
+/* MyWorld_1.60 : « Ajout en bloc » : le micro reste ouvert, chaque article dit est ajouté au fur et à mesure */
+var CO_MIC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>';
+var COB = null; /* {rec, on, interim, added:[{t,q}], made:[ids], last} */
+function coBulkHTML(){
+  if (!COB) return '<button type="button" class="co-bulk" data-act="co-bulk">' + CO_MIC + '<span>Ajout en bloc</span><small>dis tes articles à la suite</small></button>';
+  return '<div class="co-blk" role="status" aria-live="polite"><div class="co-blk-h"><span class="co-pulse" aria-hidden="true"></span><b>' + (COB.paused ? "Micro en pause…" : "Je t'écoute…") + '</b><button type="button" class="co-blk-ok" data-act="co-bulk-stop">Terminé</button></div>'
+    + '<p class="co-blk-int" id="coBlkInt">' + (COB.interim ? "« " + h(COB.interim) + " »" : "Dis tes articles, je les ajoute au fur et à mesure. Dis « c'est tout » pour finir.") + '</p>'
+    + (COB.added.length ? '<div class="co-blk-chips">' + COB.added.map(function(x){ return '<span>' + h((x.q > 1 ? x.q + " " : "") + x.t) + '</span>'; }).join("") + '</div>' : "") + '</div>';
+}
+function coBulkPaint(){ var el = document.getElementById("coBlkInt"); if (el && COB) el.textContent = COB.interim ? "« " + COB.interim + " »" : "Dis tes articles, je les ajoute au fur et à mesure. Dis « c'est tout » pour finir."; }
+function coBulkSay(txt){
+  var n = noAcc(txt.toLowerCase()).replace(/[.!?]+$/, "").trim();
+  var end = /(?:^|\s)(c'?est tout|c est tout|termine|j'?ai fini|fini|stop|c'?est bon)$/.test(n);
+  var t = txt.replace(/(?:^|\s)(?:c['’]?\s*est\s+tout|termin[ée]|j['’]?ai\s+fini|fini|stop|c['’]?\s*est\s+bon)[.!?]*\s*$/i, "")
+    .replace(/^\s*(?:et\s+|puis\s+|aussi\s+|ensuite\s+|euh\s+|alors\s+)+/i, "").replace(/^\s*(?:(?:r?ajoute|mets|il\s+(?:me\s+)?faut|il\s+faut|j['’]ai\s+besoin\s+d['’]?e?|ach[eè]te|r?acheter)\s+)/i, "");
+  var its = coItems(t);
+  if (its.length){
+    COB.last = Date.now();
+    coAdd(its).then(function(made){ if (!COB) return; COB.made = COB.made.concat(made); });
+    its.forEach(function(x){ COB.added.push(x); });
+    try { navigator.vibrate && navigator.vibrate(10); } catch(e){}
+  }
+  COB.interim = ""; render();
+  if (end) coBulkStop();
+}
+function coBulkListen(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!COB || !SR) return;
+  var rec = new SR(); rec.lang = "fr-FR"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1; COB.rec = rec; COB.paused = false;
+  rec.onresult = function(ev){
+    if (!COB || COB.rec !== rec) return;
+    var inter = "";
+    for (var i = ev.resultIndex; i < ev.results.length; i++){
+      var r = ev.results[i], tx = (r[0] && r[0].transcript || "").trim();
+      if (r.isFinal){ if (tx && !COB.done[i]){ COB.done[i] = 1; coBulkSay(tx); } }
+      else inter += (inter ? " " : "") + tx;
+    }
+    if (COB){ COB.interim = inter; COB.last = Date.now(); coBulkPaint(); }
+  };
+  rec.onerror = function(ev){ var c = ev && ev.error; if (c === "not-allowed" || c === "service-not-allowed"){ toast("Autorise le micro pour cette appli dans les réglages de Chrome."); coBulkStop(true); } };
+  /* Chrome coupe l'écoute après un silence : on relance tant que tu n'as pas dit « Terminé » (arrêt tout seul après 1 min sans rien entendre) */
+  rec.onend = function(){
+    if (!COB || COB.rec !== rec) return;
+    COB.done = {};
+    if (Date.now() - COB.last > 60000){ coBulkStop(); return; }
+    COB.paused = true; setTimeout(function(){ if (COB && COB.rec === rec) coBulkListen(); }, 250);
+  };
+  try { rec.start(); } catch(e){ toast("Le micro n'a pas pu démarrer."); coBulkStop(true); }
+}
+function coBulkStart(){
+  if (!(window.SpeechRecognition || window.webkitSpeechRecognition)){ toast("La dictée n'est pas disponible ici. Écris tes articles séparés par des virgules."); return; }
+  if (!navigator.onLine){ toast("La dictée a besoin d'internet."); return; }
+  if (S.micOn && S.dictate) S.dictate();
+  COB = {rec:null, interim:"", added:[], made:[], last:Date.now(), done:{}, paused:false};
+  try { navigator.vibrate && navigator.vibrate(12); } catch(e){}
+  render(); coBulkListen();
+}
+function coBulkStop(quiet){
+  if (!COB) return; var c = COB; COB = null;
+  try { c.rec && c.rec.stop(); } catch(e){}
+  render();
+  if (quiet) return;
+  var n = c.added.length;
+  if (!n){ toast("Rien entendu : aucun article ajouté."); return; }
+  toast(n + " article" + (n > 1 ? "s" : "") + " ajouté" + (n > 1 ? "s" : "") + " aux courses.", c.made.length ? {undo:function(){ Promise.all(c.made.map(function(id){ return db.collection("items").doc(id).delete(); })).catch(dbErr); }} : undefined);
+}
+window.addEventListener("hashchange", function(){ if (COB && location.hash.replace("#", "") !== "courses") coBulkStop(); });
+document.addEventListener("visibilitychange", function(){ if (COB && document.visibilityState === "hidden") coBulkStop(); });
 function coAct(act, b){
+  if (act === "co-bulk"){ coBulkStart(); return true; }
+  if (act === "co-bulk-stop"){ coBulkStop(); return true; }
   if (act === "co-tog"){ if (S.coLP){ S.coLP = false; return true; } var x = S.items.find(function(i){ return i._id === b.dataset.id; }); if (x) db.collection("items").doc(x._id).update({ done: !x.done }).catch(dbErr); return true; }
   if (act === "co-basket"){ S.coBasket = !S.coBasket; render(); return true; }
   if (act === "co-mic"){ addOpen("text"); var ci = document.getElementById("captureInput"); ci.value = "courses "; if (S.dictate) S.dictate(true); return true; }
