@@ -1506,6 +1506,10 @@ body.fan-on nav.tabs a,body.fan-on .nav-add{opacity:.35;pointer-events:none;tran
 .vd-go small{font-size:12px;font-weight:700;opacity:.75}
 body.fan-on .vd-go,body.mic-on .vd-go,body.add-on .vd-go,body.ne-open .vd-go{display:none}
 .vd-btns{display:flex;gap:10px;margin-top:14px}.vd-btns .btn{flex:1}
+.wa-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;padding:12px;border:0;border-top:1px solid #E3E8EE;background:none;color:#0B4F7C;font:inherit;font-size:14px;font-weight:700}
+.wa-file{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #DCE3EA;border-radius:12px;margin-bottom:14px;color:#4A5A68}
+.wa-file div{min-width:0;flex:1}.wa-file b{display:block;font-size:13px;color:#14202B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wa-file small{font-size:12px}
+.wa-n{margin:12px 0 6px;font-size:22px;font-weight:800}.wa-chips{display:flex;flex-wrap:wrap;gap:6px}.wa-meta{margin:6px 0 12px;font-size:13px;color:#4A5A68}
 .vd-danger{color:#C2412D}
 .vd-sh .vd-shm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:13px;color:#4A5A68}
 .vd-ext{display:block;margin-top:14px;text-align:center;font-size:14px;font-weight:700;color:#0B4F7C}
@@ -2968,10 +2972,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.56";
+var APP_VERSION = "MyWorld_1.57";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.57", "d": "2026-12-01", "t": "Import des vidéos WhatsApp", "l": ["Vidéos › Ajouter › « Importer une discussion WhatsApp » : choisis l'export (.txt) du groupe et la date de départ, toutes les vidéos arrivent dans « À voir » avec le bon prénom.", "Les titres et vignettes se remplissent petit à petit, en commençant par les plus anciennes (l'ordre de la soirée)."]},
   {"v": "1.56", "d": "2026-11-24", "t": "Vidéos Facebook qui ne se lisent pas", "l": ["Quand Facebook ne laisse pas lire une vidéo hors de son appli (souvent parce qu'elle n'est pas publique), la soirée affiche « Ouvrir dans Facebook » au lieu d'un écran noir.", "« Essayer quand même » lance le lecteur si tu veux vérifier. Pareil dans « Nos vidéos » d'Alessia."]},
   {"v": "1.55", "d": "2026-11-24", "t": "« Nos vidéos » pour Alessia", "l": ["Alessia a sa propre petite appli « Nos vidéos » (novazur-ai.github.io/my_world/videos/) : elle partage une vidéo vers elle et la vidéo arrive dans la même liste que la tienne.", "Même grille et même soirée qu'ici, de la plus ancienne à la plus récente, avec un bouton « My World ».", "Soirée : le bouton « Suivante » se touche bien même sous un long titre, et les boutons disparaissent à l'écran de fin."]},
   {"v": "1.54", "d": "2026-11-24", "t": "Vidéos à deux", "l": ["Nouvelle fleur « Vidéos » : la liste des vidéos à regarder avec Alessia (YouTube, Instagram, Facebook), avec qui l'a partagée.", "Partage une vidéo vers My World depuis son appli (ou colle le lien au +) : elle rejoint la liste, même pour Alessia.", "« Lancer la soirée » : les vidéos à la suite en plein écran, coups de cœur et fous rires ; chaque vidéo regardée passe dans « Vues »."]},
@@ -3392,9 +3397,12 @@ function vidEnrich(x, lien){
     return (e.b64 ? vidThumb(e.b64, e.mime) : Promise.resolve("")).then(function(th){ if (th) meta.thumb = th; return done(meta); });
   }, function(){ return done({}); });
 }
+var VD_HOLD = 0;
 function vidEnrichNext(){
   if (VD_BUSY || !navigator.onLine || !db || !db.shared) return;
-  var x = S.vids.find(function(y){ return !VD_TRY[y._id] && (y.enr || 0) < 3 && (!y.thumb || (y.p === "fb" && !y.id)); });
+  if (Date.now() < VD_HOLD){ setTimeout(vidEnrichNext, VD_HOLD - Date.now() + 50); return; }
+  /* 1.57 : la plus ancienne d'abord (c'est l'ordre de la soirée) */
+  var x = S.vids.filter(function(y){ return !VD_TRY[y._id] && (y.enr || 0) < 3 && (!y.thumb || (y.p === "fb" && !y.id)); }).sort(function(a, b){ return String(a.at).localeCompare(String(b.at)); })[0];
   if (!x) return;
   if (x.p !== "yt" && (!mcp || !mcp.script)) return;
   VD_BUSY = true;
@@ -3438,11 +3446,115 @@ function viewVideos(){
 function vidAddSheet(){
   openSheet("Ajouter une vidéo", '<form id="fVdAdd"><div class="field"><label for="vdUrl">Lien YouTube, Instagram ou Facebook</label><input id="vdUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></div>'
     + '<p class="rg-hint">Plus simple depuis l\'appli de la vidéo : Partager → My World.</p>'
-    + '<div class="vd-btns"><button type="button" class="btn light" data-act="vd-paste">Coller</button><button type="submit" class="btn green">Ajouter</button></div></form>', function(){
+    + '<div class="vd-btns"><button type="button" class="btn light" data-act="vd-paste">Coller</button><button type="submit" class="btn green">Ajouter</button></div></form>'
+    + '<button type="button" class="wa-link" data-act="vd-wa">' + WA_IC + 'Importer une discussion WhatsApp</button><input type="file" id="vdWaFile" accept=".txt,text/plain" hidden>', function(){
     var f = document.getElementById("fVdAdd"), u = document.getElementById("vdUrl");
     setTimeout(function(){ try { u.focus(); } catch(e){} }, 80);
     f.onsubmit = function(e){ e.preventDefault(); var t = u.value.trim(); if (!vidParse(t)){ toast("Ce lien n'est ni YouTube, ni Instagram, ni Facebook."); return; } closeSheet(); vidAdd(t); };
   });
+}
+/* ---------- 1.57 : import d'une discussion WhatsApp exportée (« Exporter la discussion » › Sans médias, fichier .txt) ---------- */
+var WA_IC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>';
+var WA = null; /* {items, file, newest} pendant l'aperçu */
+function waNorm(t){ return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
+function waWho(name){ var n = waNorm(name); if (/^theo\b/.test(n) || n === "vous" || n === "you") return n.indexOf("theo") === 0 ? "T" : VD_ME; if (/^alessia\b/.test(n)) return "A"; return ""; }
+/* messages : « 24/10/2026, 11:58 - Théo Mallet: texte » (Android) ou « [24/10/2026 11:58:03] Théo Mallet: texte » (iPhone) ; lignes suivantes = suite du message */
+function waParse(txt){
+  var rx = /^\[?(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::\d{2})?\]?\s*(?:-\s*)?([^:]{1,60}?):\s([\s\S]*)$/, sys = /^\[?\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4},?\s+\d{1,2}:\d{2}/;
+  var out = [], cur = null;
+  String(txt || "").replace(/[‎‏‪-‮]/g, "").replace(/[  ]/g, " ").split(/\r?\n/).forEach(function(l){
+    var m = l.match(rx);
+    if (m){ var y = +m[3]; if (y < 100) y += 2000; cur = {d:new Date(y, +m[2] - 1, +m[1], +m[4], +m[5]), who:waWho(m[6]), t:m[7]}; out.push(cur); }
+    else if (sys.test(l)) cur = null; /* message du système (« Vous avez épinglé… ») */
+    else if (cur) cur.t += "\n" + l;
+  });
+  return out;
+}
+/* vidéos de la discussion : une par lien reconnu (publications Facebook « share/p » écartées : ce sont surtout des photos) */
+function waVideos(msgs){
+  var seen = {}, L = [];
+  msgs.forEach(function(m){
+    if (!m.who) return;
+    (m.t.match(/https?:\/\/[^\s<>"']+/gi) || []).forEach(function(u){
+      if (/facebook\.com\/share\/p\//i.test(u)) return;
+      var v = vidParse(u); if (!v) return;
+      var k = vidKey(v), it = seen[k];
+      if (it){ if (!it.by[m.who]) it.by[m.who] = m.d; return; }
+      it = seen[k] = {k:k, v:v, d:m.d, by:{}}; it.by[m.who] = m.d; L.push(it);
+    });
+  });
+  return L;
+}
+function waPick(){
+  var inp = document.getElementById("vdWaFile"); if (!inp) return;
+  inp.onchange = function(){
+    var f = inp.files && inp.files[0]; if (!f) return;
+    f.text().then(function(t){
+      var L = waVideos(waParse(t));
+      if (!L.length){ toast("Aucun lien YouTube, Instagram ou Facebook dans ce fichier."); return; }
+      var newest = L.reduce(function(a, x){ return x.d > a ? x.d : a; }, L[0].d), from = new Date(newest); from.setMonth(from.getMonth() - 1); from.setHours(0, 0, 0, 0);
+      WA = {items:L, file:f.name, newest:newest, from:from}; waSheet();
+    }, function(){ toast("Je n'arrive pas à lire ce fichier."); });
+  };
+  inp.click();
+}
+function waIso(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function waSel(){ return WA.items.filter(function(x){ return x.d >= WA.from; }); }
+function waFind(x){ var r0 = x.v.raw ? x.v.raw.split("?")[0] : ""; return S.vids.find(function(y){ return y._id === x.k || (x.v.short && y.short === x.v.short) || (r0 && y.raw && y.raw.split("?")[0] === r0); }); }
+function waSum(){
+  var L = waSel(), c = {yt:0, ig:0, fb:0}, w = {T:0, A:0}, ex = 0, add = 0;
+  L.forEach(function(x){
+    c[x.v.p]++; Object.keys(x.by).forEach(function(k){ w[k]++; });
+    if (waFind(x)) ex++; else add++;
+  });
+  return {L:L, c:c, w:w, ex:ex, add:add};
+}
+function waSumHTML(){
+  var s = waSum();
+  return '<p class="wa-n">' + s.L.length + ' vidéo' + (s.L.length > 1 ? "s" : "") + '</p><div class="wa-chips">'
+    + ["yt", "ig", "fb"].filter(function(p){ return s.c[p]; }).map(function(p){ return '<span class="vd-pb s" style="background:' + VD_P[p].c + '">' + VD_P[p].n + " " + s.c[p] + '</span>'; }).join("") + '</div>'
+    + '<p class="wa-meta">Envoyées par Théo ' + s.w.T + ' · Alessia ' + s.w.A + (s.ex ? ' · ' + s.ex + ' déjà dans la liste (ignorée' + (s.ex > 1 ? "s" : "") + ')' : "") + '</p>';
+}
+function waSheet(){
+  var mn = waIso(WA.items.reduce(function(a, x){ return x.d < a ? x.d : a; }, WA.items[0].d)), mx = waIso(WA.newest);
+  openSheet("Importer une discussion WhatsApp", '<div class="wa"><div class="wa-file">' + WA_IC + '<div><b>' + h(WA.file) + '</b><small>' + WA.items.length + ' liens vidéo · du ' + h(waDay(mn)) + ' au ' + h(waDay(mx)) + '</small></div></div>'
+    + '<div class="field"><label for="waFrom">Depuis le</label><input id="waFrom" type="date" min="' + mn + '" max="' + mx + '" value="' + waIso(WA.from) + '"></div>'
+    + '<div id="waSum">' + waSumHTML() + '</div>'
+    + '<p class="rg-hint">Elles arrivent dans « À voir », chacune à la date où elle a été envoyée. Les titres et les vignettes arrivent ensuite, petit à petit, quand l\'appli est ouverte.</p>'
+    + '<div class="vd-btns"><button type="button" class="btn light" data-act="vd-wa-no">Annuler</button><button type="button" class="btn green" id="waGo" data-act="vd-wa-go">Importer</button></div></div>', function(){
+    var inp = document.getElementById("waFrom");
+    var upd = function(){ var v = inp.value; if (v){ var p = v.split("-"); WA.from = new Date(+p[0], +p[1] - 1, +p[2]); } document.getElementById("waSum").innerHTML = waSumHTML(); var n = waSum().add, g = document.getElementById("waGo"); g.textContent = n ? "Importer " + n + " vidéo" + (n > 1 ? "s" : "") : "Rien de nouveau"; };
+    inp.onchange = upd; inp.oninput = upd; upd();
+  });
+}
+function waDay(iso){ var p = iso.split("-"); return +p[2] + " " + MOIS[+p[1] - 1] + " " + p[0]; }
+function waGo(){
+  var s = waSum(), L = s.L, imp = "wa" + Date.now(), made = [], merged = [], i = 0;
+  if (!s.add){ closeSheet(); toast("Toutes ces vidéos sont déjà dans la liste."); return; }
+  closeSheet(); VD_HOLD = Date.now() + 9000;
+  toast("Import de " + s.add + " vidéos…");
+  var one = function(x){
+    var e = waFind(x);
+    if (e){
+      var pb = {}, any = false; Object.keys(x.by).forEach(function(k){ if (!(e.by || {})[k]){ pb[k] = x.by[k].toISOString(); any = true; } });
+      if (!any) return Promise.resolve();
+      merged.push({k:e._id, keys:Object.keys(pb)}); return vidRef(e._id).merge({by:pb});
+    }
+    var v = x.v, by = {}; Object.keys(x.by).forEach(function(k){ by[k] = x.by[k].toISOString(); });
+    var d = {p:v.p, id:v.id || null, kind:v.kind || null, short:v.short || null, url:v.url, raw:v.raw || v.url, title:"", author:"", thumb:"", dur:0, by:by, at:x.d.toISOString(), seen:null, react:{}, enr:0, imp:imp};
+    made.push(x.k); return vidRef(x.k).set(d);
+  };
+  var next = function(){ if (i >= L.length) return Promise.resolve(); var x = L[i++]; return one(x).then(next); };
+  /* 4 écritures à la fois */
+  Promise.all([next(), next(), next(), next()]).then(function(){
+    WA = null; if (S.view !== "videos") location.hash = "videos"; S.vidTab = "voir"; render();
+    toast(made.length + " vidéo" + (made.length > 1 ? "s" : "") + " importée" + (made.length > 1 ? "s" : "") + " dans « À voir ».", {undo:function(){
+      VD_HOLD = Date.now() + 5000;
+      S.vids.filter(function(y){ return y.imp === imp; }).forEach(function(y){ vidRef(y._id).delete().catch(function(){}); });
+      merged.forEach(function(m){ var u = {}; m.keys.forEach(function(k){ u[k] = null; }); vidRef(m.k).merge({by:u}).catch(function(){}); });
+    }});
+    setTimeout(vidEnrichNext, 9500);
+  }, vidErr);
 }
 function vidSheet(k){
   var x = S.vids.find(function(y){ return y._id === k; }); if (!x) return;
@@ -3572,6 +3684,9 @@ function vdAct(act, b){
   switch (act){
     case "vd-tab": S.vidTab = b.dataset.t; render(); return true;
     case "vd-add": vidAddSheet(); return true;
+    case "vd-wa": waPick(); return true;
+    case "vd-wa-no": WA = null; closeSheet(); return true;
+    case "vd-wa-go": if (WA) waGo(); return true;
     case "vd-paste": if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(function(t){ var u = document.getElementById("vdUrl"); if (u) u.value = t.trim(); }, function(){ toast("Colle le lien à la main (appui long dans le champ)."); }); return true;
     case "vd-soiree": var L0 = vidLists().voir.slice().reverse(); vdOpen(L0, 0); return true;
     case "vd-open":
