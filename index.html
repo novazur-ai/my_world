@@ -2092,6 +2092,67 @@ body.by-on #navFade{display:none}
 .sl-moon{width:58px;height:58px;border-radius:50%;background:#DCE1F7;color:#2E3A8C;display:grid;place-items:center;margin-bottom:4px}
 .sl-empty-btns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;justify-content:center}
 .sl-empty-btns .btn-line{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+/* ===== MyWorld_1.63 : version PC (écran d'au moins 1100 px avec souris). Même appli, mêmes données : seule la mise en page change ===== */
+body.pc #app{max-width:none;padding-bottom:40px;overflow:visible;box-shadow:none}
+body.pc nav.tabs,body.pc #navFade{display:none!important}
+body.pc .sky{border-radius:0 0 36px 36px!important}
+body.pc .hd.pc-hero{height:auto;padding:0 0 8px;container-type:normal}
+.pc-bar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;max-width:1440px;margin:0 auto;padding:18px 32px 0;box-sizing:border-box}
+.pc-logo{font-family:var(--f-hand);font-size:21px;font-weight:900;color:#FFFFFF;text-decoration:none;text-shadow:0 1px 8px rgba(0,0,0,.22);margin-right:6px;white-space:nowrap}
+.pc-nav{display:flex;gap:6px;flex-wrap:wrap}
+.pc-nl{display:inline-flex;align-items:center;gap:4px;padding:8px 15px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#FFFFFF;font:inherit;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer}
+.pc-nl:hover{background:rgba(255,255,255,.3)}
+.pc-nl[aria-current="page"]{background:#FFFFFF;color:#0B3A5C}
+.pc-sp{flex:1}
+.pc-search{display:flex;align-items:center;gap:8px;width:320px;max-width:28vw;box-sizing:border-box;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.2);color:#FFFFFF}
+.pc-search:focus-within{background:rgba(255,255,255,.3);box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.pc-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#FFFFFF;font:inherit;font-size:14px}
+.pc-search input::placeholder{color:rgba(255,255,255,.88)}
+.pc-search kbd{font:inherit;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.pc-add{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px;border:0;border-radius:12px;background:#FFFFFF;color:#0B3A5C;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.pc-ic{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#FFFFFF;cursor:pointer}
+.pc-ic:hover,.pc-add:hover{filter:brightness(1.06)}
+.pc-menu{position:absolute;top:64px;z-index:40;min-width:240px;display:grid;gap:2px;padding:8px;border-radius:16px;background:#FFFFFF;box-shadow:0 16px 40px rgba(11,58,92,.24)}
+.pc-menu[hidden]{display:none}
+.pc-mi{display:flex;align-items:center;gap:12px;padding:7px 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;font-weight:700;color:#10263D;text-align:left;cursor:pointer}
+.pc-mi:hover,.pc-mi:focus-visible{background:#EEF3F8}
+.pc-mic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px}
+.pc-mic svg{width:18px;height:18px}
+.pc-greet{position:relative;z-index:2;display:flex;align-items:flex-end;gap:20px;max-width:1440px;margin:0 auto;padding:28px 32px 50px;box-sizing:border-box}
+.pc-gt{flex:1;min-width:0}
+body.pc .pc-greet .wpill,body.pc .pc-greet .wp-duo{position:relative;right:auto;top:auto;flex:none}
+.pc-side .ht{aspect-ratio:auto;min-height:104px}
+.pc-greet h1{font-family:var(--f-hand);font-size:40px;font-weight:900;line-height:1.1;color:#FFFFFF;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.pc-sub{margin-top:6px;font-size:15px;font-weight:800;color:rgba(255,255,255,.95);text-shadow:0 1px 6px rgba(0,0,0,.25)}
+body.sky-light .pc-logo,body.sky-light .pc-greet h1,body.sky-light .pc-sub{color:#1E2530;text-shadow:0 1px 6px rgba(255,255,255,.4)}
+body.sky-light .pc-nl:not([aria-current="page"]),body.sky-light .pc-ic,body.sky-light .pc-search{background:rgba(255,255,255,.55);color:#1E2530}
+body.sky-light .pc-search input,body.sky-light .pc-search input::placeholder{color:#1E2530}
+body.sky-light .pc-search kbd{border-color:rgba(30,37,48,.35)}
+body.pc .hd.pc-hero>.hd2{max-width:760px;margin:22px auto 0;box-sizing:border-box}
+body.pc #view{max-width:760px;margin:0 auto}
+body.pc[data-view="accueil"] #view,body.pc[data-view="notes"] #view{max-width:none}
+.pc-home{position:relative;z-index:3;display:flex;align-items:flex-start;gap:22px;max-width:1440px;margin:-44px auto 0;padding:0 28px;box-sizing:border-box}
+body.pc.ne-open .pc-home{padding-right:440px}
+.pc-side{flex:0 0 310px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.pc-side>.section{margin:0!important;padding:0!important}
+.pc-side .ht-row{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;padding:0;margin:0}
+.pc-card{background:#FFFFFF;border-radius:20px;padding:14px 16px;box-shadow:0 10px 26px rgba(11,58,92,.10)}
+.pc-card .lt-card{box-shadow:none;border:0;border-radius:12px}
+.pc-card .lt-row{padding:6px 4px;min-height:46px}
+.pc-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.pc-h h2{font-size:16px;font-weight:900;color:var(--ink)}
+.pc-main{flex:1;min-width:0;padding:6px 6px 20px;border-radius:24px;background:#FFFFFF;box-shadow:0 10px 26px rgba(11,58,92,.10)}
+.pc-main>.section{margin-top:14px!important}
+.pc-nt{flex:1;min-width:0;font-family:var(--f-hand);font-size:24px;font-weight:900;color:var(--ink)}
+body.pc .n-grid:not(.liste){grid-template-columns:repeat(3,minmax(0,1fr))}
+body.pc .ncard2{cursor:pointer;transition:transform .15s,box-shadow .15s}
+body.pc .ncard2:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(30,30,45,.16)}
+body.pc .ncard2.pc-on{outline:2.5px solid #2D7BEF;outline-offset:1px}
+body.pc.ne-open{overflow:auto}
+body.pc .note-editor{left:auto;right:24px;top:var(--pcEdTop,24px);bottom:24px;width:390px;z-index:30;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(11,58,92,.28)}
+body.pc .sheet-wrap,body.pc .add-wrap{align-items:center}
+body.pc .sheet{border-radius:22px;max-height:84vh}
+body.pc .add-sheet{border-radius:28px}
 </style>
 </head>
 <body>
@@ -2990,10 +3051,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.62";
+var APP_VERSION = "MyWorld_1.63";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.63", "d": "2026-12-01", "t": "My World sur ordinateur", "l": ["Sur un écran d'ordinateur, My World s'affiche en grand : le ciel en haut avec le menu, ta journée à gauche, tes notes en grille et la note ouverte à droite.", "C'est la même appli et les mêmes données que sur ton téléphone : tout est synchronisé.", "Raccourcis : Ctrl K pour chercher une note, Échap pour la fermer."]},
   {"v": "1.62", "d": "2026-12-01", "t": "Accueil : le mois dans la semaine", "l": ["La date en haut à gauche de l'accueil a disparu.", "Le bloc de la semaine affiche le mois que tu regardes, et il change quand tu fais glisser les semaines."]},
   {"v": "1.61", "d": "2026-12-01", "t": "Courses : liste dite d'un trait", "l": ["« Lait des pommes de terre du gel douche des cotons-tiges » donne 4 articles : chaque « du, des, de la, un, une, deux… » commence un nouvel article (« pommes de terre » reste entier).", "Marche avec l'ajout en bloc et avec « courses … » au +."]},
   {"v": "1.60", "d": "2026-12-01", "t": "Courses : ajout en bloc", "l": ["Nouveau bouton « Ajout en bloc » dans Courses : le micro reste ouvert et chaque article que tu dis est ajouté tout de suite (« lait », « deux baguettes », « du beurre et des œufs »…).", "« C'est tout » ou le bouton Terminé pour finir, avec Annuler pour tout retirer."]},
@@ -4791,13 +4853,93 @@ function gzDrag(el){
 document.addEventListener("keydown", function(e){ if (e.key === "Escape" && document.getElementById("gzPop")) gzClose(); });
 function fmtShort(d){ var x = parseISO(String(d).slice(0,10)); return x.getDate() + " " + MOIS[x.getMonth()]; }
 
+/* ===== MyWorld_1.63 : version PC =====
+   Écran d'au moins 1100 px avec une souris : la même appli (mêmes données Firebase, mêmes fonctions), avec une autre mise en page :
+   le ciel en grand bandeau, le menu dans le ciel, une colonne « Aujourd'hui », les notes en grille et la note ouverte à droite.
+   Pour garder l'affichage téléphone sur un ordi : ?mobile=1 */
+var PC_MQ = window.matchMedia ? window.matchMedia("(min-width: 1100px) and (hover: hover) and (pointer: fine)") : null;
+function pcOn(){ return !!(PC_MQ && PC_MQ.matches) && !/[?&]mobile=1\b/.test(location.search); }
+function pcHomeView(v){ return v === "accueil" || v === "notes"; }
+var PC_SUN = {};
+function pcSun(){
+  var p = mtPlace(), k = iso(today()) + "," + p.lat + "," + p.lon;
+  if (PC_SUN.k !== k){ var t = null; try { t = ASTRO.sunTimes(today(), p.lat, p.lon); } catch(e){} PC_SUN = {k:k, t:t}; }
+  return PC_SUN.t;
+}
+function pcHm(d){ return d.getHours() + " h " + pad(d.getMinutes()); }
+function pcGreetHTML(){
+  ensureMeteo();
+  var g = greetText().split(" · ")[0].replace(", ", " "), p = mtPlace(), st = pcSun(), bits = [cap(fmtDay(today()))];
+  if (p.name) bits.push(p.name);
+  if (st && st.rise) bits.push("lever " + pcHm(st.rise));
+  if (st && st.set) bits.push("coucher " + pcHm(st.set));
+  return '<div class="pc-greet"><div class="pc-gt"><h1>' + h(g) + '</h1><p class="pc-sub">' + h(bits.join(" · ")) + '</p></div>' + newsPillHTML() + '</div>';
+}
+var PC_GEAR = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+var PC_MIC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+var PC_NAV = [["accueil","Accueil"],["listes","Rappels"],["courses","Courses"],["videos","Vidéos"]];
+function pcBarHTML(){
+  var v = S.view, cur = pcHomeView(v) ? "accueil" : v, inNav = PC_NAV.some(function(l){ return l[0] === cur; });
+  var nav = PC_NAV.map(function(l){ return '<a href="#' + l[0] + '" class="pc-nl"' + (cur === l[0] ? ' aria-current="page"' : '') + '>' + l[1] + '</a>'; }).join("")
+    + '<button type="button" class="pc-nl" data-act="pc-more" aria-expanded="false" aria-controls="pcMenu"' + (inNav ? '' : ' aria-current="page"') + '>Plus<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+  var menu = FAN_APPS.filter(function(a){ return !a.soon && a.k !== "notes" && a.k !== "reglages" && !PC_NAV.some(function(l){ return l[0] === a.k; }); }).map(function(a){
+    return '<button type="button" class="pc-mi" data-act="pc-go" data-app="' + h(a.k) + '"><span class="pc-mic" style="background:' + a.bg + ';color:' + a.ink + '">' + a.ic + '</span>' + h(a.n) + '</button>'; }).join("");
+  var search = pcHomeView(v) ? '<label class="pc-search">' + ICON.search + '<span class="sr">Rechercher des notes</span><input id="noteSearch" type="search" placeholder="Chercher une note…" value="' + h(S.noteQuery) + '" autocomplete="off"><kbd aria-hidden="true">Ctrl K</kbd></label>' : "";
+  var mic = (window.SpeechRecognition || window.webkitSpeechRecognition) ? '<button type="button" class="pc-ic" data-act="add-open" aria-label="Dicter">' + PC_MIC + '</button>' : "";
+  return '<div class="pc-bar"><a href="#accueil" class="pc-logo">My World</a><nav class="pc-nav" aria-label="Menu">' + nav + '</nav><span class="pc-sp"></span>' + search + mic
+    + '<button type="button" class="pc-add" data-act="pc-add">' + LT_PLUS + 'Ajouter</button><button type="button" class="pc-ic" data-act="pc-go" data-app="reglages" aria-label="Réglages">' + PC_GEAR + '</button>'
+    + '<div class="pc-menu" id="pcMenu" hidden>' + menu + '</div></div>';
+}
+function pcHomeHTML(){
+  var td = todosOpen().filter(function(x){ return todoMoment(x) === "auj"; }).sort(function(a, b){ return String(rmDate(a)).localeCompare(String(rmDate(b))); });
+  var rap = td.length ? '<section class="pc-card" aria-labelledby="pcRapT"><div class="pc-h"><h2 id="pcRapT">Rappels du jour</h2><a href="#listes" class="link-btn">Tout voir</a></div><div class="lt-card">'
+    + td.map(function(x){ var lt = todoLate(x); return rmRow(x, lt ? rmDate(x) : null, lt); }).join("") + '</div></section>' : "";
+  return '<div class="pc-home"><aside class="pc-side" aria-label="Aujourd\'hui">' + weekStripHTML() + homeProgHTML() + rap + homeTilesHTML() + '</aside><div class="pc-main">' + viewNotes() + '</div></div>';
+}
+function pcMore(b){
+  var m = document.getElementById("pcMenu"); if (!m) return;
+  var open = m.hidden; m.hidden = !open; b.setAttribute("aria-expanded", String(open));
+  if (open){ m.style.left = b.offsetLeft + "px"; var f = m.querySelector(".pc-mi"); if (f) f.focus(); }
+}
+function pcMenuClose(){ var m = document.getElementById("pcMenu"); if (m && !m.hidden){ m.hidden = true; var b = document.querySelector('[data-act="pc-more"]'); if (b) b.setAttribute("aria-expanded", "false"); } }
+document.addEventListener("click", function(e){ if (e.target.closest && !e.target.closest('#pcMenu,[data-act="pc-more"]')) pcMenuClose(); }, true);
+/* la note ouverte se range à droite, sous le ciel (elle remonte quand on fait défiler) */
+function pcEdTop(){
+  if (!document.body.classList.contains("pc")) return;
+  var hero = document.getElementById("hero"); if (!hero) return;
+  var b = hero.getBoundingClientRect().bottom + (pcHomeView(S.view) ? -44 : 12);
+  document.body.style.setProperty("--pcEdTop", Math.max(16, Math.round(b)) + "px");
+}
+window.addEventListener("scroll", function(){ if (NE) pcEdTop(); }, {passive:true});
+function pcMark(id){
+  document.querySelectorAll(".ncard2.pc-on").forEach(function(c){ c.classList.remove("pc-on"); });
+  if (id) document.querySelectorAll(".ncard2").forEach(function(c){ if (c.dataset.id === id) c.classList.add("pc-on"); });
+}
+/* raccourcis : Ctrl K (ou Cmd K) = chercher une note ; Échap = fermer la note ouverte ou le menu Plus */
+document.addEventListener("keydown", function(e){
+  if (!document.body.classList.contains("pc")) return;
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "k" || e.key === "K")){
+    e.preventDefault();
+    var go = function(){ var s = document.getElementById("noteSearch"); if (s){ s.focus(); s.select(); } };
+    if (pcHomeView(S.view)) go(); else { location.hash = "accueil"; setTimeout(go, 120); }
+    return;
+  }
+  if (e.key === "Escape"){
+    var m = document.getElementById("pcMenu"); if (m && !m.hidden){ e.preventDefault(); pcMenuClose(); return; }
+    if (NE && !document.querySelector(".sheet-wrap") && document.getElementById("addRoot").hidden){ var pop = document.getElementById("nePop"); if (pop && !pop.hidden) return; e.preventDefault(); neBack(); }
+  }
+});
+if (PC_MQ){ var pcChange = function(){ try { if (S.view){ render(); if (NE) pcEdTop(); } } catch(e){} };
+  if (PC_MQ.addEventListener) PC_MQ.addEventListener("change", pcChange); else if (PC_MQ.addListener) PC_MQ.addListener(pcChange); }
+
 function render(){
-  var v = S.view;
+  var v = S.view, pc = pcOn(), pcH = pc && pcHomeView(v);
+  document.body.classList.toggle("pc", pc);
   if (v !== "voix" && VX && (VX.rec || VX.ph === "listen")){ vxStop(); VX.ph = "idle"; }
   document.body.setAttribute("data-view", v);
   var hero = document.getElementById("hero");
-  hero.className = "hd" + (v === "accueil" ? "" : " small");
-  hero.innerHTML = heroHTML();
+  hero.className = "hd" + (v === "accueil" && !pc ? "" : " small") + (pc ? " pc-hero" : "");
+  hero.innerHTML = pc ? pcBarHTML() + (pcH ? pcGreetHTML() : heroHTML()) : heroHTML();
   document.getElementById("captureZone").hidden = true; /* l'ajout passe par le bouton + */
   if (v === "accueil") document.getElementById("bubbleZone").innerHTML = "";
   if (v === "gazette") markGazetteSeen(); else S.gazNew = {};
@@ -4805,15 +4947,16 @@ function render(){
   document.getElementById("gazBadge").hidden = !unseenN;
   document.getElementById("gazBadgeSr").textContent = unseenN ? ", " + unseenN + " nouveauté" + (unseenN > 1 ? "s" : "") : "";
   var ae = document.activeElement, keepRg = v === "reglages" && document.getElementById("rgPage") && ae && ae.closest && ae.closest("#rgPage") && (ae.tagName === "TEXTAREA" || (ae.tagName === "INPUT" && /^(text|date|search)$/.test(ae.type)));
-  var html = keepRg ? "" : v === "reglages" ? settingsHTML() : v === "voix" ? vxHTML() : v === "jeu" ? "" : v === "listes" ? viewListes() : v === "courses" ? viewCourses() : v === "cartes" ? viewCartes() : v === "anniv" ? viewAnniv() : v === "videos" ? viewVideos() : v === "sommeil" ? viewSommeil() : v === "bienetre" ? viewBienetre() : v === "conclusions" ? viewConclusions() : v === "fiche" ? viewFiche() : v === "gazette" ? viewGazette() : v === "meteo" ? viewMeteo() : v === "notes" ? viewNotes() : viewAccueil();
+  var html = keepRg ? "" : pcH ? pcHomeHTML() : v === "reglages" ? settingsHTML() : v === "voix" ? vxHTML() : v === "jeu" ? "" : v === "listes" ? viewListes() : v === "courses" ? viewCourses() : v === "cartes" ? viewCartes() : v === "anniv" ? viewAnniv() : v === "videos" ? viewVideos() : v === "sommeil" ? viewSommeil() : v === "bienetre" ? viewBienetre() : v === "conclusions" ? viewConclusions() : v === "fiche" ? viewFiche() : v === "gazette" ? viewGazette() : v === "meteo" ? viewMeteo() : v === "notes" ? viewNotes() : viewAccueil();
   if (S.dbState === "off") html = '<section class="section gut" style="margin-top:24px"><div class="card soft-empty">Tes données ne sont pas disponibles pour l\'instant. Vérifie ta connexion, puis recharge l\'appli.</div></section>' + html;
   if (!keepRg) document.getElementById("view").innerHTML = html;
   if (v === "reglages" && !keepRg) mountSettings();
   if (v === "meteo") document.getElementById("app").style.setProperty("--mtH", hero.offsetHeight + "px");
-  if (v === "accueil") hnBind();   /* 1.23 : tirer les notes pour en créer une */
-  if (v === "notes"){ afterNotesRender(); if (!S.purged && S.notesLoaded){ S.purged = true; purgeOldNotes(); } }
+  if (v === "accueil" && !pc) hnBind();   /* 1.23 : tirer les notes pour en créer une */
+  if (v === "notes" || pcH){ afterNotesRender(); if (!S.purged && S.notesLoaded){ S.purged = true; purgeOldNotes(); } }
   if (S.evOpen && !document.getElementById("evRoot").hidden) openEvent(S.evOpen.gid, S.evOpen.did, S.evOpen.d, true);
   document.querySelectorAll("nav.tabs a").forEach(function(a){ if (a.dataset.tab === v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }); var nap = document.querySelector(".nav-apps"); if (nap) nap.classList.toggle("cur", isApp(v));
+  if (NE) pcEdTop();
   if (window.SKY_REMEASURE) SKY_REMEASURE();
   gameSync();
 }
@@ -4856,8 +4999,9 @@ function gameOff(){
   function code(){ var d = mtData(); return d && d.current ? d.current.weather_code : 0; }
   function measure(){
     var app = document.getElementById("app"), hero = document.getElementById("hero"); if (!app || !hero) return null;
-    var top0 = app.getBoundingClientRect().top + window.scrollY, H, strip = S.view === "accueil" ? document.querySelector(".wstrip") : null;
-    if (S.view === "accueil") H = strip ? strip.getBoundingClientRect().top + window.scrollY - top0 + strip.offsetHeight * .5 : hero.offsetHeight + 60;
+    var top0 = app.getBoundingClientRect().top + window.scrollY, H, pcb = document.body.classList.contains("pc"), strip = S.view === "accueil" && !pcb ? document.querySelector(".wstrip") : null;
+    if (pcb && (S.view === "accueil" || S.view === "notes")) H = hero.offsetHeight;   /* MyWorld_1.63 : version PC, les blocs chevauchent le ciel */
+    else if (S.view === "accueil") H = strip ? strip.getBoundingClientRect().top + window.scrollY - top0 + strip.offsetHeight * .5 : hero.offsetHeight + 60;
     else if (S.view === "meteo") H = hero.offsetHeight + 8;
     else H = hero.offsetHeight + 10;
     H = Math.round(H); if (app._bandH !== H){ app._bandH = H; app.style.setProperty("--bandH", H + "px"); }
@@ -7097,7 +7241,7 @@ function noteCard(n){
   var bg = noteBg(n.bg), thumb = n.thumb ? '<div class="nc-img"><img data-mid="' + h(n.thumb) + '" alt=""></div>' : "";
   var preview = (n.text || "").split("\n").filter(function(l){ return l.trim(); }).slice(0, 5).join("\n");
   var sel = S.nSel && S.nSel.indexOf(n._id) >= 0;
-  return '<button type="button" class="ncard2 bg-' + bg.id + (bg.dark ? " dark" : "") + (sel ? " sel" : "") + '" data-act="note-open" data-id="' + h(n._id) + '" style="' + noteBgStyle(bg.id) + '"' + (S.nSel ? ' aria-pressed="' + sel + '"' : '') + '>'
+  return '<button type="button" class="ncard2 bg-' + bg.id + (bg.dark ? " dark" : "") + (sel ? " sel" : "") + (NE && NE.note._id === n._id ? " pc-on" : "") + '" data-act="note-open" data-id="' + h(n._id) + '" style="' + noteBgStyle(bg.id) + '"' + (S.nSel ? ' aria-pressed="' + sel + '"' : '') + '>'
     + '<span class="nc-chk" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
     + thumb + '<span class="nc-body">' + (n.title ? '<span class="nc-t">' + h(n.title) + '</span>' : "")
     + (preview ? '<span class="nc-p">' + h(preview) + '</span>' : (!n.title && !thumb ? '<span class="nc-p nc-empty">Note vide</span>' : ""))
@@ -7106,9 +7250,10 @@ function noteCard(n){
 function viewNotes(){
   var pr = notePrefs(), folders = noteFolders(), list = sortedNotes();
   var chips = [["__all","Tous"]].concat(folders.map(function(f){ return [f, f]; })).concat([["__none","Sans catégorie"]]).map(function(c){ return '<button type="button" class="tchip" data-act="note-folder" data-f="' + h(c[0]) + '" aria-pressed="' + (S.noteFolder === c[0]) + '">' + h(c[1]) + '</button>'; }).join("");
-  var tools = '<div class="n-tools"><label class="n-search">' + ICON.search + '<span class="sr">Rechercher des notes</span><input id="noteSearch" type="search" placeholder="Rechercher des notes" value="' + h(S.noteQuery) + '" autocomplete="off"></label><div class="n-seg"><button type="button" data-act="note-folders" aria-label="Dossiers">' + ICON.folder + '</button><button type="button" data-act="note-prefs" aria-label="Options des notes">' + ICON.more + '</button><button type="button" class="n-seg-add" data-act="note-new" aria-label="Nouvelle note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>';
+  var pcN = pcOn() && pcHomeView(S.view);   /* MyWorld_1.63 : sur PC la recherche est dans le ciel, et les notes sur 3 colonnes */
+  var tools = '<div class="n-tools">' + (pcN ? '<h2 class="pc-nt">Mes notes</h2>' : '<label class="n-search">' + ICON.search + '<span class="sr">Rechercher des notes</span><input id="noteSearch" type="search" placeholder="Rechercher des notes" value="' + h(S.noteQuery) + '" autocomplete="off"></label>') + '<div class="n-seg"><button type="button" data-act="note-folders" aria-label="Dossiers">' + ICON.folder + '</button><button type="button" data-act="note-prefs" aria-label="Options des notes">' + ICON.more + '</button><button type="button" class="n-seg-add" data-act="note-new" aria-label="Nouvelle note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>';
   var fsz = '--nfs:' + ({petite:13, moyenne:14, grande:16})[pr.size] + 'px';
-  var cols = pr.layout === "liste" ? '<div class="n-col">' + list.map(noteCard).join("") + '</div>' : [0, 1].map(function(c){ return '<div class="n-col">' + list.filter(function(x, i){ return i % 2 === c; }).map(noteCard).join("") + '</div>'; }).join("");
+  var cols = pr.layout === "liste" ? '<div class="n-col">' + list.map(noteCard).join("") + '</div>' : (pcOn() ? [0, 1, 2] : [0, 1]).map(function(c, j, A){ return '<div class="n-col">' + list.filter(function(x, i){ return i % A.length === c; }).map(noteCard).join("") + '</div>'; }).join("");
   var body = list.length ? '<div class="n-grid' + (pr.layout === "liste" ? " liste" : "") + '" style="' + fsz + '">' + cols + '</div>'
     : '<div class="card soft-empty" style="margin-top:14px">' + (S.noteQuery ? "Aucune note ne correspond à ta recherche." : liveNotes().length ? "Aucune note dans ce dossier." : "Pas encore de note. Touche le <b>+</b> en haut pour écrire, dessiner, ajouter une photo ou t'enregistrer.") + '</div>';
   var selTop = '<div class="nsel-top"><button type="button" class="n-icbtn" data-act="nsel-exit" aria-label="Annuler la sélection">' + ICON.close + '</button><b id="nselN" aria-live="polite">' + nselLabel() + '</b><button type="button" class="nsel-all" data-act="nsel-all">' + nselAllLabel() + '</button></div>';
@@ -7642,6 +7787,7 @@ function openNote(id, preset, from){
   try { var O = noteOpens(); O[id] = (O[id] || 0) + 1; localStorage.setItem("mw-nopen", JSON.stringify(O)); } catch(e){}
   var n = id ? S.notes.find(function(x){ return x._id === id; }) : null;
   if (id && !n) return;
+  var pcSw = !!NE && pcOn(); if (pcOn()) from = null;   /* MyWorld_1.63 : sur PC la note s'ouvre à droite, sans morphing depuis la carte */
   if (NE) closeNote(true, true);
   var isNew = !n;
   n = n ? Object.assign({}, n) : {_id: db.collection("notes").newId(), title:"", html:"", text:"", folder: (S.noteFolder !== "__all" && S.noteFolder !== "__none") ? S.noteFolder : null, bg:"papier", pinned:false, createdAt: nowISO(), updatedAt: nowISO()};
@@ -7660,6 +7806,7 @@ function openNote(id, preset, from){
     + '<div class="ne-pop" id="nePop" hidden></div><input type="file" id="neFile" accept="image/*" hidden>';
   document.body.appendChild(el);
   document.body.classList.add("ne-open");
+  if (pcOn()){ el.setAttribute("aria-modal", "false"); pcEdTop(); pcMark(n._id); }
   neAnimOpen(el, from);
   var body = el.querySelector("#neBody"), title = el.querySelector("#neTitle");
   body.querySelectorAll("figure[data-media]").forEach(hydrateFigure);
@@ -7692,7 +7839,7 @@ function openNote(id, preset, from){
   el.querySelector("#neBar").addEventListener("mousedown", function(e){ if (e.target.closest(".nf,.nb-tg,.nb-cp")) e.preventDefault(); });
   neCpBind(body);
   el.querySelector("#neFile").onchange = onPickImage;
-  history.pushState({ne:1}, "");
+  if (pcSw && history.state && history.state.ne) history.replaceState({ne:1}, ""); else history.pushState({ne:1}, "");
   if (isNew && !preset) setTimeout(function(){ body.focus(); }, from ? 300 : 60);
 }
 /* le curseur reste toujours visible au-dessus de la barre d'outils */
@@ -7966,9 +8113,9 @@ function closeNote(skipHistory, noAnim){
   document.removeEventListener("selectionchange", neFmtState);
   var el = document.getElementById("noteEd"), nid = ne.note._id;
   if (el){ el.id = ""; if (document.activeElement && el.contains(document.activeElement)) document.activeElement.blur();
-    if (noAnim) el.remove(); else neAnimClose(el, nid, function(){ el.remove(); }); }
+    if (noAnim) el.remove(); else if (pcOn()) el.animate([{opacity:1, transform:"none"}, {opacity:0, transform:"translateX(24px)"}], {duration:160, easing:"ease-in"}).onfinish = function(){ el.remove(); }; else neAnimClose(el, nid, function(){ el.remove(); }); }
   document.body.classList.remove("ne-open");
-  NE = null; S.fwFi = null;
+  NE = null; S.fwFi = null; pcMark(null);
   if (!skipHistory && history.state && history.state.ne) history.back();
 }
 function neBack(){ if (history.state && history.state.ne) history.back(); else closeNote(true); }
@@ -8342,6 +8489,9 @@ document.addEventListener("click", function(e){
   if (act === "apps"){ if (document.getElementById("appsFan").hidden){ try { localStorage.setItem("mw-apps-n", String((+localStorage.getItem("mw-apps-n") || 0) + 1)); } catch(er){} navHint(); fanOpen(); } else fanClose(); return; }
   if (act === "apps-close"){ fanClose(); return; }
   if (act === "fan-go"){ fanGo(b.dataset.app); return; }
+  if (act === "pc-more"){ pcMore(b); return; }   /* MyWorld_1.63 : version PC */
+  if (act === "pc-go"){ pcMenuClose(); if (b.dataset.app === "reglages") S.regOpen = ""; location.hash = b.dataset.app; return; }
+  if (act === "pc-add"){ addOpen("text"); return; }
   if (act === "tm-open"){ var tmx = TM.list.find(function(z){ return z.id === b.dataset.id; }); if (!tmx) return; var tme = new Date(tmx.end);
     openSheet(tmName(tmx), '<div class="tm-end"><p class="tm-end-n" id="tmLeft">' + tmFmt(tmx.end - Date.now()) + '</p><p class="tm-end-d">' + durLbl(tmx.sec) + ' · fin à ' + tme.getHours() + ' h ' + pad(tme.getMinutes()) + '</p><div class="tm-end-act"><button type="button" class="btn light rg-danger" data-act="tm-stop" data-id="' + tmx.id + '">Arrêter</button><button type="button" class="btn green" data-act="tm-ok">Continuer</button></div></div>');
     var tmi = setInterval(function(){ var el = document.getElementById("tmLeft"), z = TM.list.find(function(q){ return q.id === tmx.id; }); if (!el || !z){ clearInterval(tmi); return; } el.textContent = tmFmt(z.end - Date.now()); }, 250); return; }
