@@ -2988,10 +2988,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.60";
+var APP_VERSION = "MyWorld_1.61";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.61", "d": "2026-12-01", "t": "Courses : liste dite d'un trait", "l": ["« Lait des pommes de terre du gel douche des cotons-tiges » donne 4 articles : chaque « du, des, de la, un, une, deux… » commence un nouvel article (« pommes de terre » reste entier).", "Marche avec l'ajout en bloc et avec « courses … » au +."]},
   {"v": "1.60", "d": "2026-12-01", "t": "Courses : ajout en bloc", "l": ["Nouveau bouton « Ajout en bloc » dans Courses : le micro reste ouvert et chaque article que tu dis est ajouté tout de suite (« lait », « deux baguettes », « du beurre et des œufs »…).", "« C'est tout » ou le bouton Terminé pour finir, avec Annuler pour tout retirer."]},
   {"v": "1.59", "d": "2026-12-01", "t": "Dictée : le mot déclencheur", "l": ["« Nouveau rendez-vous le 5 décembre avec Will » remplit le 5 décembre et le quoi « Rdv avec Will » (plus « Nouveau rendez-vous »). Pareil pour « nouveau rappel », « crée un rendez-vous », « nouvel anniversaire »…", "Quand la dictée coupe « rendez-vous » en « rendez », c'est quand même compris."]},
   {"v": "1.58", "d": "2026-12-01", "t": "Rappels : une seule liste", "l": ["« À faire » et rappels ne font plus qu'une page Rappels : en retard, à venir (avec tes rendez-vous et anniversaires des 30 prochains jours) et sans date. Plus d'onglets.", "Un seul formulaire Rappel ou Anniversaire : le + de la page, le nouveau + du mois sur le jour choisi, et l'écran « Je n'ai pas bien compris », bien plus simple.", "Cocher un rappel ne donne plus d'XP."]},
@@ -8449,6 +8450,11 @@ function coItems(str){
     return x ? { t: cap(x), q: Math.max(1, Math.min(99, q)) } : null;
   }).filter(Boolean);
 }
+/* MyWorld_1.61 : une liste dite d'un trait (« lait des pommes de terre du gel douche des cotons-tiges ») : chaque « du / des / de la / de l' / un / une / deux… / 3 » commence un nouvel article.
+   « de » seul ne coupe pas (pommes de terre, pain de mie, noix de coco). */
+function coSplitSpoken(t){
+  return String(t || "").replace(/\s+(?=(?:du|des|de\s+la|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|quinze|vingt|\d{1,3})\s|de\s+l['’])/gi, ", ");
+}
 /* phrases du + : « courses : … », « acheter … », « ajoute … aux courses », « il faut racheter … » */
 function parseCourses(text){
   var t = stripPolite(String(text).trim().replace(/[.!]+$/, "")), m, what = null;
@@ -8457,7 +8463,7 @@ function parseCourses(text){
   else if ((m = /^(?:ajoute|ajouter|rajoute|rajouter|mets|mettre|met|note|noter)\s+([\s\S]+?)\s+(?:aux|dans\s+les|[àa]\s+(?:la|ma)\s+liste\s+de|dans\s+(?:la|ma)\s+liste\s+de|sur\s+(?:la|ma)\s+liste\s+de)\s+courses?$/i.exec(t))) what = m[1];
   else if ((m = /^(?:ajoute|ajouter|rajoute|rajouter|mets|mettre)\s+(?:aux|dans\s+les|[àa]\s+(?:la|ma)\s+liste\s+de)\s+courses?\s*[:,]?\s+([\s\S]+)$/i.exec(t))) what = m[1];
   if (!what) return null;
-  var items = coItems(what); return items.length ? { kind: "courses", items: items, title: "Courses" } : null;
+  var items = coItems(coSplitSpoken(what)); return items.length ? { kind: "courses", items: items, title: "Courses" } : null;
 }
 function coOpen(){ return S.items.filter(function(i){ return i.kind === "course"; }); }
 function coArch(){ return S.items.filter(function(i){ return i.kind === "course-arch"; }).sort(function(a, b){ return String(b.at).localeCompare(String(a.at)); }); }
@@ -8546,7 +8552,7 @@ function coBulkSay(txt){
   var end = /(?:^|\s)(c'?est tout|c est tout|termine|j'?ai fini|fini|stop|c'?est bon)$/.test(n);
   var t = txt.replace(/(?:^|\s)(?:c['’]?\s*est\s+tout|termin[ée]|j['’]?ai\s+fini|fini|stop|c['’]?\s*est\s+bon)[.!?]*\s*$/i, "")
     .replace(/^\s*(?:et\s+|puis\s+|aussi\s+|ensuite\s+|euh\s+|alors\s+)+/i, "").replace(/^\s*(?:(?:r?ajoute|mets|il\s+(?:me\s+)?faut|il\s+faut|j['’]ai\s+besoin\s+d['’]?e?|ach[eè]te|r?acheter)\s+)/i, "");
-  var its = coItems(t);
+  var its = coItems(coSplitSpoken(t));
   if (its.length){
     COB.last = Date.now();
     coAdd(its).then(function(made){ if (!COB) return; COB.made = COB.made.concat(made); });
