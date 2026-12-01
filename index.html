@@ -1306,6 +1306,12 @@ body.fan-on nav.tabs a,body.fan-on .nav-add{opacity:.35;pointer-events:none;tran
 .lt-hint{margin:0 4px;font-size:13px;font-weight:700;color:#85858F;line-height:1.45}
 .lt-empty{margin:0;padding:18px 16px;border-radius:16px;background:#fff;border:1px solid #E6ECF2;color:#7A7A85;font-weight:700;font-size:14px}
 .lt-menu{display:flex;flex-direction:column;gap:10px;margin-top:6px}.lt-menu .danger{color:#C2412D}
+.lt-red{color:#C2412D}.lt-bell.bd{background:#FAD3CB;color:#A8402F}.lt-bell svg{width:16px;height:16px}
+.rm-f .lt-seg{margin-bottom:14px}
+.wf-seg{margin:4px 0 12px}.wf-one{padding:0 2px}.wf-cur{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font-weight:800;color:#0B3A5C}
+.wf-oth{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 4px}.wf-oth>span{font-size:13px;font-weight:700;color:#5B6B7C;margin-right:2px}
+.wf-learn.sm{margin-top:10px;padding:10px 12px}.wf-learn.sm .wf-lt{font-size:12px}.rm-f .cp-f{margin-bottom:4px}
+.mpanel{grid-template-columns:44px minmax(0,1fr) 42px}.m-add{flex:0 0 auto;align-self:flex-start;width:42px;height:42px;border-radius:50%;border:0;background:#0B4F7C;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(11,79,124,.25)}
 .nk-p{font-size:15px;line-height:1.5;color:#26262C;margin:0 0 6px}
 .kw-line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EEF1F5;font-size:14px}.kw-line b{min-width:110px;font-weight:800}.kw-line span{flex:1;color:var(--muted)}
 .kw-del{border:0;background:#F1F3F6;border-radius:50%;width:32px;height:32px;font-size:18px;color:#5B6B7C;cursor:pointer}
@@ -2096,7 +2102,7 @@ body.by-on #navFade{display:none}
   <div class="gut" id="captureZone">
     <div id="bubbleZone"></div>
     <form class="capture" id="captureForm" autocomplete="off">
-      <label for="captureInput" class="sr">Ajoute un rendez-vous, un rappel, un « à faire », une note ou un anniversaire</label>
+      <label for="captureInput" class="sr">Ajoute un rappel, une note ou un anniversaire</label>
       <input id="captureInput" type="text" enterkeyhint="send" placeholder="Ajoute quelque chose…">
       <button class="btn-mic" id="micBtn" type="button" aria-label="Dicter" aria-pressed="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <button class="btn-add" id="captureBtn" type="submit" aria-label="Ajouter">
@@ -2972,10 +2978,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.57";
+var APP_VERSION = "MyWorld_1.58";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.58", "d": "2026-12-01", "t": "Rappels : une seule liste", "l": ["« À faire » et rappels ne font plus qu'une page Rappels : en retard, à venir (avec tes rendez-vous et anniversaires des 30 prochains jours) et sans date. Plus d'onglets.", "Un seul formulaire Rappel ou Anniversaire : le + de la page, le nouveau + du mois sur le jour choisi, et l'écran « Je n'ai pas bien compris », bien plus simple.", "Cocher un rappel ne donne plus d'XP."]},
   {"v": "1.57", "d": "2026-12-01", "t": "Import des vidéos WhatsApp", "l": ["Vidéos › Ajouter › « Importer une discussion WhatsApp » : choisis l'export (.txt) du groupe et la date de départ, toutes les vidéos arrivent dans « À voir » avec le bon prénom.", "Les titres et vignettes se remplissent petit à petit, en commençant par les plus anciennes (l'ordre de la soirée)."]},
   {"v": "1.56", "d": "2026-11-24", "t": "Vidéos Facebook qui ne se lisent pas", "l": ["Quand Facebook ne laisse pas lire une vidéo hors de son appli (souvent parce qu'elle n'est pas publique), la soirée affiche « Ouvrir dans Facebook » au lieu d'un écran noir.", "« Essayer quand même » lance le lecteur si tu veux vérifier. Pareil dans « Nos vidéos » d'Alessia."]},
   {"v": "1.55", "d": "2026-11-24", "t": "« Nos vidéos » pour Alessia", "l": ["Alessia a sa propre petite appli « Nos vidéos » (novazur-ai.github.io/my_world/videos/) : elle partage une vidéo vers elle et la vidéo arrive dans la même liste que la tienne.", "Même grille et même soirée qu'ici, de la plus ancienne à la plus récente, avec un bouton « My World ».", "Soirée : le bouton « Suivante » se touche bien même sous un long titre, et les boutons disparaissent à l'écran de fin."]},
@@ -3204,9 +3211,11 @@ function heroHTML(){
   var sub = "";
   if (S.view === "courses"){ var nc = coOpen().filter(function(x){ return !x.done; }).length; sub = '<p class="sub">' + (nc ? nc + " article" + (nc > 1 ? "s" : "") + " à prendre" : "Liste vide") + '</p>'; }
   if (S.view === "anniv"){ var bdn = bdItems().length, bdq = bdItems().filter(function(i){ return !i.md; }).length; sub = '<p class="sub">' + (bdn ? bdn + " anniversaire" + (bdn > 1 ? "s" : "") + (bdq ? " · " + bdq + " date" + (bdq > 1 ? "s" : "") + " à compléter" : "") : "Aucun pour l'instant") + '</p><button type="button" class="hd-add" data-act="bd-new">' + LT_PLUS + 'Ajouter</button>'; }
+  if (S.view === "listes"){ var lo = todosOpen(), nl = lo.filter(todoLate).length, nu = lo.filter(function(x){ return !rmDate(x); }).length;
+    sub = '<p class="sub">' + [nl ? nl + " en retard" : "", nu ? nu + " sans date" : "", lo.length - nl - nu ? (lo.length - nl - nu) + " à venir" : ""].filter(Boolean).join(" · ") + '</p><button type="button" class="hd-add" data-act="lt-add">' + LT_PLUS + 'Ajouter</button>'; }
   if (S.view === "videos"){ var vnv = vidLists().voir.length; sub = '<p class="sub">À regarder avec Alessia' + (vnv ? " · " + vnv + " pas encore vue" + (vnv > 1 ? "s" : "") : "") + '</p><button type="button" class="hd-add" data-act="vd-add">' + LT_PLUS + 'Ajouter</button>'; }
   if (S.view === "cartes"){ var nf = fidAll().length; sub = '<p class="sub">' + (nf ? nf + " carte" + (nf > 1 ? "s" : "") + " de fidélité" : "Aucune carte pour l'instant") + '</p>'; }
-  var title = S.view === "conclusions" ? "Conclusions" : S.view === "sommeil" ? "Sommeil" : S.view === "cartes" ? "Tes cartes" : S.view === "anniv" ? "Anniversaires" : S.view === "videos" ? "Vidéos" : S.view === "listes" ? "Tes listes" : S.view === "courses" ? "Tes courses" : S.view === "fiche" ? "Ta fiche" : S.view === "notes" ? "Notes" : "Les News";
+  var title = S.view === "conclusions" ? "Conclusions" : S.view === "sommeil" ? "Sommeil" : S.view === "cartes" ? "Tes cartes" : S.view === "anniv" ? "Anniversaires" : S.view === "videos" ? "Vidéos" : S.view === "listes" ? "Rappels" : S.view === "courses" ? "Tes courses" : S.view === "fiche" ? "Ta fiche" : S.view === "notes" ? "Notes" : "Les News";
   if (S.view === "gazette"){ var u = S.settings && S.settings.gazetteUpdatedAt, ds0 = gzDays();
     if (S.gzDay){ var nb = gzBatch(S.gzDay).length; title = "Les News"; sub = '<p class="sub">' + h(gzDayLabel(S.gzDay) + (S.gzDay === iso(today()) || S.gzDay === iso(addDays(today(), -1)) ? " · " + parseISO(S.gzDay).getDate() + " " + MOIS[parseISO(S.gzDay).getMonth()] : "") + " · " + nb + " info" + (nb > 1 ? "s" : "")) + '</p>'; }
     else sub = '<p class="sub"><span class="pulse" aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2F7440;margin-right:6px"></span>' + h(u ? (iso(new Date(u)) === iso(today()) ? "Mise à jour à " + new Date(u).getHours() + " h " + pad(new Date(u).getMinutes()) : "Mise à jour " + ago(u)) + " · " + ds0.length + " jour" + (ds0.length > 1 ? "s" : "") + " d'archives" : "En attente de la première mise à jour") + '</p>'; }
@@ -3941,7 +3950,7 @@ function homeTilesHTML(){
   }
   var T = {
     co: '<button type="button" class="ht ht-co" data-ht="co" data-act="home-go" data-k="courses" aria-label="Courses : ' + left + ' article' + (left > 1 ? 's' : '') + ' à prendre"><span class="ht-ic">' + HOME_IC.cart + '</span><span class="ht-k">Courses</span><span class="ht-v">' + left + '</span><span class="ht-bar"><i style="width:' + pct + '%"></i></span></button>',
-    td: '<button type="button" class="ht ht-td" data-ht="td" data-act="home-go" data-k="todo" aria-label="À faire aujourd\'hui : ' + td.length + (late ? ', dont en retard' : '') + '"><span class="ht-ic">' + HOME_IC.todo + '</span><span class="ht-k">À faire</span><span class="ht-v">' + td.length + (late ? '<i class="ht-late" aria-hidden="true"></i>' : '') + '</span></button>',
+    td: '<button type="button" class="ht ht-td" data-ht="td" data-act="home-go" data-k="todo" aria-label="Rappels du jour : ' + td.length + (late ? ', dont en retard' : '') + '"><span class="ht-ic">' + HOME_IC.todo + '</span><span class="ht-k">Rappels</span><span class="ht-v">' + td.length + (late ? '<i class="ht-late" aria-hidden="true"></i>' : '') + '</span></button>',
     nx: '<button type="button" class="ht ht-nx" data-ht="nx"' + open + ' aria-label="' + h(nx ? "Prochain : " + nxT + ", " + homeWhen(nx) : "Rien de prévu") + '"><span class="ht-ic">' + (bd ? HOME_IC.cake : HOME_IC.cal) + '</span><span class="ht-k">' + h(nx ? nxT : "Prochain") + '</span><span class="ht-v sm">' + h(nx ? homeWhen(nx) : "—") + '</span></button>',
     sl: homeSleepTileHTML() };
   /* MyWorld_1.11 : ordre choisi par Théo (appui long puis glisser), gardé dans settings.homeOrder */
@@ -4090,7 +4099,7 @@ function programmeHTML(){
     /* tes « à faire » du jour (et ceux en retard) */
     todosOpen().filter(function(x){ return todoMoment(x) === "auj"; }).forEach(function(x){
       var late = todoLate(x);
-      rows.push({cat:x.cat || "neutre", t:x.title, s:late ? "À faire · en retard" : "À faire", act:'<span class="prbtn" role="button" tabindex="0" data-act="todo-check" data-id="' + h(x._id) + '">C\'est fait</span>'});
+      rows.push({cat:x.cat || "neutre", t:x.title, s:late ? "Rappel · en retard" : "Rappel", act:'<span class="prbtn" role="button" tabindex="0" data-act="todo-check" data-id="' + h(x._id) + '">C\'est fait</span>'});
     });
   }
   eventsOn(di).forEach(function(e){
@@ -5146,7 +5155,7 @@ var KEYWORDS = [
   {re:/^(?:rdv|rendez[- ]vous)\b/i, k:"event", lbl:"rdv", d:"nouveau rendez-vous dans l'agenda"},
   {re:/^(?:rappelle[- ]?moi|rappelles[- ]?moi|rappel)\b/i, k:"rappel", lbl:"rappel, rappelle-moi", d:"nouveau rappel"},
   {re:/^note\b/i, k:"note", lbl:"note", d:"nouvelle note"},
-  {re:/^(?:à faire|a faire|todo|to-do|to do)\b/i, k:"todo", lbl:"à faire", d:"nouvel « à faire »"}
+  {re:/^(?:à faire|a faire|todo|to-do|to do)\b/i, k:"todo", lbl:"à faire", d:"nouveau rappel (comme « rappel »)"}
 ];
 /* Reconnaissance tolérante du premier mot (dictée rapide : « affaire » pour « à faire »…).
    On compare les 1 à 3 premiers mots collés, sans accents ni ponctuation, à des formes connues ;
@@ -5444,6 +5453,8 @@ function buildFinal(F, text){
       var later = !!F.later && !F.date;
       return {kind:"todo", title:t, due: later ? null : (F.date || iso(today())), later:later, cat: F.catManual && F.cat ? F.cat : guessCat(t, "", [], false)};
     case "rappel":
+      /* 1.58 : depuis un formulaire (écran « pas compris ») : jour + heure = agenda avec notification le matin même ; jour seul = dans la liste */
+      if (F.form){ var fd = F.date || (F.time ? iso(today()) : ""); if (fd && F.time) return {kind:"event", core:t, people:[], place:"", title:t, date:fd, time:F.time, endTime:null, reminder:false, cat:guessCat(t, "", [], false)}; return {kind:"rappel", title:t, due:fd || null}; }
       if (F.date && F.time) return {kind:"event", core:t, people:[], place:"", title:t, date:F.date, time:F.time, endTime:null, reminder:true, cat:"rappel"};
       if (F.date || F.time){ var dd = F.date || iso(today()); return {kind:"event", core:t, people:[], place:"", title:t, date:dd, time:F.time || "09:00", endTime:null, reminder:true, cat:"rappel"}; }
       return {kind:"rappel", title:t};
@@ -5493,8 +5504,8 @@ function describe(r){
   switch (r.kind){
     case "event": return "Rendez-vous « " + r.title + " » " + d + (r.time ? " à " + fmtTime(r.time) : "");
     case "birthday": return "Anniversaire de " + r.person + (d ? " · " + d : "");
-    case "todo": return "À faire : " + r.title + (r.later ? " · plus tard" : r.due && r.due !== iso(today()) ? " · " + fmtDay(parseISO(r.due)) : " · aujourd'hui");
-    case "rappel": return "Rappel sans date : " + r.title;
+    case "todo": return "Rappel : " + r.title + (r.later || !r.due ? " · sans date" : " · " + fmtDay(parseISO(r.due)));
+    case "rappel": return "Rappel : " + r.title + (r.due ? " · " + fmtDay(parseISO(r.due)) : " · sans date");
     case "note": return "Nouvelle note" + (r.title ? " « " + r.title + " »" : "") + (r.items && r.items.length ? " · " + r.items.length + " élément" + (r.items.length > 1 ? "s" : "") : r.text ? " : " + r.text.replace(/\n/g, " · ").slice(0, 60) + (r.text.length > 60 ? "…" : "") : "");
     case "courses": return "Courses : " + (r.items || []).map(function(i){ return i.t + (i.q > 1 ? " ×" + i.q : ""); }).join(", ");
     case "note-add": return "Ajouté à « " + (r.title || "ta note") + " » : " + r.items.join(", ").slice(0, 60);
@@ -5555,14 +5566,11 @@ function commit(r){
     return db.collection("notes").doc(tn._id).update({html:nh, text:textFromHTML(nh), updatedAt:nowISO(), deleted:false}).then(function(){ toast("Ajouté à « " + (tn.title || "ta note") + " »" + (placed.length ? " (ligne " + placed.join(", ") + ")" : "") + "."); });
   }
 
-  if (r.kind === "todo"){
-    return db.collection("items").add(Object.assign(base, {kind:"todo", cat:r.cat || "neutre", due:r.due || null, later:!!r.later, done:false})).then(function(ref){
-      toast("Ajouté à faire : " + base.title + (r.later ? " (plus tard)" : r.due && r.due !== iso(today()) ? " (" + fmtDay(parseISO(r.due)).toLowerCase() + ")" : "") + ".", ref && ref.id ? {undo:function(){ db.collection("items").doc(ref.id).delete().catch(dbErr); }} : undefined);
-    });
-  }
-  if (r.kind === "rappel"){
-    return db.collection("items").add(Object.assign(base, {kind:"rappel", done:false})).then(function(ref){
-      toast("Rappel noté : " + base.title + ".", ref && ref.id ? {undo:function(){ db.collection("items").doc(ref.id).delete().catch(dbErr); }} : undefined);
+  /* MyWorld_1.58 : « à faire » et rappels = un seul type, rappel (avec un jour facultatif, sans heure) */
+  if (r.kind === "todo" || r.kind === "rappel"){
+    var due = r.later ? null : (r.due || null);
+    return db.collection("items").add(Object.assign(base, {kind:"rappel", due:due, cat:r.cat || guessCat(base.title, "", [], false), done:false})).then(function(ref){
+      toast("Rappel noté : " + base.title + (due ? " (" + ltDay(due).toLowerCase() + ")" : "") + ".", ref && ref.id ? {undo:function(){ db.collection("items").doc(ref.id).delete().catch(dbErr); }} : undefined);
     });
   }
   // exploit
@@ -5570,7 +5578,7 @@ function commit(r){
   return award(base.title, stat, xp, r.skill).then(function(){ toast("Bien joué. +" + xp + " XP en " + STATS[stat].n + "."); burst(window.innerWidth/2, window.innerHeight - 150); });
 }
 
-var KIND_LBL = {courses:"Courses", event:"Rendez-vous", todo:"À faire", rappel:"Rappel", exploit:"Exploit", note:"Note", birthday:"Anniversaire", "note-add":"Ajout à une note", quest:"À faire"};
+var KIND_LBL = {courses:"Courses", event:"Rendez-vous", todo:"Rappel", rappel:"Rappel", exploit:"Exploit", note:"Note", birthday:"Anniversaire", "note-add":"Ajout à une note", quest:"À faire"};
 function onCapture(e){
   e.preventDefault();
   var input = document.getElementById("captureInput"), hint = document.getElementById("captureHint");
@@ -5811,7 +5819,7 @@ var WF_IC = {
   trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>'
 };
 function wfIc(k, sz){ return '<svg width="' + (sz || 22) + '" height="' + (sz || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + WF_IC[k] + '</svg>'; }
-var WF_APPS = [["meteo","Météo"],["sommeil","Sommeil"],["bienetre","Bien-être"],["courses","Courses"],["cartes","Cartes"],["anniv","Anniversaires"],["videos","Vidéos"],["listes:todo","À faire"],["listes:rappels","Rappels"],["month","Le mois"],["notes","Notes"],["gazette","News"],["conclusions","Conclusions"],["fiche","Fiche"],["reglages","Réglages"],["accueil","Accueil"]];
+var WF_APPS = [["meteo","Météo"],["sommeil","Sommeil"],["bienetre","Bien-être"],["courses","Courses"],["cartes","Cartes"],["anniv","Anniversaires"],["videos","Vidéos"],["listes:rappels","Rappels"],["month","Le mois"],["notes","Notes"],["gazette","News"],["conclusions","Conclusions"],["fiche","Fiche"],["reglages","Réglages"],["accueil","Accueil"]];
 var WF_SLOT = {d:"durée", h:"heure", x:"texte"};
 /* texte en minuscules sans accents, de même longueur que l'original (pour retrouver les morceaux d'origine) */
 function wfN(t){ return noAcc(String(t || "").toLowerCase()).replace(/[’]/g, "'").replace(/[{}]/g, " "); }
@@ -5891,9 +5899,13 @@ function wfSuggest(text, F0, prefer){
   ["rappel","afaire","note"].forEach(add);
   return out.slice(0, 3);
 }
+/* MyWorld_1.58 : écran simplifié = le formulaire Rappel / Anniversaire déjà rempli, et « Autre chose » en pastilles */
+var WF_OTHER = ["note","addnote","courses","minuteur","ouvrir","carte","exploit"];
+function wfK(k){ return k === "rdv" || k === "afaire" ? "rappel" : k; }
 function wfStart(text, r, prefer){
   var F0 = fieldsFix(fieldsOf(r, text), r), voice = S.capVoice && Date.now() - S.capVoice < 4000;
-  WF = {text:text, voice:!!voice, F0:Object.assign({}, F0), items:wfSuggest(text, F0, prefer).map(function(k){ return wfInit(k, text, F0); }), sel:0, open:"s0", more:false, other:null, blocks:[], pick:false, learn:true};
+  var k0 = wfK(wfSuggest(text, F0, (prefer || []).map(wfK))[0] || "rappel");
+  WF = {text:text, voice:!!voice, F0:Object.assign({}, F0), items:[wfInit(k0, text, F0)], sel:0, open:"s0", more:false, other:null, blocks:[], pick:false, learn:true};
   if (document.getElementById("addRoot").hidden) addOpen("quiet");
   wfRender(true);
 }
@@ -6079,6 +6091,7 @@ function wfOk(){
       saveLearn(L);
     }
   }
+  all.forEach(function(it){ if (it.k === "rappel") it.F.form = true; });
   WF = null; wfRender();
   addClose();
   wfRunAll(all, text);
@@ -6093,33 +6106,17 @@ function wfRender(first){
     box.addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.tagName === "INPUT"){ e.preventDefault(); wfOk(); } });
   }
   if (sh) sh.classList.add("wf-on");
-  var main = wfMain(), all = (main ? [main] : []).concat(WF.blocks), plan = main ? wfLearnPlan(WF.text, all) : {ok:false};
-  var card = function(it, i){
-    var key = "s" + i, on = WF.sel === i, open = WF.open === key;
-    return '<div class="wf-sc' + (on ? " on" : "") + '"><button type="button" class="wf-sh" data-wf="sel" data-i="' + i + '" aria-expanded="' + open + '"><span class="wf-ib">' + wfIc(it.k) + '</span><span class="wf-tt"><b>' + h(WF_ACTS[it.k].l) + (i === 0 ? '<span class="wf-badge">Le plus probable</span>' : '') + '</b><span>' + h(wfSum(it, WF.text)) + '</span></span><span class="wf-rd" aria-hidden="true"></span></button>'
-      + (open ? '<div class="wf-body">' + wfParamsHTML(it) + '</div>' : '') + '</div>';
-  };
-  var grid = function(act, cur){ return '<div class="wf-grid">' + WF_ORDER.map(function(k){ return '<button type="button" class="wf-tile" data-wf="' + act + '" data-k="' + k + '"' + (cur != null ? ' aria-pressed="' + (cur === k) + '"' : '') + '>' + wfIc(k) + '<span>' + WF_ACTS[k].n + '</span></button>'; }).join("") + '</div>'; };
-  var html = '<div class="wf-hd"><span class="wf-bub">' + wfIc("ear", 24) + '</span><div><h3>Je n\'ai pas bien compris</h3><p>Choisis ce que tu voulais, je m\'en souviendrai.</p></div><button type="button" class="wf-x" data-wf="close" aria-label="Fermer">' + wfIc("x", 18) + '</button></div>'
+  var main = wfMain(), all = main ? [main] : [], plan = main ? wfLearnPlan(WF.text, all) : {ok:false}, k = main ? main.k : "rappel";
+  var seg = function(kk, l){ return '<button type="button" role="tab" data-wf="kind" data-k="' + kk + '" aria-selected="' + (k === kk) + '">' + l + '</button>'; };
+  var html = '<div class="wf-hd"><span class="wf-bub">' + wfIc("ear", 24) + '</span><div><h3>Je n\'ai pas bien compris</h3><p>Vérifie et complète, je m\'en souviendrai.</p></div><button type="button" class="wf-x" data-wf="close" aria-label="Fermer">' + wfIc("x", 18) + '</button></div>'
     + '<div class="wf-heard"><div class="t"><small>' + (WF.voice ? "TU AS DIT" : "TU AS ÉCRIT") + '</small><b>« ' + h(WF.text) + ' »</b></div><button type="button" class="wf-rb" data-wf="edit" aria-label="Corriger la phrase">' + wfIc("pen", 17) + '</button><button type="button" class="wf-rb" data-wf="mic" aria-label="Redire la phrase">' + wfIc("mic", 17) + '</button></div>'
-    + '<p class="wf-sec">Tu voulais peut-être…</p><div class="wf-sug">' + WF.items.map(card).join("") + '</div>'
-    + '<button type="button" class="wf-more" data-wf="more" aria-expanded="' + WF.more + '">' + wfIc("grid", 18) + '<span>Autre chose…</span>' + wfIc("down", 16) + '</button>';
-  if (WF.more){
-    html += grid("other", WF.other ? WF.other.k : "");
-    if (WF.other) html += '<div class="wf-other"><div class="wf-tt"><b>' + h(WF_ACTS[WF.other.k].l) + '</b></div>' + (WF.open === "o" ? wfParamsHTML(WF.other) : '<button type="button" class="wf-ch" data-wf="oopen">Modifier les réglages</button>') + '</div>';
-  }
-  WF.blocks.forEach(function(it, i){
-    var key = "b" + i, open = WF.open === key;
-    html += '<p class="wf-then">Puis</p><div class="wf-blk' + (open ? " op" : "") + '"><div class="wf-bh"><button type="button" class="wf-bhb" data-wf="bopen" data-i="' + i + '" aria-expanded="' + open + '"><span class="wf-ib">' + wfIc(it.k) + '</span><span class="wf-tt"><b>' + h(WF_ACTS[it.k].l) + '</b><span>' + h(wfSum(it, WF.text)) + '</span></span><span class="wf-num">' + (i + 2) + '</span></button><button type="button" class="wf-rm" data-wf="brm" data-i="' + i + '" aria-label="Retirer cette action">' + wfIc("x", 16) + '</button></div>'
-      + (open ? '<div class="wf-body">' + wfParamsHTML(it) + '</div>' : '') + '</div>';
-  });
-  if (WF.blocks.length < 2){
-    html += '<button type="button" class="wf-add" data-wf="add" aria-expanded="' + WF.pick + '">' + wfIc("plus", 18) + 'Ajouter une action</button>';
-    if (WF.pick) html += '<div class="wf-pick">' + grid("pick", null) + '</div>';
-  }
-  var mainLbl = main ? WF_ACTS[main.k].l + (WF.blocks.length ? " + " + WF.blocks.length + " action" + (WF.blocks.length > 1 ? "s" : "") : "") : "…";
-  html += '<div class="wf-learn"><div class="wf-lt"><b>Retenir pour la prochaine fois</b>' + (plan.ok ? '« ' + plan.disp + ' » → <em>' + h(mainLbl) + '</em>' : 'Phrase trop courte pour être retenue.') + '</div><button type="button" class="wf-tg" data-wf="learn" role="switch" aria-checked="' + !!(WF.learn && plan.ok) + '" aria-label="Retenir pour la prochaine fois"' + (plan.ok ? "" : " disabled") + '></button></div>'
-    + '<div class="wf-foot"><button type="button" class="wf-bl" data-wf="cancel">Annuler</button><button type="button" class="wf-bi" data-wf="ok">' + (WF.blocks.length ? "Tout lancer" : main ? WF_ACTS[main.k].b : "Valider") + '</button></div>';
+    + '<div class="lt-seg wf-seg" role="tablist" aria-label="Type">' + seg("rappel", "Rappel") + seg("anniv", "Anniversaire") + '</div>';
+  if (k !== "rappel" && k !== "anniv") html += '<p class="wf-cur">' + wfIc(k, 18) + h(WF_ACTS[k].l) + '</p>';
+  html += '<div class="wf-body wf-one">' + (main ? wfParamsHTML(main) : "") + '</div>';
+  if (k === "rappel") html += '<p class="rg-hint">Avec un jour et une heure : dans ton agenda, notification le matin même. Sans heure : dans ta liste de rappels.</p>';
+  html += '<div class="wf-oth"><span>Autre chose :</span>' + WF_OTHER.map(function(kk){ return '<button type="button" class="wf-ch" data-wf="kind" data-k="' + kk + '" aria-pressed="' + (k === kk) + '">' + h(WF_ACTS[kk].n) + '</button>'; }).join("") + '</div>'
+    + '<div class="wf-learn sm"><div class="wf-lt"><b>Retenir cette phrase</b>' + (plan.ok ? '« ' + plan.disp + ' » → <em>' + h(main ? WF_ACTS[k].l : "…") + '</em>' : 'Phrase trop courte pour être retenue.') + '</div><button type="button" class="wf-tg" data-wf="learn" role="switch" aria-checked="' + !!(WF.learn && plan.ok) + '" aria-label="Retenir cette phrase"' + (plan.ok ? "" : " disabled") + '></button></div>'
+    + '<div class="wf-foot"><button type="button" class="wf-bl" data-wf="cancel">Annuler</button><button type="button" class="wf-bi" data-wf="ok">' + (main ? WF_ACTS[k].b : "Valider") + '</button></div>';
   var sc = sh ? sh.scrollTop : 0;
   box.innerHTML = html;
   if (first){ var ci = document.getElementById("captureInput"); if (document.activeElement === ci) ci.blur(); if (sh) sh.scrollTop = 0; }
@@ -6135,6 +6132,7 @@ function wfClick(e){
   if (a === "mic"){ WF = null; wfRender(); document.getElementById("captureInput").value = ""; if (!(S.dictate && S.dictate(true))) document.getElementById("captureInput").focus(); return; }
   wfRead();
   if (a === "learn"){ WF.learn = !WF.learn; }
+  else if (a === "kind"){ var nk = b.dataset.k, cur = wfMain(); if (!cur || cur.k !== nk){ var F1 = cur && WF_ACTS[cur.k].kind ? Object.assign({}, WF.F0, cur.F) : WF.F0; WF.items = [wfInit(nk, WF.text, F1)]; WF.sel = 0; WF.open = "s0"; } }
   else if (a === "sel"){ WF.sel = i; WF.open = WF.open === "s" + i ? "" : "s" + i; WF.more = false; }
   else if (a === "more"){ WF.more = !WF.more; if (!WF.more && WF.sel === "o"){ WF.sel = 0; WF.open = "s0"; } }
   else if (a === "other"){ var k = b.dataset.k; if (!WF.other || WF.other.k !== k) WF.other = wfInit(k, WF.text, WF.F0); WF.sel = "o"; WF.open = "o"; }
@@ -6767,10 +6765,10 @@ function monthHTML(){
   var sel = parseISO(S.monthSel), selEvs = eventsOn(S.monthSel), vsp = vacSpan(S.monthSel), vv = vacOf(S.monthSel);
   if (vsp) selEvs = [{title:vsp.night ? "Vacation de nuit" : "Vacation", time:hmOf(vsp.sm), endTime:hmOf(vsp.em), cat:"boulot", src:"vac"}].concat(selEvs);
   else if (vv === "CP") selEvs = [{title:"Congé", cat:"boulot", src:"vac"}].concat(selEvs);
-  var panel = '<div class="mpanel"><div class="wdate' + (S.monthSel === iso(t) ? " today" : "") + '"><small>' + JOURS[sel.getDay()].replace(".","") + '</small><b>' + sel.getDate() + '</b></div><div style="min-width:0">'
+  var panel = '<div class="mpanel"><div class="wdate' + (S.monthSel === iso(t) ? " today" : "") + '"><small>' + JOURS[sel.getDay()].replace(".","") + '</small><b>' + sel.getDate() + '</b></div><div style="min-width:0;flex:1">'
     + (S.monthLoading[key] ? '<p class="wfree">Je récupère ton agenda…</p>' : selEvs.length ? '<div class="wevs">' + selEvs.map(evCard).join("") + '</div>' : '<p class="wfree" style="padding-top:10px">Libre</p>')
     + (ferieOf(S.monthSel) ? '<p class="m-fer">Jour férié · ' + h(ferieOf(S.monthSel)) + '</p>' : "") + (vsOf(S.monthSel) ? '<p class="m-vs">' + h(vsOf(S.monthSel)) + ' · zone B</p>' : "")
-    + (S.monthErr[key] ? '<p class="notice" style="margin:8px 0 0">' + h(S.monthErr[key]) + '</p>' : "") + '</div></div>';
+    + (S.monthErr[key] ? '<p class="notice" style="margin:8px 0 0">' + h(S.monthErr[key]) + '</p>' : "") + '</div><button type="button" class="m-add" data-act="m-add" data-d="' + S.monthSel + '" aria-label="' + h("Ajouter le " + fmtDay(sel)) + '">' + LT_PLUS + '</button></div>';
   return '<div class="row" style="justify-content:space-between"><button type="button" class="btn light" data-act="mprev" aria-label="Mois précédent">‹</button><h3 style="font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.01em">' + cap(MOIS[m0.getMonth()]) + ' ' + m0.getFullYear() + '</h3><button type="button" class="btn light" data-act="mnext" aria-label="Mois suivant">›</button></div>'
     + (nEv || nBd ? '<p class="msum"><span>' + (nEv ? nEv + " rendez-vous" : "") + (nEv && nBd ? "</span> ce mois · " : nEv ? "</span> ce mois" : "") + (nBd ? (nEv ? "" : "<span>") + nBd + " anniversaire" + (nBd > 1 ? "s" : "") + (nEv ? "" : "</span> ce mois") : "") + '</p>' : "")
     + '<div class="month' + (plan ? ' pl' : '') + '">' + cells.join("") + '</div>' + panel;
@@ -8294,7 +8292,10 @@ document.addEventListener("click", function(e){
   if (act === "todo-del" || act === "rappel-del"){ var it2 = S.items.find(function(i){ return i._id === id; }); db.collection("items").doc(id).delete().then(function(){ closeSheet(); toast("Supprimé.", it2 ? {undo:function(){ var c2 = Object.assign({}, it2); delete c2._id; db.collection("items").doc(id).set(c2).catch(dbErr); }} : undefined); }).catch(dbErr); return; }
   if (act === "rappel-check"){ db.collection("items").doc(id).update({done:true, doneAt:nowISO()}).then(function(){ toast("Rappel coché.", {undo:function(){ db.collection("items").doc(id).update({done:false, doneAt:null}).catch(dbErr); }}); }).catch(dbErr); return; }
   if (act === "rappel-menu"){ var rx = S.items.find(function(i){ return i._id === id; }); if (rx) openSheet(rx.title, '<div class="lt-menu"><button type="button" class="btn-line danger" data-act="rappel-del" data-id="' + h(id) + '">Supprimer</button></div>'); return; }
-  if (act === "lt-add"){ addOpen("text"); var ci = document.getElementById("captureInput"); ci.value = b.dataset.k === "rappel" ? "rappel " : "à faire "; setTimeout(function(){ ci.focus(); try { ci.setSelectionRange(ci.value.length, ci.value.length); } catch(e){} }, 80); return; }
+  if (act === "lt-add"){ rmForm({}); return; }
+  if (act === "rm-edit"){ var rx0 = S.items.find(function(i){ return i._id === b.dataset.id; }); if (rx0) rmForm({item:rx0}); return; }
+  if (act === "rm-anniv"){ location.hash = "anniv"; return; }
+  if (act === "m-add"){ rmForm({date:b.dataset.d, back:"month"}); return; }
   if (act === "nk-yes"){ var tk = b.dataset.t, ks = noteKeys(); if (ks.indexOf(tk) < 0) ks.push(tk); saveSettings({noteKeys:ks}).then(function(){ closeSheet(); toast("Mot-clé « " + tk.toLowerCase() + " » ajouté."); }); return; }
   if (act === "nk-no"){ var tn2 = b.dataset.t, nn = ((S.settings && S.settings.noteKeysNo) || []).slice(); nn.push(tn2); saveSettings({noteKeysNo:nn}).then(closeSheet); return; }
   if (act === "nk-del"){ var td = b.dataset.t; saveSettings({noteKeys: noteKeys().filter(function(k){ return k !== td; })}).then(refreshSettings); return; }
@@ -8353,11 +8354,13 @@ var TABS = ["accueil","notes","listes","courses","fiche","gazette","meteo","jeu"
 
 
 /* ===== MyWorld_0.13 : page « Tes listes » (À faire / Rappels) ===== */
-function todosAll(){ return S.items.filter(function(i){ return i.kind === "todo"; }); }
+/* MyWorld_1.58 : « à faire » et rappels ne font plus qu'une liste (les anciens « à faire » restent kind todo, les nouveaux sont kind rappel avec due) */
+function todosAll(){ return S.items.filter(function(i){ return i.kind === "todo" || i.kind === "rappel"; }); }
 function todosOpen(){ return todosAll().filter(function(i){ return !i.done; }); }
-function todoLate(x){ return !x.done && !x.later && x.due && x.due < iso(today()); }
+function rmDate(x){ return x.later ? null : (x.due || null); }
+function todoLate(x){ var d = rmDate(x); return !x.done && !!d && d < iso(today()); }
 function todoMoment(x){
-  if (x.later || !x.due) return "tard";
+  if (!rmDate(x)) return "tard";
   var t = iso(today()), w = iso(addDays(today(), 7));
   return x.due <= t ? "auj" : x.due <= w ? "sem" : "tard";
 }
@@ -8538,42 +8541,73 @@ document.addEventListener("submit", function(e){
 })();
 function viewCourses(){ return '<div class="lt-wrap gut co-page">' + coursesHTML() + '</div>'; }
 function viewListes(){
-  var tab = S.listTab === "rappels" ? "rappels" : "todo", mom = S.todoMom || "auj";
-  var open = todosOpen(), nR = rappelsDated().length + rappelsOpen().length;
-  var cnt = {auj:0, sem:0, tard:0}; open.forEach(function(x){ cnt[todoMoment(x)]++; });
-  var html = '<div class="lt-wrap gut">'
-    + '<div class="lt-seg" role="tablist" aria-label="Tes listes">'
-    + '<button type="button" role="tab" data-act="lt-tab" data-k="todo" aria-selected="' + (tab === "todo") + '">À faire · ' + open.length + '</button>'
-    + '<button type="button" role="tab" data-act="lt-tab" data-k="rappels" aria-selected="' + (tab === "rappels") + '">Rappels · ' + nR + '</button></div>';
-  if (tab === "todo"){
-    html += '<div class="lt-pills" role="group" aria-label="Quand">' + [["auj","Aujourd'hui"],["sem","Semaine"],["tard","Plus tard"]].map(function(m){ return '<button type="button" data-act="lt-mom" data-k="' + m[0] + '" aria-pressed="' + (mom === m[0]) + '">' + m[1] + '<b>' + cnt[m[0]] + '</b></button>'; }).join("") + '</div>';
-    var t = iso(today());
-    var rows = todosAll().filter(function(x){ return x.done ? (mom === "auj" && (x.doneAt || "").slice(0,10) === t) : todoMoment(x) === mom; })
-      .sort(function(a, b){ return (a.done - b.done) || (todoLate(b) - todoLate(a)) || String(a.due || "9").localeCompare(String(b.due || "9")) || String(a.createdAt).localeCompare(String(b.createdAt)); });
-    html += rows.length ? '<div class="lt-card">' + rows.map(function(x){
-        var c = CAT_COL[x.cat] || CAT_COL.neutre, late = todoLate(x), sub = late ? "En retard · prévu " + ltDay(x.due).toLowerCase() : (mom === "sem" && x.due ? ltDay(x.due) : "");
-        return '<div class="lt-row' + (x.done ? " done" : "") + (late ? " late" : "") + '">'
-          + '<button type="button" class="lt-ck" data-act="todo-check" data-id="' + h(x._id) + '" style="--b:' + (late ? "#E0533D" : c[2]) + '" aria-pressed="' + !!x.done + '" aria-label="' + (x.done ? "Décocher" : "Cocher") + ' : ' + h(x.title) + '">' + (x.done ? LT_CK : "") + '</button>'
-          + '<button type="button" class="lt-mid" data-act="todo-menu" data-id="' + h(x._id) + '"><span class="lt-t">' + h(x.title) + '</span>' + (sub ? '<span class="lt-s">' + h(sub) + '</span>' : "") + '</button>'
-          + '<span class="lt-chip k-' + h(x.cat || "neutre") + '">' + h((CATS[x.cat] || CATS.neutre).n) + '</span><span class="lt-xp">+5 XP</span></div>';
-      }).join("") + '</div>'
-      : '<p class="lt-empty">' + (mom === "auj" ? "Rien à faire aujourd'hui. Profites-en !" : mom === "sem" ? "Rien de prévu cette semaine." : "Rien pour plus tard.") + '</p>';
-    html += '<button type="button" class="lt-add" data-act="lt-add" data-k="todo"><span class="lt-addi">' + LT_PLUS + '</span><span>Ajouter à faire…</span></button>'
-      + '<p class="lt-hint">Ce qui n\'est pas fait reste ici, marqué « en retard ». Dans le +, commence par « à faire » pour ajouter ici.</p>';
-  } else {
-    var dated = rappelsDated(), und = rappelsOpen().sort(function(a, b){ return String(b.createdAt).localeCompare(String(a.createdAt)); });
-    html += '<p class="lt-lbl">À venir · avec notification</p>'
-      + (dated.length ? '<div class="lt-card">' + dated.slice(0, 20).map(function(e){
-          return '<button type="button" class="lt-row lt-ev" data-act="ev-open" data-gid="' + h(e.id) + '" data-d="' + h(e.date) + '"><span class="lt-bell">' + LT_BELL + '</span><span class="lt-mid"><span class="lt-t">' + h(e.title) + '</span></span><span class="lt-when">' + h(ltDay(e.date)) + (e.time ? '<small>' + h(fmtTime(e.time)) + '</small>' : "") + '</span></button>';
-        }).join("") + '</div>' : '<p class="lt-empty">Aucun rappel daté à venir.</p>')
-      + '<p class="lt-lbl">Sans date</p>'
-      + (und.length ? '<div class="lt-card">' + und.map(function(x){
-          return '<div class="lt-row"><button type="button" class="lt-ck" data-act="rappel-check" data-id="' + h(x._id) + '" style="--b:#7AB2E3" aria-label="Cocher : ' + h(x.title) + '"></button><button type="button" class="lt-mid" data-act="rappel-menu" data-id="' + h(x._id) + '"><span class="lt-t">' + h(x.title) + '</span><span class="lt-s">Ajouté ' + h(ltDay((x.createdAt || "").slice(0,10)).toLowerCase()) + '</span></button></div>';
-        }).join("") + '</div>' : '<p class="lt-empty">Aucun rappel sans date.</p>')
-      + '<button type="button" class="lt-add" data-act="lt-add" data-k="rappel"><span class="lt-addi">' + LT_PLUS + '</span><span>Ajouter un rappel…</span></button>'
-      + '<p class="lt-hint">Avec un jour et une heure, le rappel part dans ton agenda et te notifie. Sans date, il reste ici jusqu\'à ce que tu le coches.</p>';
+  var t = iso(today()), now = new Date(), hm = pad(now.getHours()) + ":" + pad(now.getMinutes()), open = todosOpen();
+  var byD = function(a, b){ return String(rmDate(a)).localeCompare(String(rmDate(b))) || String(a.createdAt).localeCompare(String(b.createdAt)); };
+  var late = open.filter(todoLate).sort(byD), und = open.filter(function(x){ return !rmDate(x); }).sort(function(a, b){ return String(b.createdAt).localeCompare(String(a.createdAt)); });
+  var up = open.filter(function(x){ var d = rmDate(x); return d && d >= t; }).map(function(x){ return {d:rmDate(x), tm:"", html:rmRow(x, rmDate(x))}; });
+  for (var i = 0; i < 31; i++){
+    var di = iso(addDays(today(), i));
+    eventsOn(di).forEach(function(e){ if (i === 0 && e.time && (e.endTime || e.time) < hm) return; up.push({d:di, tm:e.time || "", html:rmEvRow(e, di)}); });
   }
+  up.sort(function(a, b){ return (a.d + (a.tm || "")).localeCompare(b.d + (b.tm || "")); });
+  var html = '<div class="lt-wrap gut">';
+  if (late.length) html += '<p class="lt-lbl lt-red">En retard</p><div class="lt-card">' + late.map(function(x){ return rmRow(x, rmDate(x), true); }).join("") + '</div>';
+  html += '<p class="lt-lbl">À venir</p>' + (up.length ? '<div class="lt-card">' + up.map(function(u){ return u.html; }).join("") + '</div>' : '<p class="lt-empty">Rien de prévu ces 30 prochains jours.</p>');
+  html += '<p class="lt-lbl">Sans date</p>' + (und.length ? '<div class="lt-card">' + und.map(function(x){ return rmRow(x, null); }).join("") + '</div>' : '<p class="lt-empty">Aucun rappel sans date.</p>');
+  html += '<button type="button" class="lt-add" data-act="lt-add"><span class="lt-addi">' + LT_PLUS + '</span><span>Nouveau rappel</span></button>'
+    + '<p class="lt-hint">Avec un jour et une heure, le rappel part dans ton agenda (notification le matin même). Sans heure, il reste ici jusqu\'à ce que tu le coches.</p>';
   return html + '</div>';
+}
+function rmWhen(d){ return d ? ltDay(d) : ""; }
+function rmRow(x, d, late){
+  return '<div class="lt-row' + (late ? " late" : "") + '"><button type="button" class="lt-ck" data-act="todo-check" data-id="' + h(x._id) + '" style="--b:' + (late ? "#E0533D" : "#7AB2E3") + '" aria-label="C\'est fait : ' + h(x.title) + '"></button>'
+    + '<button type="button" class="lt-mid" data-act="rm-edit" data-id="' + h(x._id) + '"><span class="lt-t">' + h(x.title) + '</span>' + (d ? '<span class="lt-s">' + h(late ? "Prévu " + ltDay(d).toLowerCase() : rmWhen(d)) + '</span>' : "") + '</button></div>';
+}
+function rmEvRow(e, di){
+  var bd = e.src === "bday" || /^anniversaire/i.test(e.title || "");
+  var act = e.src === "gcal" ? ' data-act="ev-open" data-gid="' + h(e.gid) + '" data-d="' + h(e.date || di) + '"' : e.src === "draft" && !e.todo ? ' data-act="ev-open" data-id="' + h(e.id) + '"' : bd ? ' data-act="rm-anniv"' : ' data-act="home-go" data-k="month" data-d="' + h(di) + '"';
+  return '<button type="button" class="lt-row lt-ev"' + act + '><span class="lt-bell' + (bd ? " bd" : "") + '">' + (bd ? CAKE_IC2 : LT_BELL) + '</span><span class="lt-mid"><span class="lt-t">' + h(e.title) + '</span><span class="lt-s">' + h(ltDay(di)) + '</span></span>' + (e.time ? '<span class="lt-when">' + h(fmtTime(e.time)) + '</span>' : "") + '</button>';
+}
+/* MyWorld_1.58 : formulaire unique « Rappel ou Anniversaire » (+ de la page Rappels, + du mois, modification d'un rappel) */
+var RM = null;
+function rmFieldsHTML(){
+  var it = RM.item;
+  if (RM.k === "anniv") return cpField("rmWho", "De qui", RM.who || "", "text", true, "Prénom") + cpField("rmDate", "Date", RM.date || "", "date", true);
+  return cpField("rmWhat", "Quoi", it ? it.title : (RM.what || ""), "text", true, "Rappeler le plombier…") + cpField("rmDate", "Jour (facultatif)", RM.date || "", "date") + cpField("rmTime", "Heure (facultatif)", RM.time || "", "time");
+}
+function rmHint(){ return RM.k === "anniv" ? "Il part dans ton agenda chaque année, avec un rappel la veille à 20 h." : "Avec un jour et une heure : dans ton agenda, notification le matin même. Sans heure : il reste dans ta liste jusqu'à ce que tu le coches."; }
+function rmForm(o){
+  o = o || {}; var it = o.item || null;
+  RM = {k:o.k || "rappel", item:it, date:o.date || (it ? rmDate(it) || "" : ""), time:"", what:"", who:"", back:o.back || ""};
+  openSheet(it ? "Modifier le rappel" : "Nouveau", '<form id="fRm" class="rm-f" novalidate>'
+    + (it ? "" : '<div class="lt-seg" role="tablist" aria-label="Type"><button type="button" role="tab" data-rmk="rappel" aria-selected="' + (RM.k === "rappel") + '">Rappel</button><button type="button" role="tab" data-rmk="anniv" aria-selected="' + (RM.k === "anniv") + '">Anniversaire</button></div>')
+    + '<div class="cp-f" id="rmF">' + rmFieldsHTML() + '</div><p class="rg-hint" id="rmHint">' + rmHint() + '</p>'
+    + '<div class="vd-btns">' + (it ? '<button type="button" class="btn light vd-danger" data-act="todo-del" data-id="' + h(it._id) + '">Supprimer</button>' : '<button type="button" class="btn light" data-act="close">Annuler</button>') + '<button type="submit" class="btn green">' + (it ? "Enregistrer" : "Créer") + '</button></div></form>', function(){
+    var f = document.getElementById("fRm"), keep = function(){ var v = function(id){ var el = document.getElementById(id); return el ? el.value : null; };
+      if (v("rmWhat") != null) RM.what = v("rmWhat"); if (v("rmWho") != null) RM.who = v("rmWho"); if (v("rmDate") != null) RM.date = v("rmDate"); if (v("rmTime") != null) RM.time = v("rmTime"); };
+    f.addEventListener("click", function(e){ var b = e.target.closest("[data-rmk]"); if (!b) return; keep(); RM.k = b.dataset.rmk;
+      Array.prototype.forEach.call(f.querySelectorAll("[data-rmk]"), function(x){ x.setAttribute("aria-selected", x === b); });
+      document.getElementById("rmF").innerHTML = rmFieldsHTML(); document.getElementById("rmHint").textContent = rmHint(); });
+    f.onsubmit = function(e){ e.preventDefault(); keep(); rmSave(); };
+    if (!it && !o.date) setTimeout(function(){ var w = document.getElementById("rmWhat"); try { w && w.focus(); } catch(er){} }, 120);
+  });
+}
+function rmSave(){
+  var it = RM.item, back = RM.back, d = RM.date || "", tm = RM.time || "", done = function(){ var bd = d; RM = null; closeSheet(); if (back === "month" && bd) setTimeout(function(){ monthAt(bd); }, 380); };
+  if (RM.k === "anniv"){
+    var who = cap((RM.who || "").trim()); if (!who){ toast("Il manque le prénom."); return; } if (!d){ toast("Il manque la date."); return; }
+    done(); Promise.resolve(commit({kind:"birthday", person:who, date:d})).catch(dbErr); return;
+  }
+  var t = cap((RM.what || "").trim()); if (!t){ toast("Il manque « Quoi »."); return; }
+  if (tm && !d) d = iso(today());
+  if (d && tm){
+    /* jour + heure : dans l'agenda, notification le matin même (règle des rendez-vous) */
+    done();
+    Promise.resolve(commit({kind:"event", title:t, date:d, time:tm, reminder:false, cat:guessCat(t, "", [], false)})).then(function(){ if (it) db.collection("items").doc(it._id).delete().catch(function(){}); }).catch(dbErr);
+    return;
+  }
+  if (it){ done(); db.collection("items").doc(it._id).update({title:t, due:d || null, later:false}).then(function(){ toast("Rappel modifié."); }).catch(dbErr); return; }
+  done(); Promise.resolve(commit({kind:"rappel", title:t, due:d || null})).catch(dbErr);
 }
 function todoCheck(id, el){
   var x = S.items.find(function(i){ return i._id === id; }); if (!x) return;
@@ -8583,10 +8617,10 @@ function todoCheck(id, el){
     return;
   }
   if (el){ var r = el.getBoundingClientRect(); burst(r.left + 12, r.top + 12); }
-  var stat = CAT_STAT[x.cat] || "sag";
-  db.collection("log").add({label:"À faire : " + x.title, stat:stat, xp:5, skill:null, at:nowISO()}).then(function(ref){
-    return db.collection("items").doc(id).update({done:true, doneAt:nowISO(), logId: ref && ref.id || null});
-  }).then(function(){ toast("Bien joué. +5 XP en " + STATS[stat].n + "."); }).catch(dbErr);
+  /* MyWorld_1.58 : un rappel coché ne donne plus d'XP (choix de Théo) */
+  db.collection("items").doc(id).update({done:true, doneAt:nowISO()}).then(function(){
+    toast("C'est fait : " + x.title + ".", {undo:function(){ db.collection("items").doc(id).update({done:false, doneAt:null}).catch(dbErr); }});
+  }).catch(dbErr);
 }
 function todoMenu(id){
   var x = S.items.find(function(i){ return i._id === id; }); if (!x) return;
@@ -9417,7 +9451,7 @@ function htOrder(){ var o = (S.settings && S.settings.homeOrder) || [], r = o.fi
 
 var FAN_APPS = [
   {k:"notes", n:"Notes", bg:"#FFF1C2", ink:"#8A6410", ic:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>'},
-  {k:"listes", n:"À faire", bg:"#FDDCC6", ink:"#AA4A1C", ic:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg>'},
+  {k:"listes", n:"Rappels", bg:"#FDDCC6", ink:"#AA4A1C", ic:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg>'},
   {k:"fiche", n:"Fiche", bg:"#E3D3F7", ink:"#6640A6", ic:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>'},
   {k:"gazette", n:"News", bg:"#FBE6B4", ink:"#8E6312", ic:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14a1 1 0 0 0 1 1H5a1 1 0 0 1-1-1z"/><path d="M17 9h3v10a1 1 0 0 1-2 0M7 9h7M7 13h7M7 16h4"/></svg>'},
   {k:"courses", n:"Courses", bg:"#D3EFEA", ink:"#1E6B60", ic:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>'},
