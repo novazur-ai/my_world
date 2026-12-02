@@ -3087,10 +3087,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.66";
+var APP_VERSION = "MyWorld_1.67";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.67", "d": "2026-12-02", "t": "Accueil allégé", "l": ["Le bouton animé du jeu n'est plus sur l'accueil : l'appli travaille encore moins.", "Le jeu s'ouvre toujours depuis sa fleur dans les applis, ou en disant « ouvre le jeu »."]},
   {"v": "1.66", "d": "2026-12-02", "t": "Plus rapide, moins gourmande", "l": ["L'appli s'ouvre plus vite, surtout le soir quand la lune est levée.", "Le ciel animé et le bouton du jeu se mettent en pause quand tu ne les vois pas : moins de batterie utilisée.", "Rien ne change à l'écran."]},
   {"v": "1.65", "d": "2026-12-02", "t": "Ordinateur : note en grand", "l": ["Sur ordinateur, le bouton flèches en haut de la note ouverte l'agrandit au milieu de l'écran.", "Échap, un clic à côté ou le même bouton la remet sur le côté."]},
   {"v": "1.64", "d": "2026-12-02", "t": "Ordinateur : ciel épuré", "l": ["Sur ordinateur, le ciel n'affiche plus de texte et la météo est en haut à droite, à côté des réglages.", "Le bouton Accueil disparaît : un clic sur « My World » ramène à l'accueil."]},
@@ -4236,7 +4237,8 @@ function programmeHTML(){
   return '<section class="section gut" aria-labelledby="pg"><div class="section-head"><h2 id="pg">' + h(title) + '</h2><button type="button" class="link-btn" data-act="month">Voir le mois</button></div>' + calNotice() + svcCardHTML(di) + '<div class="prows">' + body + '</div></section>';
 }
 function viewAccueil(){
-  return weekStripHTML() + homeProgHTML() + homeMoodHTML() + homeTilesHTML() + homeGameHTML() + homeNotesHTML();
+  /* MyWorld_1.67 : bouton du jeu retiré de l'accueil (demande de Théo, performance et batterie) ; le jeu reste dans le lanceur (fleur) et au + (« ouvre le jeu »). homeGameHTML() est gardée pour la conversation du jeu. */
+  return weekStripHTML() + homeProgHTML() + homeMoodHTML() + homeTilesHTML() + homeNotesHTML();
 }
 /* ---------- Fiche d'un rendez-vous ---------- */
 function remText(rem, time){
