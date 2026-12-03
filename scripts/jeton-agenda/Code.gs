@@ -8,7 +8,10 @@
       L'appli demande « voix », « tmdb » ou « youtube » ; le script vérifie ta session puis appelle le service avec la clé.
    4. Vidéos à deux (MyWorld_1.54) : la propriété du script PARTAGE_EMAILS (adresses séparées par des virgules, jamais écrites
       ici car ce code est public) liste les comptes qui partagent la liste de vidéos. Ces comptes n'ont droit QU'À « lien »
-      (analyser un lien vidéo) et « youtube » : ni l'agenda, ni le sommeil, ni la dictée, ni les films. */
+      (analyser un lien vidéo) et « youtube » : ni l'agenda, ni le sommeil, ni la dictée, ni les films.
+   5. Livre de recettes (page de test, 1.68) : « recette » lit une page de recette (données schema.org Recipe que
+      la plupart des sites publient) ; si la page n'en a pas, une IA open source (gpt-oss de Groq, même GROQ_KEY)
+      lit le texte de la page. Réservé au propriétaire. */
 const ALLOWED_EMAIL = "t.mallet06@gmail.com";
 const FIREBASE_API_KEY = "AIzaSyBgYrV_-hMre0i_0IBGU70yAopTrFIXK0E"; // clé publique Firebase, déjà visible dans firebase-config.js
 const NIGHTS_KEEP = 200; // nuits gardées dans le script (My World les recopie dans ta base)
@@ -27,12 +30,13 @@ function doPost(e) {
     }
     else if (body.want === "cles") {
       const p = PropertiesService.getScriptProperties();
-      out = { groq: !!p.getProperty("GROQ_KEY"), tmdb: !!p.getProperty("TMDB_KEY"), youtube: !!p.getProperty("YOUTUBE_KEY"), v: 154 };
+      out = { groq: !!p.getProperty("GROQ_KEY"), tmdb: !!p.getProperty("TMDB_KEY"), youtube: !!p.getProperty("YOUTUBE_KEY"), recette: true, v: 168 };
     }
     else if (body.want === "voix") out = transcrire_(body);
     else if (body.want === "tmdb") out = tmdb_(body);
     else if (body.want === "youtube") out = youtube_(body);
     else if (body.want === "lien") out = lien_(body);
+    else if (body.want === "recette") out = recette_(body);
     else out = { token: ScriptApp.getOAuthToken() };
   } catch (err) {
     out = { error: "bad_request" };
@@ -256,6 +260,156 @@ function lien_(body) {
     }
   } catch (x) { emb = { error: String(x).slice(0, 200) }; }
   return { final: url, chain: chain, status: code, size: html.length, og: og, oembed: oe, embed: emb, fbTries: fbTries, fbReel: fbReel };
+}
+
+/* ---------- 1.68 : Livre de recettes — un lien de recette → fiche toute prête ----------
+   body.url : la page ; body.force = "ia" : sauter la lecture schema.org (pour tester l'IA) ;
+   body.model = "20b" : modèle plus léger ; body.img : renvoyer aussi la photo (si < 300 Ko). */
+function recette_(body) {
+  const url = String(body.url || "").trim();
+  if (!/^https?:\/\/[^\s\/]+\.[^\s\/]+(\/|$)/i.test(url) || /^https?:\/\/(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.|\[)/i.test(url)) return { error: "bad_url" };
+  const t0 = Date.now();
+  const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+  let r;
+  try { r = UrlFetchApp.fetch(url, { followRedirects: true, muteHttpExceptions: true, headers: { "User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.6", "Accept": "text/html,application/xhtml+xml" } }); }
+  catch (e) { return { error: "fetch", detail: String(e).slice(0, 200) }; }
+  const status = r.getResponseCode();
+  const html = String(r.getContentText()).slice(0, 2000000);
+  if (status >= 400) return { error: "page_" + status, status: status, size: html.length };
+  /* 1. données schema.org (JSON-LD) */
+  let found = null, blocks = 0, bad = 0;
+  if (body.force !== "ia") {
+    const re = /<script[^>]*type=["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi;
+    let m;
+    while (!found && (m = re.exec(html))) {
+      blocks++;
+      let j = null, raw = m[1].trim().replace(/^<!\[CDATA\[|\]\]>$/g, "");
+      try { j = JSON.parse(raw); } catch (e) { try { j = JSON.parse(raw.replace(/[\u0000-\u001f]+/g, " ")); } catch (e2) { bad++; } }
+      if (j) found = recTrouve_(j, 0);
+    }
+  }
+  let rec = found ? recNorm_(found) : null, method = "jsonld", ia = null;
+  /* 2. sinon : IA open source sur le texte de la page */
+  if (!rec || !rec.ingredients.length || !rec.steps.length) {
+    ia = recIA_(html, body.model === "20b" ? "openai/gpt-oss-20b" : "openai/gpt-oss-120b");
+    if (ia.error) return { error: ia.error, detail: ia.detail || "", status: status, blocks: blocks, bad: bad, partial: rec, ms: Date.now() - t0 };
+    if (rec) { ["name", "image", "yield", "prep", "cook", "total", "category", "cuisine", "desc"].forEach(function (k) { if (!ia.rec[k] && rec[k]) ia.rec[k] = rec[k]; }); }
+    rec = ia.rec; method = found ? "jsonld+ia" : "ia";
+  }
+  if (!rec.image) rec.image = recMeta_(html, "og:image");
+  if (!rec.name) rec.name = recMeta_(html, "og:title");
+  rec.source = url;
+  rec.site = recMeta_(html, "og:site_name") || url.replace(/^https?:\/\/(www\.)?([^\/]+).*$/i, "$2");
+  let img = null;
+  if (body.img && rec.image) {
+    try {
+      const ir = UrlFetchApp.fetch(rec.image, { muteHttpExceptions: true, headers: { "User-Agent": UA } });
+      const by = ir.getBlob().getBytes();
+      img = { status: ir.getResponseCode(), bytes: by.length };
+      if (img.status === 200 && by.length < 300000) { img.b64 = Utilities.base64Encode(by); img.mime = ir.getBlob().getContentType() || "image/jpeg"; }
+    } catch (x) { img = { status: -1 }; }
+  }
+  return { recipe: rec, method: method, model: ia ? ia.model : "", status: status, size: html.length, blocks: blocks, bad: bad, img: img, ms: Date.now() - t0 };
+}
+
+/* cherche l'objet « Recipe » dans un bloc JSON-LD (tableau, @graph, mainEntity…) */
+function recTrouve_(j, d) {
+  if (!j || d > 6) return null;
+  if (Array.isArray(j)) { for (let i = 0; i < j.length; i++) { const x = recTrouve_(j[i], d + 1); if (x) return x; } return null; }
+  if (typeof j !== "object") return null;
+  const t = j["@type"]; const ts = (Array.isArray(t) ? t : [t]).map(String);
+  if (ts.indexOf("Recipe") >= 0 || ts.indexOf("schema:Recipe") >= 0) return j;
+  const keys = ["@graph", "mainEntity", "mainEntityOfPage", "itemListElement", "item"];
+  for (let i = 0; i < keys.length; i++) { if (j[keys[i]]) { const x = recTrouve_(j[keys[i]], d + 1); if (x) return x; } }
+  return null;
+}
+
+function recDec_(x) {
+  return String(x == null ? "" : x).replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;|&apos;|&rsquo;/gi, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&eacute;/g, "é").replace(/&egrave;/g, "è").replace(/&agrave;/g, "à").replace(/&ccedil;/g, "ç").replace(/&ecirc;/g, "ê").replace(/&deg;/g, "°").replace(/&oelig;/g, "œ")
+    .replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(+n); }).replace(/&#x([0-9a-f]+);/gi, function (m, n) { return String.fromCharCode(parseInt(n, 16)); })
+    .replace(/[ \t ]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+}
+function recMeta_(html, k) {
+  const a = html.match(new RegExp("<meta[^>]+(?:property|name)=[\"']" + k + "[\"'][^>]*content=[\"']([^\"']*)", "i"))
+    || html.match(new RegExp("<meta[^>]+content=[\"']([^\"']*)[\"'][^>]*(?:property|name)=[\"']" + k + "[\"']", "i"));
+  return a ? recDec_(a[1]) : "";
+}
+/* « PT1H30M » → 90 (minutes) */
+function recMin_(v) {
+  const m = String(v || "").match(/^P(?:(\d+)D)?T?(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+)S)?$/i);
+  if (!m) { const n = parseInt(v, 10); return isFinite(n) && n > 0 ? n : 0; }
+  return Math.round((+m[1] || 0) * 1440 + (+m[2] || 0) * 60 + (+m[3] || 0) + (+m[4] || 0) / 60);
+}
+function recNorm_(o) {
+  const one = function (v) { return Array.isArray(v) ? v[0] : v; };
+  const img = function (v) { v = one(v); return !v ? "" : typeof v === "string" ? v : String(v.url || v.contentUrl || ""); };
+  const list = function (v) { return (Array.isArray(v) ? v : v ? [v] : []).map(function (x) { return recDec_(typeof x === "object" ? (x.name || x.text || "") : x); }).filter(String); };
+  let yld = o.recipeYield; if (Array.isArray(yld)) yld = yld.filter(function (x) { return /\d/.test(x); })[0] || yld[0];
+  const steps = [];
+  const walk = function (v, sec) {
+    if (!v) return;
+    if (typeof v === "string") {
+      const t = recDec_(v.replace(/<\/(li|p)>/gi, "\n"));
+      t.split(/\n+/).map(function (x) { return x.replace(/^\s*(\d+[.)]|[-•])\s*/, "").trim(); }).filter(String).forEach(function (x) { steps.push({ text: x, section: sec || "" }); });
+      return;
+    }
+    if (Array.isArray(v)) { v.forEach(function (x) { walk(x, sec); }); return; }
+    const t = String(v["@type"] || "");
+    if (/HowToSection/i.test(t) || (v.itemListElement && !v.text)) { walk(v.itemListElement, recDec_(v.name || "")); return; }
+    const x = recDec_(v.text || v.name || v.description || "");
+    if (x) steps.push({ text: x, section: sec || "" });
+  };
+  walk(o.recipeInstructions, "");
+  return {
+    name: recDec_(o.name || o.headline || ""),
+    image: img(o.image || o.thumbnailUrl),
+    yield: recDec_(one(yld) || ""),
+    prep: recMin_(o.prepTime), cook: recMin_(o.cookTime), total: recMin_(o.totalTime),
+    ingredients: list(o.recipeIngredient || o.ingredients),
+    steps: steps,
+    category: list(o.recipeCategory).join(", "),
+    cuisine: list(o.recipeCuisine).join(", "),
+    desc: recDec_(o.description || "").slice(0, 400)
+  };
+}
+
+/* texte lisible de la page → gpt-oss (Groq, poids ouverts) en mode JSON */
+function recIA_(html, model) {
+  const key = cle_("GROQ_KEY");
+  if (!key) return { error: "no_key" };
+  let h = html.replace(/<(script|style|noscript|svg|iframe|template|form)\b[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ");
+  const main = h.match(/<(article|main)\b[\s\S]*<\/\1>/i);
+  if (main && main[0].length > 2500) h = main[0];
+  else h = h.replace(/<(nav|header|footer|aside)\b[\s\S]*?<\/\1>/gi, " ");
+  const text = recDec_(h.replace(/<\/(p|li|h\d|div|tr|section)>/gi, "\n")).replace(/\n{2,}/g, "\n").slice(0, 14000);
+  if (text.length < 200) return { error: "page_vide" };
+  const sys = "Tu extrais UNE recette depuis le texte d'une page web. Réponds uniquement par un objet JSON avec ces clés : "
+    + "name (titre), yield (portions, texte), prep, cook, total (minutes, nombres entiers ou null), "
+    + "ingredients (tableau de chaînes : un ingrédient par chaîne, avec sa quantité et son unité, tel qu'écrit), "
+    + "steps (tableau de chaînes : une étape par chaîne, dans l'ordre), category (texte court ou null). "
+    + "N'invente rien : ce qui n'est pas dans le texte vaut null ou un tableau vide. Garde la langue de la page. "
+    + "Si le texte ne contient pas de recette, réponds {\"error\":\"pas_de_recette\"}.";
+  const r = UrlFetchApp.fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "post", contentType: "application/json", headers: { Authorization: "Bearer " + key }, muteHttpExceptions: true,
+    payload: JSON.stringify({ model: model, temperature: 0.2, max_completion_tokens: 8000, response_format: { type: "json_object" },
+      messages: [{ role: "system", content: sys }, { role: "user", content: text }] })
+  });
+  const code = r.getResponseCode();
+  let j = {}; try { j = JSON.parse(r.getContentText()); } catch (e) {}
+  if (code !== 200) return { error: code === 429 ? "quota" : "groq_" + code, detail: (j.error && j.error.message || "").slice(0, 300) };
+  let o = null;
+  try { o = JSON.parse(((j.choices || [])[0] || {}).message.content); } catch (e) { return { error: "ia_json" }; }
+  if (!o || o.error) return { error: o && o.error === "pas_de_recette" ? "pas_de_recette" : "ia_vide" };
+  const arr = function (v) { return (Array.isArray(v) ? v : []).map(function (x) { return recDec_(typeof x === "object" ? (x.text || x.name || "") : x); }).filter(String); };
+  const n = function (v) { v = parseInt(v, 10); return isFinite(v) && v > 0 ? v : 0; };
+  return { model: model, rec: {
+    name: recDec_(o.name || ""), image: "", yield: recDec_(o.yield || ""),
+    prep: n(o.prep), cook: n(o.cook), total: n(o.total),
+    ingredients: arr(o.ingredients), steps: arr(o.steps).map(function (x) { return { text: x, section: "" }; }),
+    category: recDec_(o.category || ""), cuisine: "", desc: ""
+  } };
 }
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

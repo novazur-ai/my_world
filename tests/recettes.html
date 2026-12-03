@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Test · Import de recettes</title>
+<style>
+:root{--ink:#6B2E1E;--txt:#2A1E17;--mut:#7A6A5E;--line:#E8DCCB;--paper:#FBF6EC;--ok:#2F7440;--okb:#E4F4E8;--ko:#A8402F;--kob:#FBE4DE;--wa:#8E6312;--wab:#FBEFD2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F4EDE2;color:var(--txt);-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#3F1A20,#8F5A2C);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
+header h1{margin:0;font-size:19px;font-weight:800}
+header p{margin:3px 0 0;font-size:12.5px;opacity:.9}
+main{max-width:620px;margin:0 auto;padding:14px 14px 90px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--ink)}
+.card h3{margin:14px 0 6px;font-size:12.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.row{display:flex;gap:8px}
+input[type=url]{flex:1;min-width:0;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:15px;background:var(--paper)}
+button{font:inherit;border:0;border-radius:12px;height:46px;padding:0 14px;font-weight:800;font-size:14px;background:#F1E6D6;color:var(--ink)}
+button.main{background:var(--ink);color:#fff}
+button:disabled{opacity:.55}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:13.5px}
+.opts label{display:flex;align-items:center;gap:8px}
+.opts input{width:20px;height:20px;accent-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{height:34px;font-size:12.5px;border-radius:999px}
+.st{display:flex;align-items:flex-start;gap:8px;margin:6px 0;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.st.ok{background:var(--okb);color:var(--ok)}.st.ko{background:var(--kob);color:var(--ko)}.st.wa{background:var(--wab);color:var(--wa)}.st.in{background:#F3EEE6;color:var(--mut)}
+.st i{font-style:normal;font-weight:900;flex:none}
+.hero{display:flex;gap:12px;align-items:flex-start}
+.hero img{width:112px;height:112px;object-fit:cover;border-radius:12px;flex:none;background:#EFE5D6}
+.hero h2{font-size:18px;line-height:1.2;margin:0 0 4px;color:var(--txt)}
+.hero small{display:block;color:var(--mut);font-size:12.5px;overflow-wrap:anywhere}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badges span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#F3EEE6;color:var(--ink)}
+.badges span.m-jsonld{background:var(--okb);color:var(--ok)}.badges span.m-ia{background:var(--wab);color:var(--wa)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:6px 4px;border-bottom:1px solid #F1E9DC;vertical-align:top}
+td.q{white-space:nowrap;font-weight:800;color:var(--ink);text-align:right;width:1%}
+td.u{white-space:nowrap;color:var(--mut);width:1%}
+td.raw{color:var(--mut);font-size:11.5px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 10px 34px;border-bottom:1px solid #F1E9DC;font-size:14px;line-height:1.45}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.sec{display:block;font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.band{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.band b{font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;background:#5A2418;color:#F6E7CF}
+.band b.t{background:#E9F1E4;color:#2F5A24}
+.band em{font-size:12px;color:var(--mut);font-style:normal}
+details{margin-top:10px}
+summary{font-size:13px;font-weight:800;color:var(--mut);cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11.5px;background:#F7F2EA;border-radius:10px;padding:10px;max-height:300px;overflow:auto;margin:6px 0 0}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(244,237,226,.96);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center}
+.foot button{flex:1;max-width:300px}
+.hint{font-size:12.5px;color:var(--mut);margin:6px 0 0;line-height:1.4}
+</style>
+</head>
+<body>
+<header><h1>Test · Import de recettes</h1><p id="env">…</p></header>
+<main>
+  <div class="card">
+    <h2>1. Un lien de recette</h2>
+    <div class="row"><input id="u" type="url" inputmode="url" placeholder="Colle le lien d'une recette en ligne" autocomplete="off"><button class="main" id="go">Tester</button></div>
+    <div class="chips"><button id="paste">Coller</button></div>
+    <div class="opts">
+      <label><input type="checkbox" id="img" checked> Récupérer aussi la photo</label>
+      <label><input type="checkbox" id="ia"> Forcer l'IA (pour tester le plan B, même si le site donne ses données)</label>
+      <label><input type="checkbox" id="m20"> IA plus légère (gpt-oss-20b au lieu de 120b)</label>
+    </div>
+    <p class="hint">Essaie 4 ou 5 sites que tu utilises (gros site de recettes, blog, site de marque…). Chaque test s'ajoute au rapport : copie-le à la fin et colle-le moi.</p>
+  </div>
+  <div id="out"></div>
+  <div class="card">
+    <h2>Connexion et script</h2>
+    <div id="auth" class="st in"><i>…</i><span>Je regarde si tu es connecté…</span></div>
+    <div id="ver" class="st in" hidden></div>
+    <button id="login" hidden>Se connecter avec Google</button>
+  </div>
+</main>
+<div class="foot"><button class="main" id="copy">Copier le rapport</button></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { FIREBASE_CONFIG, AGENDA_TOKEN_URL } from "../firebase-config.js";
+
+const $ = (s) => document.querySelector(s);
+const h = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REPORT = [];
+const log = (t) => { REPORT.push(t); };
+const standalone = matchMedia("(display-mode: standalone)").matches;
+const ua = navigator.userAgent, chrome = (ua.match(/Chrome\/(\d+)/) || [])[1];
+$("#env").textContent = (standalone ? "Ouverte dans l'appli installée" : "Ouverte dans un onglet du navigateur") + " · Chrome " + (chrome || "?");
+log("=== Test Import de recettes · " + new Date().toLocaleString("fr-FR") + " ===");
+log("Contexte : " + (standalone ? "appli installée" : "onglet navigateur") + " · " + ua);
+
+/* ---------- connexion (même compte que My World) ---------- */
+const app = initializeApp(FIREBASE_CONFIG), auth = getAuth(app);
+let user = null, checked = false;
+onAuthStateChanged(auth, (u) => {
+  user = u;
+  $("#auth").className = "st " + (u ? "ok" : "wa");
+  $("#auth").innerHTML = u ? "<i>✓</i><span>Connecté.</span>" : "<i>!</i><span>Pas connecté : connecte-toi avec ton compte My World pour tester.</span>";
+  $("#login").hidden = !!u;
+  if (u && !checked) { checked = true; checkScript(); }
+});
+$("#login").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => alert("Connexion impossible : " + e.code));
+async function script(want, extra){
+  if (!AGENDA_TOKEN_URL) throw new Error("pas d'adresse de script");
+  if (!user) throw new Error("pas connecté");
+  const idToken = await user.getIdToken();
+  const r = await fetch(AGENDA_TOKEN_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({}, extra, { idToken, want })) });
+  return JSON.parse(await r.text());
+}
+async function checkScript(){
+  const el = $("#ver"); el.hidden = false;
+  try {
+    const j = await script("cles");
+    const ok = j && j.recette && j.v >= 168;
+    el.className = "st " + (ok ? (j.groq ? "ok" : "wa") : "ko");
+    el.innerHTML = ok ? (j.groq ? "<i>✓</i><span>Script Google à jour (v" + h(j.v) + "), clé Groq présente : l'IA de secours est prête.</span>" : "<i>!</i><span>Script à jour mais pas de clé Groq : seule la lecture des données du site marchera.</span>")
+      : "<i>✕</i><span>Le script Google n'a pas encore la nouvelle version : colle le nouveau Code.gs puis Déployer → Gérer les déploiements → Nouvelle version.</span>";
+    log("Script : v" + (j && j.v) + " · recette " + !!(j && j.recette) + " · groq " + !!(j && j.groq));
+  } catch (e) { el.className = "st ko"; el.innerHTML = "<i>✕</i><span>Script injoignable : " + h(e.message) + "</span>"; log("Script : erreur " + e.message); }
+}
+
+/* ---------- analyse des ingrédients : « 200 g de farine » → {q:200, u:"g", n:"farine"} ---------- */
+const FR = { "½":.5, "¼":.25, "¾":.75, "⅓":1/3, "⅔":2/3, "⅛":.125 };
+const UNITS = [
+  ["kg",/^kg\b|^kilos?\b/i],["g",/^g\b|^gr\b|^grammes?\b/i],["mg",/^mg\b/i],
+  ["l",/^l\b|^litres?\b/i],["dl",/^dl\b/i],["cl",/^cl\b/i],["ml",/^ml\b/i],
+  ["c. à soupe",/^(cuill?(?:è|e)res?\s+à\s+soupe|cuill?\.?\s?à\s?s(?:oupe)?\.?|c\.?\s?à\.?\s?soupe|c\.?\s?à\.?\s?s\.?|càs\b|cas\b|cs\b|c\.s\.?|tbsp\.?|tablespoons?)/i],
+  ["c. à café",/^(cuill?(?:è|e)res?\s+à\s+(?:café|thé)|cuill?\.?\s?à\s?c(?:afé)?\.?|c\.?\s?à\.?\s?(?:café|thé)|c\.?\s?à\.?\s?c\.?|càc\b|cac\b|cc\b|c\.c\.?|tsp\.?|teaspoons?)/i],
+  ["pincée",/^pincées?\b/i],["sachet",/^sachets?\b/i],["tranche",/^tranches?\b/i],["gousse",/^gousses?\b/i],
+  ["botte",/^bottes?\b/i],["brin",/^brins?\b/i],["branche",/^branches?\b/i],["feuille",/^feuilles?\b/i],["pot",/^pots?\b/i],
+  ["verre",/^verres?\b/i],["tasse",/^tasses?\b|^cups?\b/i],["boîte",/^bo[iî]tes?\b/i],["filet",/^filets?\b/i],["noix",/^noix\b(?=\s+de\b)/i],
+  ["poignée",/^poignées?\b/i],["tour",/^tours?\b/i],["zeste",/^zestes?\b/i],["cube",/^cubes?\b/i],["morceau",/^morceaux?\b/i],["oz",/^oz\b/i],["lb",/^lbs?\b/i]
+];
+function ingParse(s){
+  const raw = String(s || "").trim(); let t = raw.replace(/\s+/g, " "), q = null, q2 = null, u = "";
+  const num = (x) => x in FR ? FR[x] : /^\d+\/\d+$/.test(x) ? x.split("/").reduce((a, b) => a / b) : parseFloat(x.replace(",", "."));
+  const m = t.match(/^(\d+(?:[.,]\d+)?(?:\s?\d\/\d)?|\d+\/\d+|[½¼¾⅓⅔⅛])(?:\s?([½¼¾⅓⅔⅛]))?(?:\s?(?:à|-|–)\s?(\d+(?:[.,]\d+)?))?\s*/);
+  if (m) {
+    q = m[1].includes(" ") ? m[1].split(" ").map(num).reduce((a, b) => a + b) : num(m[1]);
+    if (m[2]) q += FR[m[2]];
+    if (m[3]) q2 = num(m[3]);
+    t = t.slice(m[0].length);
+    for (const [name, re] of UNITS) { const k = t.match(re); if (k) { u = name; t = t.slice(k[0].length).trim(); break; } }
+  }
+  t = t.replace(/^(de |d'|d’|of )/i, "").trim();
+  return { q, q2, u, n: t || raw, raw };
+}
+const fmtQ = (x) => x == null ? "" : (Math.round(x * 100) / 100).toString().replace(".", ",");
+
+/* ---------- mot-clé d'un ingrédient, pour le retrouver dans les étapes (bandeau) ---------- */
+const NOPE = new Set("de du des le la les l un une et ou à au aux en pour avec sans frais fraîche fraîches fraiche gros grosse grosses petit petite petits petites belle beau bel bien jaune jaunes blanc blanche rouge vert verte moyen moyenne entier entière haché hachée hachés émincé émincée râpé râpée coupé coupée environ bio extra fin fine fines quelques facultatif selon goût moulin".split(" "));
+const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " ");
+function ingKey(n){
+  const w = norm(n).replace(/\(.*?\)/g, " ").split(/[^a-zœ]+/).filter((x) => x.length > 1 && !NOPE.has(x));
+  return w.length ? w[0].replace(/(s|x)$/, "") : "";
+}
+function stepIngs(text, ings){
+  const t = " " + norm(text) + " ";
+  return ings.filter((g) => g.k && g.k.length >= 3 && new RegExp("[^a-z]" + g.k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|x|es)?[^a-z]").test(t));
+}
+/* ---------- minuteurs dans une étape : « 18 min », « 1 h 30 », « 2 heures » ---------- */
+function stepTimers(text){
+  const out = [], re = /(\d+(?:[.,]\d+)?)\s*(?:(?:à|-|–)\s*(\d+)\s*)?(h|heures?|hrs?|min(?:ute)?s?|mn|s(?:ec(?:onde)?s?)?)(?:\s*(\d{1,2})(?!\s*°))?(?![a-zà-ü])/gi;
+  let m;
+  while ((m = re.exec(text))) {
+    const u = m[3].toLowerCase(), a = parseFloat(m[1].replace(",", ".")), b = m[2] ? parseFloat(m[2]) : 0;
+    let min = u[0] === "h" ? (b || a) * 60 + (m[4] ? +m[4] : 0) : u[0] === "s" ? (b || a) / 60 : (b || a);
+    if (min > 0 && min <= 72 * 60) out.push({ label: m[0].trim(), min: Math.round(min * 10) / 10 });
+  }
+  return out;
+}
+
+/* ---------- un test ---------- */
+const mins = (n) => !n ? "" : n >= 60 ? Math.floor(n / 60) + " h" + (n % 60 ? " " + String(n % 60).padStart(2, "0") : "") : n + " min";
+const ERR = { bad_url:"Ce n'est pas un lien web valable.", fetch:"Le script n'a pas pu ouvrir la page.", page_403:"Le site refuse les visites automatiques (403).", page_404:"Page introuvable (404).", no_key:"Pas de clé Groq dans le script : le plan B (IA) ne peut pas marcher.", quota:"Quota Groq atteint pour le moment.", pas_de_recette:"L'IA n'a pas trouvé de recette dans cette page.", page_vide:"La page ne contient presque pas de texte (site qui s'affiche en JavaScript ?).", ia_json:"L'IA a renvoyé une réponse illisible.", ia_vide:"L'IA a renvoyé une fiche vide.", refused:"Le script a refusé la demande (session).", bad_request:"Le script n'a pas compris la demande (Code.gs pas à jour ?)." };
+async function run(){
+  const url = $("#u").value.trim(); if (!url) return;
+  const go = $("#go"); go.disabled = true; go.textContent = "…";
+  const card = document.createElement("div"); card.className = "card";
+  card.innerHTML = '<div class="st in"><i>…</i><span>Lecture de la page par le script…</span></div>';
+  $("#out").prepend(card);
+  const opt = { url, img: $("#img").checked ? 1 : 0 };
+  if ($("#ia").checked) opt.force = "ia";
+  if ($("#m20").checked) opt.model = "20b";
+  log(""); log("--- " + url + (opt.force ? " (IA forcée)" : "") + (opt.model ? " (20b)" : ""));
+  const t0 = performance.now();
+  let j;
+  try { j = await script("recette", opt); }
+  catch (e) { j = { error: "réseau", detail: e.message }; }
+  const ms = Math.round(performance.now() - t0);
+  go.disabled = false; go.textContent = "Tester";
+  if (!j || j.error) {
+    const why = (ERR[j && j.error] || ("Erreur : " + (j && j.error))) + (j && j.detail ? " — " + j.detail : "");
+    card.innerHTML = '<div class="st ko"><i>✕</i><span>' + h(why) + '</span></div><small class="hint">' + h(url) + '</small><details><summary>Réponse brute</summary><pre>' + h(JSON.stringify(j, null, 2)) + '</pre></details>';
+    log("ÉCHEC : " + (j && j.error) + (j && j.detail ? " (" + j.detail + ")" : "") + " · page " + (j && j.status) + (j && j.blocks != null ? " · blocs JSON-LD " + j.blocks : "") + " · " + ms + " ms");
+    return;
+  }
+  const r = j.recipe;
+  const ings = r.ingredients.map((s) => { const g = ingParse(s); g.k = ingKey(g.n); return g; });
+  const src = j.img && j.img.b64 ? "data:" + j.img.mime + ";base64," + j.img.b64 : r.image;
+  const meth = j.method === "jsonld" ? '<span class="m-jsonld">Données du site</span>' : '<span class="m-ia">IA open source · ' + h((j.model || "").replace("openai/", "")) + (j.method === "jsonld+ia" ? " (complétée)" : "") + '</span>';
+  const times = [r.prep && "Prépa " + mins(r.prep), r.cook && "Cuisson " + mins(r.cook), r.total && "Total " + mins(r.total)].filter(Boolean);
+  let html = '<div class="hero">' + (src ? '<img alt="" referrerpolicy="no-referrer" src="' + h(src) + '">' : '') + '<div><h2>' + h(r.name || "(sans titre)") + '</h2><small>' + h(r.site || "") + '</small>'
+    + '<div class="badges">' + meth + (r.yield ? '<span>' + h(r.yield) + '</span>' : '') + times.map((t) => '<span>' + h(t) + '</span>').join("") + (r.category ? '<span>' + h(r.category) + '</span>' : '') + '<span>' + (ms / 1000).toFixed(1).replace(".", ",") + ' s</span></div></div></div>';
+  html += '<h3>Ingrédients (' + ings.length + ')</h3><table>' + ings.map((g) => '<tr><td class="q">' + h(fmtQ(g.q) + (g.q2 ? "–" + fmtQ(g.q2) : "")) + '</td><td class="u">' + h(g.u) + '</td><td>' + h(g.n) + '<br><span class="raw">' + h(g.raw) + (g.k ? ' · mot-clé « ' + h(g.k) + ' »' : '') + '</span></td></tr>').join("") + '</table>';
+  let used = new Set(), withT = 0;
+  html += '<h3>Étapes (' + r.steps.length + ') · bandeau des ingrédients</h3><ol class="steps">' + r.steps.map((s) => {
+    const gi = stepIngs(s.text, ings), tm = stepTimers(s.text); gi.forEach((g) => used.add(g)); if (tm.length) withT++;
+    return '<li>' + (s.section ? '<span class="sec">' + h(s.section) + '</span>' : '') + h(s.text) + '<div class="band">' + (gi.length ? gi.map((g) => '<b>' + h((g.q != null ? fmtQ(g.q) + (g.u ? " " + g.u : "") + " " : "") + g.n) + '</b>').join("") : '<em>aucun ingrédient repéré</em>') + tm.map((x) => '<b class="t">⏱ ' + h(mins(x.min) || x.label) + '</b>').join("") + '</div></li>';
+  }).join("") + '</ol>';
+  html += '<details><summary>Réponse brute du script</summary><pre>' + h(JSON.stringify(Object.assign({}, j, { img: j.img && { status: j.img.status, bytes: j.img.bytes, b64: j.img.b64 ? "(" + j.img.b64.length + " car.)" : "" } }), null, 2)) + '</pre></details>';
+  card.innerHTML = html;
+  const parsed = ings.filter((g) => g.q != null).length;
+  log("OK : " + j.method + (j.model ? " (" + j.model + ")" : "") + " · " + ms + " ms · page " + j.status + " · blocs JSON-LD " + j.blocks + (j.bad ? " dont " + j.bad + " illisibles" : ""));
+  log("Titre : " + r.name + " · " + (r.yield || "portions ?") + " · " + (times.join(", ") || "temps ?") + " · catégorie " + (r.category || "?"));
+  log("Photo : " + (r.image ? (j.img ? "image " + j.img.status + " · " + Math.round((j.img.bytes || 0) / 1024) + " Ko" + (j.img.b64 ? " (reçue)" : " (trop lourde ou refusée)") : "adresse seule") : "aucune"));
+  log("Ingrédients : " + ings.length + " · quantité lue pour " + parsed + " · repérés dans les étapes : " + used.size + "/" + ings.length);
+  log("Étapes : " + r.steps.length + (r.steps.some((s) => s.section) ? " (avec sections)" : "") + " · avec minuteur : " + withT);
+  ings.forEach((g) => log("  ing · " + g.raw + "  →  [" + fmtQ(g.q) + (g.q2 ? "–" + fmtQ(g.q2) : "") + "|" + g.u + "|" + g.n + "] clé=" + g.k));
+}
+$("#go").onclick = run;
+$("#u").addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
+$("#paste").onclick = async () => { try { $("#u").value = (await navigator.clipboard.readText()).trim(); } catch (e) { $("#u").focus(); } };
+$("#copy").onclick = async () => {
+  const t = REPORT.join("\n");
+  try { await navigator.clipboard.writeText(t); $("#copy").textContent = "Copié ✓"; }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); $("#copy").textContent = "Copié ✓"; }
+  setTimeout(() => { $("#copy").textContent = "Copier le rapport"; }, 1800);
+};
+</script>
+</body>
+</html>
