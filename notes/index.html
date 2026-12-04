@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Notes partagées</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/nn-192.png">
+<link rel="apple-touch-icon" href="icons/nn-180.png">
+<meta name="theme-color" content="#F2F6F9">
+</head>
+<body style="margin:0;background:#F2F6F9">
+<!-- MyWorld_1.75 : « Notes partagées » = la page de My World (même éditeur de notes), chargée en mode invité (window.MW_GUEST).
+     L'adresse reste /notes/ (appli installable à part) ; base ../ pour que tous les fichiers de My World soient trouvés. -->
+<script>
+(function(){
+  fetch("../index.html", { cache: "no-cache" }).then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){
+    t = t.replace(/<head>/i, '<head><base href="../"><script>window.MW_GUEST=1<\/script>')
+      .replace(/<link rel="manifest"[^>]*>/i, '<link rel="manifest" href="notes/manifest.webmanifest">')
+      .replace(/<link rel="icon"[^>]*>/i, '<link rel="icon" href="notes/icons/nn-192.png">')
+      .replace(/<link rel="apple-touch-icon"[^>]*>/i, '<link rel="apple-touch-icon" href="notes/icons/nn-180.png">')
+      .replace(/<title>[^<]*<\/title>/i, '<title>Notes partagées</title>')
+      .replace(/<h1>My World<\/h1>\s*<p>[^<]*<\/p>/i, '<h1>Notes partagées</h1><p>Les notes de My World partagées avec toi. Connecte-toi avec le compte Google qui a été invité.</p>');
+    document.open(); document.write(t); document.close();
+  }).catch(function(){ document.body.innerHTML = '<p style="font:16px system-ui,sans-serif;padding:48px 24px;text-align:center;color:#333">Pas de connexion pour l\'instant : réessaie dans un moment.</p>'; });
+})();
+</script>
+</body>
+</html>

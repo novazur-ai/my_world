@@ -6,11 +6,32 @@ rules_version = '2';
 //    ADRESSE_DU_2E_COMPTE par la vraie adresse (elle reste privée dans la console).
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
     match /users/{uid}/{document=**} {
       allow read, write: if request.auth != null
         && request.auth.uid == uid
         && request.auth.token.email == "t.mallet06@gmail.com"
         && request.auth.token.email_verified == true;
+    }
+    // MyWorld_1.75 « Notes partagées » : une note partagée (shared/notes/items/{id}) se lit et s'écrit seulement par les
+    // adresses de sa liste « members » (compte Google vérifié). Seul le propriétaire (owner) crée la note, change la liste,
+    // le propriétaire ou la suppression, et l'efface. Ses photos / dessins / sons (shared/notes/media/{id}) suivent la
+    // liste de la note indiquée par leur champ noteId.
+    match /shared/notes/items/{id} {
+      allow read: if signedIn() && request.auth.token.email in resource.data.members;
+      allow create: if signedIn() && request.auth.token.email == "t.mallet06@gmail.com"
+        && request.resource.data.owner == request.auth.token.email
+        && request.auth.token.email in request.resource.data.members;
+      allow update: if signedIn() && request.auth.token.email in resource.data.members
+        && (request.auth.token.email == resource.data.owner
+            || (request.resource.data.members == resource.data.members
+                && request.resource.data.owner == resource.data.owner
+                && request.resource.data.get("deleted", false) == resource.data.get("deleted", false)));
+      allow delete: if signedIn() && request.auth.token.email == resource.data.owner;
+    }
+    match /shared/notes/media/{mid} {
+      allow read, delete: if signedIn() && request.auth.token.email in get(/databases/$(database)/documents/shared/notes/items/$(resource.data.noteId)).data.members;
+      allow create, update: if signedIn() && request.auth.token.email in get(/databases/$(database)/documents/shared/notes/items/$(request.resource.data.noteId)).data.members;
     }
     match /shared/videos/{document=**} {
       allow read, write: if request.auth != null

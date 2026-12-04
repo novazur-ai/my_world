@@ -18,7 +18,7 @@
 <title>My World</title>
 <meta name="theme-color" content="#0B4F7C">
 <script>/* MyWorld_1.68 : lancement instantané. Teintes du ciel et couleur de la barre d'état du dernier lancement, posées avant le 1er dessin ;
-   sans copie des données (toute 1re ouverture), l'accueil reste caché jusqu'à l'arrivée des données (pas d'accueil vide). */(function(){try{var t=JSON.parse(localStorage.getItem("mw-tone")||"null"),r=document.documentElement;if(t){var s=r.style;s.setProperty("--acc",t.acc);s.setProperty("--acc-ink",t.accInk);s.setProperty("--acc-soft",t.soft);s.setProperty("--page",t.page);s.setProperty("--acc-grad",t.grad);document.querySelector('meta[name="theme-color"]').content=t.bar;}r.classList.add("mw-pre");(JSON.parse(localStorage.getItem("mw-fonts")||"[]")).forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="fonts/"+f+".woff2";document.head.appendChild(l);});if(!localStorage.getItem("mw-boot"))r.classList.add("mw-wait");}catch(e){}})();</script>
+   sans copie des données (toute 1re ouverture), l'accueil reste caché jusqu'à l'arrivée des données (pas d'accueil vide). */(function(){try{var t=JSON.parse(localStorage.getItem("mw-tone")||"null"),r=document.documentElement;if(t){var s=r.style;s.setProperty("--acc",t.acc);s.setProperty("--acc-ink",t.accInk);s.setProperty("--acc-soft",t.soft);s.setProperty("--page",t.page);s.setProperty("--acc-grad",t.grad);document.querySelector('meta[name="theme-color"]').content=t.bar;}r.classList.add("mw-pre");if(window.MW_GUEST)r.classList.add("mw-guest");(JSON.parse(localStorage.getItem("mw-fonts")||"[]")).forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href="fonts/"+f+".woff2";document.head.appendChild(l);});if(!localStorage.getItem(window.MW_GUEST?"mw-boot-g":"mw-boot"))r.classList.add("mw-wait");}catch(e){}})();</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="My World">
@@ -567,6 +567,39 @@ body.ne-open{overflow:hidden}
 /* MyWorld_1.22 : 3 tailles d'aperçu (G = toute la largeur, comme avant) */
 .ne-body figure[data-size="m"]{width:66%}
 .ne-body figure[data-size="p"]{width:40%;min-width:128px}
+/* MyWorld_1.75 : notes partagées */
+html.mw-guest nav.tabs,html.mw-guest .pc-bar,html.mw-guest .n-seg,html.mw-guest .n-chips,html.mw-guest #navFade{display:none!important}
+.g-head{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}
+.g-head>div{flex:1;min-width:0}
+.g-head h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
+.g-head p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.35}
+.g-head small{font-size:12px;opacity:.8}
+.g-out{flex:none;height:38px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:13px}
+.sh-av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-weight:900;font-size:11px;line-height:1;flex:none;box-shadow:0 0 0 2px var(--sh-ring,#fff)}
+.nc-sh{display:inline-flex;align-items:center;margin-left:6px;gap:0}
+.nc-sh .sh-av+.sh-av{margin-left:-5px}
+.nc-sh i{font-style:normal;margin-left:6px;opacity:.8}
+.ncard2.dark .nc-sh{--sh-ring:#1D1D20}
+.ne-mem{display:inline-flex;align-items:center;margin-right:4px;--sh-ring:var(--ne-bg,#0E0E10)}
+.ne-mem .sh-av+.sh-av{margin-left:-7px}
+.ne-shr{font-weight:700;opacity:.85;margin-right:8px}
+.ne-typing{position:absolute;left:14px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:5;padding:6px 12px;border-radius:999px;color:#fff;font-weight:800;font-size:13px;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:shIn .2s ease}
+@keyframes shIn{from{opacity:0;transform:translateY(6px)}}
+.ne-body [data-rflash]{animation:shFlash 2.4s ease}
+@keyframes shFlash{0%,35%{background-color:rgba(178,60,110,.26)}to{background-color:transparent}}
+@media (prefers-reduced-motion: reduce){.ne-body [data-rflash],.ne-typing{animation:none}}
+.sh-add{display:flex;gap:8px}
+.sh-add input{flex:1;min-width:0;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:var(--card,#fff);color:var(--text)}
+.sh-add .btn-ink{height:46px;padding:0 16px}
+.sh-err{min-height:18px;margin:6px 2px 4px;color:#A8402F;font-size:13px;font-weight:700}
+.sh-list{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px}
+.sh-row{display:flex;align-items:center;gap:10px}
+.sh-who{flex:1;min-width:0;display:flex;flex-direction:column}
+.sh-who b{font-size:15px}.sh-who small{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-role{font-size:12.5px;color:var(--muted);font-weight:700}
+.sh-rm{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center}
+.sh-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:inherit;font-weight:800;font-size:14px}
+.sh-hint{margin:10px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.4}
 /* MyWorld_1.74 : planche de photos */
 .ne-body figure[data-kind="board"]{overflow:visible;border-radius:12px}
 .bd-v{position:relative;width:100%;container-type:inline-size;border-radius:12px;background:rgba(127,127,140,.12);overflow:hidden}
@@ -3160,10 +3193,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.74";
+var APP_VERSION = "MyWorld_1.75";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.75", "d": "2026-12-04", "t": "Notes partagées", "l": ["Menu ⋮ d'une note → « Partager la note » : invite un compte Google, vous écrivez à deux en direct.", "La personne invitée utilise la mini-appli « Notes partagées » (lien à copier dans la fenêtre de partage).", "Photos, dessins, sons et planches sont partagés aussi."]},
   {"v": "1.74", "d": "2026-12-04", "t": "Planche de photos", "l": ["Bouton photo d'une note → « Planche de photos » : choisis plusieurs photos, place-les librement.", "Déplacer, agrandir, tourner, devant / derrière, recadrer, ajouter du texte.", "Dans la note : toucher une photo = plein écran, le crayon = modifier."]},
   {"v": "1.73", "d": "2026-12-04", "t": "Affiches sur l'accueil", "l": ["Une note Films montre 2 affiches sur l'accueil au lieu du texte.", "À chaque lancement, 2 autres films à voir de la note sont tirés au hasard."]},
   {"v": "1.72", "d": "2026-12-04", "t": "Photos des notes plus propres", "l": ["Les boutons des photos et dessins sont cachés : un appui long les montre (plein écran, P / M / G, retirer).", "Nouveau plein écran : zoom à deux doigts ou d'un double toucher, glisser vers le bas pour fermer.", "Retirer une photo se rattrape avec Annuler."]},
@@ -3414,7 +3448,7 @@ function heroHTML(){
     sub = '<p class="sub">' + [nl ? nl + " en retard" : "", nu ? nu + " sans date" : "", lo.length - nl - nu ? (lo.length - nl - nu) + " à venir" : ""].filter(Boolean).join(" · ") + '</p><button type="button" class="hd-add" data-act="lt-add">' + LT_PLUS + 'Ajouter</button>'; }
   if (S.view === "videos"){ var vnv = vidLists().voir.length; sub = '<p class="sub">À regarder avec Alessia' + (vnv ? " · " + vnv + " pas encore vue" + (vnv > 1 ? "s" : "") : "") + '</p><button type="button" class="hd-add" data-act="vd-add">' + LT_PLUS + 'Ajouter</button>'; }
   if (S.view === "cartes"){ var nf = fidAll().length; sub = '<p class="sub">' + (nf ? nf + " carte" + (nf > 1 ? "s" : "") + " de fidélité" : "Aucune carte pour l'instant") + '</p>'; }
-  var title = S.view === "conclusions" ? "Conclusions" : S.view === "sommeil" ? "Sommeil" : S.view === "cartes" ? "Tes cartes" : S.view === "anniv" ? "Anniversaires" : S.view === "videos" ? "Vidéos" : S.view === "listes" ? "Rappels" : S.view === "courses" ? "Tes courses" : S.view === "fiche" ? "Ta fiche" : S.view === "notes" ? "Notes" : "Les News";
+  var title = (window.MW_GUEST && S.view === "notes") ? "Notes partagées" : S.view === "conclusions" ? "Conclusions" : S.view === "sommeil" ? "Sommeil" : S.view === "cartes" ? "Tes cartes" : S.view === "anniv" ? "Anniversaires" : S.view === "videos" ? "Vidéos" : S.view === "listes" ? "Rappels" : S.view === "courses" ? "Tes courses" : S.view === "fiche" ? "Ta fiche" : S.view === "notes" ? "Notes" : "Les News";
   if (S.view === "gazette"){ var u = S.settings && S.settings.gazetteUpdatedAt, ds0 = gzDays();
     if (S.gzDay){ var nb = gzBatch(S.gzDay).length; title = "Les News"; sub = '<p class="sub">' + h(gzDayLabel(S.gzDay) + (S.gzDay === iso(today()) || S.gzDay === iso(addDays(today(), -1)) ? " · " + parseISO(S.gzDay).getDate() + " " + MOIS[parseISO(S.gzDay).getMonth()] : "") + " · " + nb + " info" + (nb > 1 ? "s" : "")) + '</p>'; }
     else sub = '<p class="sub"><span class="pulse" aria-hidden="true" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2F7440;margin-right:6px"></span>' + h(u ? (iso(new Date(u)) === iso(today()) ? "Mise à jour à " + new Date(u).getHours() + " h " + pad(new Date(u).getMinutes()) : "Mise à jour " + ago(u)) + " · " + ds0.length + " jour" + (ds0.length > 1 ? "s" : "") + " d'archives" : "En attente de la première mise à jour") + '</p>'; }
@@ -5922,7 +5956,7 @@ function commit(r){
   if (r.kind === "note"){
     var nid = db.collection("notes").newId(), now = nowISO();
     var html = (r.text ? String(r.text).split(/\n/).map(function(l){ return "<div>" + (l.trim() ? h(l) : "<br>") + "</div>"; }).join("") : "") + (r.items && r.items.length ? todoHTML(r.items) : r.todo ? todoHTML([""]) : "");
-    return db.collection("notes").doc(nid).set({title:r.title || "", html:html, text:textFromHTML(html), media:[], thumb:null, hasAudio:false, folder:null, bg:"noir", pinned:false, deleted:false, createdAt:now, updatedAt:now}).then(function(){ if (r.quiet) return nid; toast("Note ajoutée dans tes notes.", {undo:function(){ db.collection("notes").doc(nid).delete().catch(dbErr); }}); if (r.title) setTimeout(function(){ offerNoteKey(r.title); }, 900); return nid; });
+    return noteRef(nid).set({title:r.title || "", html:html, text:textFromHTML(html), media:[], thumb:null, hasAudio:false, folder:null, bg:"noir", pinned:false, deleted:false, createdAt:now, updatedAt:now}).then(function(){ if (r.quiet) return nid; toast("Note ajoutée dans tes notes.", {undo:function(){ noteRef(nid).delete().catch(dbErr); }}); if (r.title) setTimeout(function(){ offerNoteKey(r.title); }, 900); return nid; });
   }
   if (r.kind === "note-add"){
     var tn = S.notes.find(function(n){ return n._id === r.noteId; }); if (!tn || !r.items.length) return;
@@ -5943,7 +5977,7 @@ function commit(r){
       else rest.forEach(function(i){ var dv = document.createElement("div"); dv.textContent = i; d.appendChild(dv); });
     }
     var nh = d.innerHTML;
-    return db.collection("notes").doc(tn._id).update({html:nh, text:textFromHTML(nh), updatedAt:nowISO(), deleted:false}).then(function(){ toast("Ajouté à « " + (tn.title || "ta note") + " »" + (placed.length ? " (ligne " + placed.join(", ") + ")" : "") + "."); });
+    return noteRef(tn._id).update({html:nh, text:textFromHTML(nh), updatedAt:nowISO(), deleted:false}).then(function(){ toast("Ajouté à « " + (tn.title || "ta note") + " »" + (placed.length ? " (ligne " + placed.join(", ") + ")" : "") + "."); });
   }
 
   /* MyWorld_1.58 : « à faire » et rappels = un seul type, rappel (avec un jour facultatif, sans heure) */
@@ -7395,7 +7429,7 @@ var NOTE_BGS = [
 ];
 var NE = null;          /* éditeur ouvert */
 var DP = null;          /* bloc de dessin ouvert */
-S.notes = []; S.media = {}; S.noteFolder = "__all"; S.noteQuery = "";
+S.notes = []; S.notesPriv = []; S.notesSh = []; S.shMedia = {}; S.media = {}; S.noteFolder = "__all"; S.noteQuery = "";
 function noteBg(id){ return NOTE_BGS.find(function(b){ return b.id === id; }) || NOTE_BGS[1]; }
 function notePrefs(){ var p = (S.settings && S.settings.notePrefs) || {}; return {size: p.size || "moyenne", sort: p.sort || "modif", layout: p.layout || "grille"}; }
 function noteFolders(){ return ((S.settings && S.settings.noteFolders) || []).slice(); }
@@ -7453,7 +7487,7 @@ function noteCard(n){
     + '<span class="nc-chk" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
     + thumb + '<span class="nc-body">' + (n.title ? '<span class="nc-t">' + h(n.title) + '</span>' : "")
     + (preview ? '<span class="nc-p">' + h(preview) + '</span>' : (!n.title && !thumb ? '<span class="nc-p nc-empty">Note vide</span>' : ""))
-    + '<span class="nc-d">' + h(noteDate(n.updatedAt)) + (n.hasAudio ? ICON.audio : "") + (n.pinned ? '<span class="nc-pin" aria-label="Épinglée">' + ICON.pin + '</span>' : "") + '</span></span></button>';
+    + '<span class="nc-d">' + h(noteDate(n.updatedAt)) + (n._sh ? '<span class="nc-sh" aria-label="Partagée">' + (n.members || []).filter(function(e){ return e !== S.email; }).slice(0, 3).map(function(e){ return shAv(n, e, 16); }).join("") + (S.guest && n.owner ? '<i>par ' + h(shWho(n, n.owner)) + '</i>' : "") + '</span>' : "") + (n.hasAudio ? ICON.audio : "") + (n.pinned ? '<span class="nc-pin" aria-label="Épinglée">' + ICON.pin + '</span>' : "") + '</span></span></button>';
 }
 function viewNotes(){
   var pr = notePrefs(), folders = noteFolders(), list = sortedNotes();
@@ -7466,6 +7500,12 @@ function viewNotes(){
     : '<div class="card soft-empty" style="margin-top:14px">' + (S.noteQuery ? "Aucune note ne correspond à ta recherche." : liveNotes().length ? "Aucune note dans ce dossier." : "Pas encore de note. Touche le <b>+</b> en haut pour écrire, dessiner, ajouter une photo ou t'enregistrer.") + '</div>';
   var selTop = '<div class="nsel-top"><button type="button" class="n-icbtn" data-act="nsel-exit" aria-label="Annuler la sélection">' + ICON.close + '</button><b id="nselN" aria-live="polite">' + nselLabel() + '</b><button type="button" class="nsel-all" data-act="nsel-all">' + nselAllLabel() + '</button></div>';
   var selBar = '<div class="nsel-bar" role="toolbar" aria-label="Actions sur la sélection"><button type="button" class="nsel-del" data-act="nsel-del">' + ICON.trash + '<span>Supprimer</span></button><button type="button" data-act="nsel-pin">' + ICON.pin + '<span id="nselPinL">' + nselPinLabel() + '</span></button><button type="button" class="nsel-main" data-act="nsel-move">' + ICON.folder + '<span>Déplacer</span></button></div>';
+  if (S.guest || window.MW_GUEST){   /* MyWorld_1.75 : mini-appli « Notes partagées » */
+    var nn = liveNotes().length;
+    var gh = '<div class="g-head"><div><p>'  + (S.notesLoaded ? (nn ? nn + " note" + (nn > 1 ? "s" : "") + " avec toi" : "Aucune note partagée avec toi pour l'instant.") : "Chargement…") + (S.email ? '<br><small>' + h(S.email) + '</small>' : "") + '</p></div><button type="button" class="g-out" data-act="g-out">Se déconnecter</button></div>';
+    if (S.shErr) gh += '<div class="card soft-empty" style="margin-top:12px">Les notes partagées ne sont pas accessibles pour l\'instant (règles de la base ?).</div>';
+    return '<section class="section gut" style="margin-top:18px" aria-label="Notes partagées">' + gh + tools + (list.length ? body : "") + '</section>';
+  }
   return '<section class="section gut" style="margin-top:18px" aria-label="Notes">' + tools + selTop + '<div class="topics n-chips">' + chips + '</div>' + body + '</section>' + selBar;
 }
 function afterNotesRender(){
@@ -7476,6 +7516,7 @@ function afterNotesRender(){
 }
 /* appui long sur une note : actions rapides */
 function bindLongPress(){
+  if (S.guest || window.MW_GUEST) return;   /* MyWorld_1.75 */
   document.querySelectorAll(".ncard2").forEach(function(c){
     var t = null;
     c.addEventListener("pointerdown", function(){ t = setTimeout(function(){ t = null; c.dataset.long = "1"; nselLong(c.dataset.id); }, 480); });
@@ -7521,20 +7562,20 @@ function nselAction(act){
   if (act === "nsel-all"){ var v = nselVisible(); S.nSel = nselAllLabel() === "Tout désélectionner" ? [] : v.slice(); if (!S.nSel.length) nselExit(); else nselSync(); return; }
   if (act === "nsel-del"){
     var at = nowISO(); nselExit();
-    Promise.all(ids.map(function(id){ return db.collection("notes").doc(id).update({deleted:true, deletedAt:at}); })).then(function(){
-      toast((ids.length > 1 ? ids.length + " notes supprimées." : "Note supprimée."), {undo:function(){ ids.forEach(function(id){ db.collection("notes").doc(id).update({deleted:false, deletedAt:null}).catch(dbErr); }); }});
+    Promise.all(ids.map(function(id){ return noteRef(id).update({deleted:true, deletedAt:at}); })).then(function(){
+      toast((ids.length > 1 ? ids.length + " notes supprimées." : "Note supprimée."), {undo:function(){ ids.forEach(function(id){ noteRef(id).update({deleted:false, deletedAt:null}).catch(dbErr); }); }});
     }).catch(dbErr);
     return;
   }
   if (act === "nsel-pin"){
     var pin = nselPinLabel() === "Épingler"; nselExit();
-    Promise.all(ids.map(function(id){ return db.collection("notes").doc(id).update({pinned: pin}); })).then(function(){ toast(pin ? (ids.length > 1 ? ids.length + " notes épinglées." : "Note épinglée.") : (ids.length > 1 ? ids.length + " notes désépinglées." : "Note désépinglée.")); }).catch(dbErr);
+    Promise.all(ids.map(function(id){ return noteRef(id).update({pinned: pin}); })).then(function(){ toast(pin ? (ids.length > 1 ? ids.length + " notes épinglées." : "Note épinglée.") : (ids.length > 1 ? ids.length + " notes désépinglées." : "Note désépinglée.")); }).catch(dbErr);
     return;
   }
   if (act === "nsel-move"){
     folderPicker(function(f){
       nselExit();
-      Promise.all(ids.map(function(id){ return db.collection("notes").doc(id).update({folder: f || null}); })).then(function(){ toast((ids.length > 1 ? ids.length + " notes déplacées" : "Note déplacée") + (f ? " dans « " + f + " »." : " dans Sans catégorie.")); }).catch(dbErr);
+      Promise.all(ids.map(function(id){ return noteRef(id).update({folder: f || null}); })).then(function(){ toast((ids.length > 1 ? ids.length + " notes déplacées" : "Note déplacée") + (f ? " dans « " + f + " »." : " dans Sans catégorie.")); }).catch(dbErr);
     });
   }
 }
@@ -7567,22 +7608,201 @@ function trashSheet(){
   openSheet("Supprimées récemment", '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">Les notes restent ici 30 jours, puis elles sont effacées pour de bon.</p>' + (del.length ? del.map(function(n){ return '<div class="list-line"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + h(n.title || (n.text || "Note").split("\n")[0].slice(0, 40) || "Note") + '</span><span style="display:flex;gap:4px;flex-shrink:0"><button type="button" class="mini" data-act="note-restore" data-id="' + h(n._id) + '">Restaurer</button><button type="button" class="mini" data-act="note-purge" data-id="' + h(n._id) + '">Effacer</button></span></div>'; }).join("") : '<p class="soft-empty" style="padding:0">La corbeille est vide.</p>'));
 }
 function purgeNote(n){
-  return Promise.all((n.media || []).map(function(m){ return db.collection("noteMedia").doc(m).delete().catch(function(){}); })).then(function(){ return db.collection("notes").doc(n._id).delete(); });
+  return Promise.all((n.media || []).map(function(m){ return mediaRef(m, n._sh).delete().catch(function(){}); })).then(function(){ return noteRef(n._id).delete(); });
 }
 function purgeOldNotes(){
   var lim = new Date(Date.now() - 30*86400000).toISOString();
   S.notes.filter(function(n){ return n.deleted && n.deletedAt && n.deletedAt < lim; }).forEach(function(n){ purgeNote(n).catch(function(){}); });
 }
 /* médias (photos, dessins, sons) : un document par média, chargé à la demande */
+/* ---------- MyWorld_1.75 : notes partagées ----------
+   Choix de Théo (4 questions + maquettes) : mini-appli à part pour l'invité (« Notes partagées », /notes/, même page en mode
+   MW_GUEST) ; n'importe quel compte Google ; mise à jour en direct ; photos et médias partagés aussi.
+   Une note partagée vit dans shared/notes/items/{id} (mêmes champs qu'une note + owner, ownerUid, members [adresses],
+   names {adresse: nom}, ed {adresse: dernière frappe}, by) et ses médias dans shared/notes/media/{id} (noteId).
+   Sécurité : règles Firestore (firestore.rules) : lecture / écriture si mon adresse est dans members ; seul le propriétaire
+   change members / owner / deleted et supprime. Fusion en direct : chaque bloc du haut de la note porte data-k ; les blocs
+   changés par l'autre remplacent les miens si je ne les ai pas touchés ; même bloc changé des deux côtés = le mien
+   (enregistré juste après, donc le dernier enregistré l'emporte). */
+var SH_COL = ["#B23C6E", "#2F7440", "#AA4A1C", "#6640A6", "#2C679C", "#8E6312"];
+function notesMerge(){
+  var sh = S.notesSh || [], ids = {};
+  sh.forEach(function(n){ ids[n._id] = 1; });
+  S.notes = (S.guest ? [] : (S.notesPriv || []).filter(function(n){ return !ids[n._id]; })).concat(sh);
+  S.shMedia = S.shMedia || {}; sh.forEach(function(n){ (n.media || []).forEach(function(m){ S.shMedia[m] = 1; }); });
+}
+function noteIsSh(id){ if (S.guest) return true; if (NE && NE.note && NE.note._id === id && NE.note._sh) return true; var n = (S.notes || []).find(function(x){ return x._id === id; }); return !!(n && n._sh); }
+function noteRef(id){ return noteIsSh(id) ? db.shared("notes/items").doc(id) : db.collection("notes").doc(id); }
+function mediaRef(id, sh){ return sh ? db.shared("notes/media").doc(id) : db.doc("noteMedia/" + id); }
+function mediaIsSh(id){ return !!(S.guest || (S.shMedia && S.shMedia[id])); }
+function shWho(n, e){ var nm = n && n.names && n.names[e]; if (nm) return nm.split(" ")[0]; var l = String(e || "").split("@")[0].replace(/[._\d]+/g, " ").trim().split(" ")[0] || e; return l.charAt(0).toUpperCase() + l.slice(1); }
+function shCol(n, e){ if (n && e === n.owner) return "#0B4F7C"; var m = (n && n.members || []).filter(function(x){ return x !== n.owner; }), i = m.indexOf(e); return SH_COL[(i < 0 ? 0 : i) % SH_COL.length]; }
+function shAv(n, e, sz){ return '<span class="sh-av" style="background:' + shCol(n, e) + (sz ? ";width:" + sz + "px;height:" + sz + "px;font-size:" + Math.round(sz * .46) + "px" : "") + '" title="' + h(shWho(n, e)) + '">' + h(shWho(n, e).charAt(0).toUpperCase()) + '</span>'; }
+/* abonnement : notes où mon adresse est dans members (les miennes partagées, ou celles qu'on me partage) */
+function shWatch(){
+  if (!S.email || shWatch.on) return; shWatch.on = 1;
+  db.sharedWhere("notes/items", "members", "array-contains", S.email).onSnapshot(function(s){
+    S.notesSh = s.docs.map(function(d){ var o = Object.assign({}, d.data()); o._id = d.id; o._sh = true; return o; });
+    notesMerge(); S.notesLoaded = true; S.dbState = "ok";
+    if (S.guest) markReady("notes");
+    shLive(); renderSoon();
+  }, function(e){ S.notesSh = []; notesMerge(); if (S.guest){ S.shErr = (e && e.code) || "err"; markReady("notes"); renderSoon(); } });
+}
+/* clés des blocs du haut (une par paragraphe / titre / liste / photo…) ; un doublon (Entrée copie les attributs) en reçoit une neuve */
+function shKey(){ return Math.random().toString(36).slice(2, 9); }
+function shKeys(b){ var seen = {}; Array.prototype.slice.call(b.children).forEach(function(c){ var k = c.getAttribute("data-k"); if (!k || seen[k]){ k = shKey(); c.setAttribute("data-k", k); } seen[k] = 1; }); }
+function shKeyHTML(html){ var d = document.createElement("div"); d.innerHTML = html || ""; Array.prototype.slice.call(d.childNodes).forEach(function(n){ if (n.nodeType === 3 && n.data.trim()){ var x = document.createElement("div"); d.insertBefore(x, n); x.appendChild(n); } else if (n.nodeType === 3) n.remove(); }); shKeys(d); return d.innerHTML; }
+function shBlocks(html){ var d = document.createElement("div"); d.innerHTML = html || ""; return Array.prototype.slice.call(d.children).map(function(e){ return {k:e.getAttribute("data-k") || "", h:e.outerHTML}; }); }
+/* fusion en direct d'une version reçue dans la note ouverte */
+function shLive(){
+  if (!NE || !NE.note || !NE.note._sh || BD) return;
+  var r = (S.notesSh || []).find(function(x){ return x._id === NE.note._id; }); if (!r) return;
+  ["members", "names", "ed", "owner", "by"].forEach(function(k){ NE.note[k] = r[k]; });
+  shMem();
+  if (r.deleted && !S.guest) return;
+  var b = document.getElementById("neBody"); if (!b) return;
+  /* titre et fond : repris si je ne les ai pas changés */
+  var ti = document.getElementById("neTitle");
+  if (ti && (r.title || "") !== (NE.baseTitle || "") && ti.value === (NE.baseTitle || "")){ ti.value = r.title || ""; NE.note.title = r.title || ""; if (NE.last) NE.last.title = r.title || ""; NE.sig = JSON.stringify(NE.last); }
+  NE.baseTitle = r.title || "";
+  if (r.bg && r.bg !== NE.note.bg && NE.note.bg === NE.baseBg) setNoteField({bg:r.bg});
+  NE.baseBg = r.bg;
+  var theirs = r.html || "", base = NE.base != null ? NE.base : (NE.last && NE.last.html) || "";
+  if (theirs === base || (NE.last && theirs === NE.last.html)){ NE.base = theirs; return; }
+  shKeys(b);
+  var mine = collectNote().html;
+  var B = shBlocks(base), T = shBlocks(theirs), M = shBlocks(mine);
+  var Bm = {}, Tm = {}, Mm = {}; B.forEach(function(x){ Bm[x.k] = x.h; }); T.forEach(function(x){ Tm[x.k] = x.h; }); M.forEach(function(x){ Mm[x.k] = x.h; });
+  var noKeys = T.some(function(x){ return !x.k; }) || B.some(function(x){ return !x.k; });
+  var res = [];
+  if (noKeys){ if (mine === base) T.forEach(function(x){ res.push({k:x.k || shKey(), h:x.h, src:"t"}); }); else M.forEach(function(x){ res.push({k:x.k, h:x.h, src:"m"}); }); }
+  else {
+    T.forEach(function(t){
+      if (t.k in Mm){ var mChanged = Mm[t.k] !== Bm[t.k], tChanged = t.h !== Bm[t.k]; res.push(!mChanged && tChanged ? {k:t.k, h:t.h, src:"t"} : {k:t.k, h:Mm[t.k], src:"m"}); }
+      else if (t.k in Bm){ if (t.h !== Bm[t.k]) res.push({k:t.k, h:t.h, src:"t"}); }   /* supprimé chez moi : gardé seulement si l'autre l'a modifié */
+      else res.push({k:t.k, h:t.h, src:"t", nw:1});   /* nouveau chez l'autre */
+    });
+    M.forEach(function(m, i){
+      if (m.k in Tm) return;
+      if (m.k in Bm && m.h === Bm[m.k]) return;   /* l'autre l'a supprimé, je n'y ai pas touché */
+      var prev = -1; for (var j = i - 1; j >= 0 && prev < 0; j--){ var pk = M[j].k; prev = res.findIndex(function(x){ return x.k === pk; }); }
+      res.splice(prev + 1, 0, {k:m.k, h:m.h, src:"m"});
+    });
+  }
+  /* application dans la note ouverte, sans toucher aux blocs gardés (le curseur reste en place) */
+  var live = {}; Array.prototype.slice.call(b.children).forEach(function(c){ live[c.getAttribute("data-k")] = c; });
+  var sel = window.getSelection(), caret = null;
+  if (sel.rangeCount && b.contains(sel.anchorNode)){ var cb = sel.anchorNode; while (cb && cb.parentNode !== b) cb = cb.parentNode; if (cb && cb.nodeType === 1){ var pr = document.createRange(); pr.selectNodeContents(cb); pr.setEnd(sel.anchorNode, sel.anchorOffset); caret = {k:cb.getAttribute("data-k"), o:pr.toString().length}; } }
+  var want = res.map(function(x){
+    if (x.src === "m" && live[x.k]) return live[x.k];
+    var d = document.createElement("div"); d.innerHTML = x.h; var el = d.firstElementChild || document.createElement("div");
+    if (x.src === "t") el.setAttribute("data-rflash", "1"); return el;
+  });
+  Array.prototype.slice.call(b.children).forEach(function(c){ if (want.indexOf(c) < 0) c.remove(); });
+  want.forEach(function(el, i){ if (b.children[i] !== el) b.insertBefore(el, b.children[i] || null); });
+  b.querySelectorAll("figure[data-media],figure[data-kind=board]").forEach(function(f){ if (!f.firstChild) hydrateFigure(f); });
+  neCpHydrate(b); nfHydrate(b);
+  if (caret && caret.k && !b.contains(sel.anchorNode)){ var tgt = b.querySelector('[data-k="' + caret.k + '"]'); if (tgt) shCaret(tgt, caret.o); }
+  setTimeout(function(){ b.querySelectorAll("[data-rflash]").forEach(function(x){ x.removeAttribute("data-rflash"); }); }, 2600);
+  NE.base = theirs;
+  var after = collectNote(); NE.note.html = theirs;
+  if (after.html === theirs){ NE.last = after; NE.sig = JSON.stringify(after); NE.core = nfCore(after); }
+  else queueSave();
+  updateNeMeta();
+}
+function shCaret(el, off){
+  var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, left = off;
+  while ((n = w.nextNode())){ if (n.data.length >= left){ var r = document.createRange(); r.setStart(n, left); r.collapse(true); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); return; } left -= n.data.length; }
+}
+/* présence : « … écrit » (horodatage par compte, au plus toutes les 4 s pendant la frappe) */
+function shTyping(){
+  if (!NE || !NE.note || !NE.note._sh || !S.email) return;
+  var now = Date.now(); if (NE.shTypeAt && now - NE.shTypeAt < 4000) return; NE.shTypeAt = now;
+  var o = {}; o[S.email] = now; noteRef(NE.note._id).merge({ed:o}).catch(function(){});
+}
+function shMem(){
+  var box = document.getElementById("neMem"), n = NE && NE.note; if (!box || !n) return;
+  if (!n._sh){ box.innerHTML = ""; box.hidden = true; var o0 = document.getElementById("neShr"); if (o0) o0.remove(); return; }
+  var M = (n.members || []).slice().sort(function(a, b){ return a === n.owner ? -1 : b === n.owner ? 1 : 0; });
+  box.hidden = false; box.innerHTML = M.map(function(e){ return shAv(n, e, 26); }).join("");
+  box.setAttribute("aria-label", "Partagée avec " + M.filter(function(e){ return e !== S.email; }).map(function(e){ return shWho(n, e); }).join(", "));
+  var others = M.filter(function(e){ return e !== S.email; }), tx = others.length ? "Partagée avec " + others.map(function(e){ return shWho(n, e); }).join(", ") : "Partagée";
+  var line = document.getElementById("neShr"); if (!line){ var dt = document.getElementById("neFolder"); if (dt){ line = document.createElement("span"); line.id = "neShr"; line.className = "ne-shr"; dt.parentNode.insertBefore(line, dt); } }
+  if (line) line.textContent = tx;
+  var now = Date.now(), wr = others.filter(function(e){ return n.ed && n.ed[e] && now - n.ed[e] < 8000; });
+  var pill = document.getElementById("neTyping");
+  if (wr.length){ if (!pill){ pill = document.createElement("div"); pill.id = "neTyping"; pill.className = "ne-typing"; document.getElementById("noteEd").appendChild(pill); } pill.style.background = shCol(n, wr[0]); pill.textContent = shWho(n, wr[0]) + " écrit…"; }
+  else if (pill) pill.remove();
+}
+/* ---------- partager (propriétaire) ---------- */
+function shSheet(){
+  if (!NE || !NE.note || S.guest) return;
+  var n = NE.note, M = n._sh ? (n.members || []) : [S.email];
+  var link = location.href.split("#")[0].replace(/[^/]*$/, "") + "notes/";
+  openSheet("Partager la note", '<div class="sh-add"><input type="email" id="shIn" placeholder="Adresse Gmail" autocomplete="off" inputmode="email" enterkeyhint="send" aria-label="Adresse Gmail à inviter"><button type="button" class="btn-ink" data-act="sh-invite">Inviter</button></div><p class="sh-err" id="shErr" role="alert"></p>'
+    + '<div class="sh-list">' + M.map(function(e){ var me = e === S.email; return '<div class="sh-row">' + shAv(n._sh ? n : {owner:S.email, members:[S.email]}, e, 32) + '<span class="sh-who"><b>' + h(me ? "Toi" : shWho(n, e)) + '</b><small>' + h(e) + '</small></span>' + (me ? '<span class="sh-role">Propriétaire</span>' : '<button type="button" class="sh-rm" data-act="sh-rm" data-e="' + h(e) + '" aria-label="Retirer ' + h(e) + '">' + ICON.close + '</button>') + '</div>'; }).join("") + '</div>'
+    + '<button type="button" class="sh-link" data-act="sh-link" data-u="' + h(link) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copier le lien de l\'appli « Notes partagées »</button>'
+    + '<p class="sh-hint">La personne ouvre ce lien sur son téléphone, se connecte avec le compte Google invité, puis peut installer l\'appli. Ce qu\'elle écrit arrive ici en direct.</p>',
+    function(){ var i = document.getElementById("shIn"); if (i) i.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); shInvite(); } }); });
+}
+function shInvite(){
+  var inp = document.getElementById("shIn"), err = document.getElementById("shErr"); if (!inp || !NE) return;
+  var e = inp.value.trim().toLowerCase(), n = NE.note;
+  var say = function(t){ if (err) err.textContent = t; };
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e)) return say("Cette adresse n'a pas l'air valide.");
+  if (e === S.email) return say("C'est ton adresse : tu as déjà accès à la note.");
+  if (n._sh && (n.members || []).indexOf(e) >= 0) return say("Cette personne a déjà accès à la note.");
+  say(""); var btn = document.querySelector('[data-act="sh-invite"]'); if (btn){ btn.disabled = true; btn.textContent = "…"; }
+  var done = function(){ closeSheet(); toast("Note partagée avec " + e + "."); setTimeout(shSheet, 250); };
+  var fail = function(x){ if (btn){ btn.disabled = false; btn.textContent = "Inviter"; } say(x && x.code === "permission-denied" ? "Le partage a été refusé par la base : la nouvelle règle Firebase est-elle collée dans la console ?" : "Le partage n'a pas marché (connexion ?). Réessaie."); };
+  if (n._sh){ noteRef(n._id).merge({members:(n.members || []).concat([e])}).then(function(){ n.members = (n.members || []).concat([e]); done(); }).catch(fail); return; }
+  shStart(e).then(done).catch(fail);
+}
+/* 1er partage : la note (et ses médias) passe de mon espace privé à l'espace commun, mêmes identifiants */
+function shStart(e){
+  var n = NE.note, id = n._id, b = document.getElementById("neBody");
+  if (b){ shKeys(b); }
+  var d = collectNote(); d.html = shKeyHTML(d.html);
+  var doc = Object.assign({}, d, {createdAt:n.createdAt || nowISO(), updatedAt:nowISO(), deleted:false, owner:S.email, ownerUid:S.uid, members:[S.email, e], names:{}, by:S.email});
+  doc.names[S.email] = S.name || "";
+  var ids = (d.media || []).slice();
+  return db.shared("notes/items").doc(id).set(doc).then(function(){
+    return Promise.all(ids.map(function(m){ return getMedia(m).then(function(md){ if (!md) return; return db.shared("notes/media").doc(m).set(Object.assign({}, md, {noteId:id})); }); }));
+  }).then(function(){
+    n._sh = true; n.owner = S.email; n.members = doc.members; n.names = doc.names;
+    S.shMedia = S.shMedia || {}; ids.forEach(function(m){ S.shMedia[m] = 1; });
+    n.html = doc.html; n.title = doc.title; n.bg = doc.bg;
+    var p = (S.notesPriv || []).find(function(x){ return x._id === id; }); if (p) p._sh = true;
+    shOpen();
+    return Promise.all(ids.map(function(m){ return db.doc("noteMedia/" + m).delete().catch(function(){}); })).then(function(){ return db.collection("notes").doc(id).delete().catch(function(){}); });
+  });
+}
+function shRemove(e){
+  var n = NE && NE.note; if (!n || !n._sh) return;
+  var before = (n.members || []).slice(), after = before.filter(function(x){ return x !== e; });
+  noteRef(n._id).merge({members:after}).then(function(){ n.members = after; closeSheet(); shMem();
+    toast(e + " n'a plus accès à la note.", {undo:function(){ noteRef(n._id).merge({members:before}).then(function(){ n.members = before; shMem(); }).catch(dbErr); }}); }).catch(dbErr);
+}
+/* à l'ouverture d'une note partagée : clés de blocs, base de fusion, mon nom, présence */
+function shOpen(){
+  if (!NE || !NE.note || !NE.note._sh) return;
+  var b = document.getElementById("neBody"), n = NE.note;
+  NE.base = n.html || ""; NE.baseTitle = n.title || ""; NE.baseBg = n.bg;
+  if (b){ shKeys(b); b.addEventListener("input", function(){ shTyping(); clearTimeout(NE.shKT); NE.shKT = setTimeout(function(){ if (NE && NE.note._sh) shKeys(b); }, 400); }); }
+  if (S.email && (!n.names || n.names[S.email] !== S.name) && S.name){ var o = {}; o[S.email] = S.name; noteRef(n._id).merge({names:o}).catch(function(){}); }
+  shMem();
+  NE.shTick = setInterval(function(){ if (!NE || !NE.note._sh || document.hidden) return; shMem(); }, 2000);
+}
 function getMedia(id){
   if (S.media[id]) return Promise.resolve(S.media[id]);
-  return db.doc("noteMedia/" + id).get().then(function(s){ var d = s.exists ? s.data() : null; if (d) S.media[id] = d; return d; }).catch(function(){ return null; });
+  return mediaRef(id, mediaIsSh(id)).get().then(function(s){ var d = s.exists ? s.data() : null; if (d) S.media[id] = d; return d; }).catch(function(){ return null; });
 }
 function putMedia(noteId, kind, data, extra){
   if (data.length > 950000) return Promise.reject({code:"too_big"});
-  var id = db.collection("noteMedia").newId(), doc = Object.assign({noteId:noteId, kind:kind, data:data, createdAt:nowISO()}, extra || {});
-  S.media[id] = doc;
-  return db.doc("noteMedia/" + id).set(doc).then(function(){ return id; });
+  var sh = S.guest || noteIsSh(noteId);   /* MyWorld_1.75 : média d'une note partagée = espace commun */
+  var id = (sh ? db.shared("notes/media") : db.collection("noteMedia")).newId(), doc = Object.assign({noteId:noteId, kind:kind, data:data, createdAt:nowISO()}, extra || {});
+  S.media[id] = doc; if (sh){ S.shMedia = S.shMedia || {}; S.shMedia[id] = 1; }
+  return mediaRef(id, sh).set(doc).then(function(){ return id; });
 }
 
 /* ---------- éditeur ---------- */
@@ -7593,7 +7813,7 @@ function cleanHTML(html){
     Array.prototype.slice.call(node.childNodes).forEach(function(c){
       if (c.nodeType === 3) return;
       if (c.nodeType !== 1 || !ALLOWED[c.tagName]){ if (c.nodeType === 1 && c.childNodes.length && c.tagName !== "SCRIPT" && c.tagName !== "STYLE"){ walk(c); while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); } c.remove(); return; }
-      Array.prototype.slice.call(c.attributes).forEach(function(a){ var ok = (c.tagName === "FIGURE" && /^data-(media|kind|dur|size|b)$/.test(a.name)) || (c.tagName === "DIV" && /^data-(t|o|th)$/.test(a.name)) || (/^H[123]$/.test(c.tagName) && a.name === "data-f") || (c.tagName === "UL" && a.name === "class" && a.value === "todo") || (c.tagName === "LI" && a.name === "data-done") || (a.name === "class" && ((c.tagName === "DIV" && /\b(cpb|fld)\b/.test(a.value)) || (c.tagName === "SPAN" && /\bcpy\b/.test(a.value)))); if (!ok) c.removeAttribute(a.name); else if (a.name === "class" && /\b(cp[by]|fld)\b/.test(a.value)) c.setAttribute("class", c.tagName === "DIV" ? (/\bfld\b/.test(a.value) ? "fld" : "cpb") : "cpy"); });
+      Array.prototype.slice.call(c.attributes).forEach(function(a){ var ok = a.name === "data-k" || (c.tagName === "FIGURE" && /^data-(media|kind|dur|size|b)$/.test(a.name)) || (c.tagName === "DIV" && /^data-(t|o|th)$/.test(a.name)) || (/^H[123]$/.test(c.tagName) && a.name === "data-f") || (c.tagName === "UL" && a.name === "class" && a.value === "todo") || (c.tagName === "LI" && a.name === "data-done") || (a.name === "class" && ((c.tagName === "DIV" && /\b(cpb|fld)\b/.test(a.value)) || (c.tagName === "SPAN" && /\bcpy\b/.test(a.value)))); if (!ok) c.removeAttribute(a.name); else if (a.name === "class" && /\b(cp[by]|fld)\b/.test(a.value)) c.setAttribute("class", c.tagName === "DIV" ? (/\bfld\b/.test(a.value) ? "fld" : "cpb") : "cpy"); });
       if (c.tagName === "FIGURE") c.innerHTML = ""; else walk(c);
     });
   })(t.content);
@@ -8016,7 +8236,7 @@ function fwSave(nid, L){
     fwRender(); return saveNote();
   }
   var html = fwHTML(L);
-  return db.collection("notes").doc(nid).update({films:L, html:html, text:textFromHTML(html), updatedAt:nowISO(), deleted:false}).catch(dbErr);
+  return noteRef(nid).update({films:L, html:html, text:textFromHTML(html), updatedAt:nowISO(), deleted:false}).catch(dbErr);
 }
 /* ---------- TMDB (par le script Google) ---------- */
 function fwErrTxt(e){ var c = e && e.message; return c === "no_key" ? "La clé TMDB n'est pas encore dans le script Google." : c === "offline" ? "Pas de connexion : je n'ai pas pu chercher sur TMDB." : "TMDB ne répond pas pour l'instant."; }
@@ -8297,7 +8517,7 @@ function openNote(id, preset, from){
   var bg = noteBg(n.bg), pr = notePrefs();
   var el = document.createElement("div"); el.id = "noteEd"; el.className = "note-editor bg-" + bg.id + (bg.dark ? " dark" : ""); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Note");
   el.style.cssText = noteBgStyle(bg.id) + "--nfs:" + ({petite:15, moyenne:17, grande:19})[pr.size] + "px";
-  el.innerHTML = '<div class="ne-top"><button type="button" class="ne-ic" data-act="ne-back" aria-label="Retour">' + ICON.back + '</button><span style="flex:1"></span><button type="button" class="ne-ic pc-big-btn" data-act="pc-big" aria-label="Agrandir la note" aria-pressed="false">' + PC_BIG_IC + '</button><button type="button" class="ne-ic" data-act="ne-undo" aria-label="Annuler">' + ICON.undo + '</button><button type="button" class="ne-ic" data-act="ne-redo" aria-label="Rétablir">' + ICON.redo + '</button><button type="button" class="ne-ic" data-act="ne-bg" aria-label="Fond de la note">' + ICON.palette + '</button><button type="button" class="ne-ic ne-plan" data-act="ne-plan" aria-label="Plan de la note" aria-haspopup="menu" aria-expanded="false" hidden>' + ICON.plan + '</button><button type="button" class="ne-ic" data-act="ne-menu" aria-label="Plus d\'options" aria-haspopup="menu" aria-expanded="false">' + ICON.more + '</button></div>'
+  el.innerHTML = '<div class="ne-top"><button type="button" class="ne-ic" data-act="ne-back" aria-label="Retour">' + ICON.back + '</button><span style="flex:1"></span><button type="button" class="ne-ic pc-big-btn" data-act="pc-big" aria-label="Agrandir la note" aria-pressed="false">' + PC_BIG_IC + '</button><button type="button" class="ne-ic" data-act="ne-undo" aria-label="Annuler">' + ICON.undo + '</button><button type="button" class="ne-ic" data-act="ne-redo" aria-label="Rétablir">' + ICON.redo + '</button><button type="button" class="ne-ic" data-act="ne-bg" aria-label="Fond de la note">' + ICON.palette + '</button><span class="ne-mem" id="neMem" role="img" hidden></span><button type="button" class="ne-ic ne-plan" data-act="ne-plan" aria-label="Plan de la note" aria-haspopup="menu" aria-expanded="false" hidden>' + ICON.plan + '</button><button type="button" class="ne-ic" data-act="ne-menu" aria-label="Plus d\'options" aria-haspopup="menu" aria-expanded="false">' + ICON.more + '</button></div>'
     + '<div class="ne-scroll"><input class="ne-title" id="neTitle" type="text" placeholder="Titre" value="' + h(n.title) + '" maxlength="120" aria-label="Titre"><p class="ne-meta"><span id="neDate"></span><span class="ne-sep"></span><span id="neCount"></span><button type="button" class="ne-folder" data-act="ne-folder" id="neFolder"></button></p>'
     + '<div class="ne-body" id="neBody" contenteditable="true" data-ph="Commence à écrire…" aria-label="Contenu de la note">' + cleanHTML(n.html) + '</div></div>'
     + '<div class="ne-bar" id="neBar"><div class="nb-stage"><div class="nb-row nb-base"><button type="button" class="ne-ic" data-act="ne-rec" aria-label="Note vocale">' + ICON.wave + '</button><button type="button" class="ne-ic" data-act="ne-img" aria-label="Ajouter une photo">' + ICON.image + '</button><button type="button" class="ne-ic" data-act="ne-draw" aria-label="Dessiner">' + ICON.draw + '</button><button type="button" class="ne-ic" data-act="ne-todo" aria-label="Liste à cocher">' + ICON.check + '</button><button type="button" class="ne-ic nb-cp" data-act="ne-copy" aria-label="Texte à copier">' + ICON.copy + '</button><button type="button" class="ne-ic nb-cp" data-act="ne-fold" aria-label="Replier le texte sélectionné">' + ICON.fold + '</button></div>'
@@ -8625,6 +8845,7 @@ function nfBind(b){
   nfHydrate(b);
   neNoKbBind(b);   /* MyWorld_1.71 */
   figBind(b);      /* MyWorld_1.72 */
+  if (NE && NE.note && NE.note._sh) setTimeout(shOpen, 0);   /* MyWorld_1.75 */
   var hit = function(e){
     var f = e.target.closest && e.target.closest("div.fld"); if (f && b.contains(f) && nfOnHead(f, e)) return {f: f};
     var hd = e.target.closest && e.target.closest("h1,h2,h3"); if (hd && hd.parentNode === b && nfOnChev(hd, e)) return {h: hd};
@@ -8850,7 +9071,8 @@ function saveNote(){
   /* MyWorld_1.69 : seulement replié / déplié → la note garde sa date (elle ne remonte pas dans « récentes ») */
   var core = nfCore(d), foldOnly = NE.saved && NE.core === core && n.updatedAt; NE.core = core;
   d.updatedAt = foldOnly ? n.updatedAt : nowISO(); Object.assign(n, d); NE.saved = true; updateNeMeta();
-  return db.collection("notes").doc(n._id).set(Object.assign({}, d, {deleted:false})).catch(dbErr);
+  if (n._sh || S.guest){ NE.base = d.html; NE.baseTitle = d.title || ""; NE.baseBg = d.bg; return noteRef(n._id).merge(Object.assign({}, d, {deleted:false, by:S.email || ""})).catch(dbErr); }   /* MyWorld_1.75 */
+  return noteRef(n._id).set(Object.assign({}, d, {deleted:false})).catch(dbErr);
 }
 function closeNote(skipHistory, noAnim){
   if (!NE) return;
@@ -8859,15 +9081,16 @@ function closeNote(skipHistory, noAnim){
   saveNote().then(function(){
     var d = ne.saved ? (ne.last || collectNote(ne)) : {media: []};
     /* médias retirés de la note : on les efface */
-    ne.mediaStart.concat(ne.added).filter(function(m){ return d.media.indexOf(m) < 0; }).forEach(function(m){ db.collection("noteMedia").doc(m).delete().catch(function(){}); });
+    ne.mediaStart.concat(ne.added).filter(function(m){ return d.media.indexOf(m) < 0; }).forEach(function(m){ mediaRef(m, mediaIsSh(m)).delete().catch(function(){}); });
     /* note vidée : on la retire */
-    if (ne.saved && !d.title && !d.text && !d.media.length) db.collection("notes").doc(ne.note._id).delete().catch(function(){});
+    if (ne.saved && !d.title && !d.text && !d.media.length) noteRef(ne.note._id).delete().catch(function(){});
   });
   document.querySelectorAll("#noteEd figure").forEach(function(f){ if (f._audio) f._audio.pause(); });
   stopRecording(true);
   document.removeEventListener("selectionchange", trackRange);
   document.removeEventListener("selectionchange", neFmtState);
   if (ne.nfSel) document.removeEventListener("selectionchange", ne.nfSel);   /* MyWorld_1.69 */
+  if (ne.shTick) clearInterval(ne.shTick);   /* MyWorld_1.75 */
   var el = document.getElementById("noteEd"), nid = ne.note._id;
   if (el){ el.id = ""; if (document.activeElement && el.contains(document.activeElement)) document.activeElement.blur();
     if (noAnim) el.remove(); else if (pcOn()) el.animate([{opacity:1, transform:"none"}, {opacity:0, transform:"translateX(24px)"}], {duration:160, easing:"ease-in"}).onfinish = function(){ el.remove(); }; else neAnimClose(el, nid, function(){ el.remove(); }); }
@@ -8897,12 +9120,14 @@ function neMenu(){
   var SH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>';
   var bg = document.createElement("div"); bg.className = "ne-mbg"; bg.id = "neMnBg"; bg.setAttribute("data-act", "ne-menu-close");
   var m = document.createElement("div"); m.className = "ne-mn"; m.id = "neMn"; m.setAttribute("role", "menu"); m.setAttribute("aria-label", "Options de la note");
-  m.innerHTML = '<button type="button" role="menuitem" data-act="ne-pin">' + ICON.pin + (n.pinned ? "Désépingler" : "Épingler") + '</button>'
-    + '<button type="button" role="menuitem" data-act="ne-folder">' + ICON.folder + 'Déplacer vers un dossier</button>'
+  var SHU = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 11.5a2.8 2.8 0 1 0 0-5.6M17.5 14.6c1.8.5 3 1.9 3.4 4.4"/></svg>';
+  m.innerHTML = (S.guest ? "" : '<button type="button" role="menuitem" data-act="sh-open">' + SHU + (n._sh ? "Personnes ayant accès" : "Partager la note") + '</button>'
+    + '<button type="button" role="menuitem" data-act="ne-pin">' + ICON.pin + (n.pinned ? "Désépingler" : "Épingler") + '</button>'
+    + '<button type="button" role="menuitem" data-act="ne-folder">' + ICON.folder + 'Déplacer vers un dossier</button>')
     + (navigator.share ? '<button type="button" role="menuitem" data-act="ne-share">' + SH + 'Partager le texte</button>' : "")
     + (fwOffer(n) ? '<button type="button" role="menuitem" data-act="fw-mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (fwOn() ? '<path d="M5 6h14M5 12h14M5 18h9"/>' : '<rect x="3.5" y="4" width="7" height="10" rx="1.5"/><rect x="13.5" y="4" width="7" height="10" rx="1.5"/><path d="M4 18h6M14 18h6"/>') + '</svg>' + (fwOn() ? "Afficher en texte" : "Mur d'affiches") + '</button>' : "")
     + (nfHas() ? '<button type="button" role="menuitem" data-act="nf-all" data-v="1">' + ICON.fold + 'Tout replier</button><button type="button" role="menuitem" data-act="nf-all" data-v="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 19h16"/><path d="M9 12.5l3-3 3 3"/><path d="M12 9.5V17"/></svg>Tout déplier</button>' : "")
-    + '<hr><button type="button" role="menuitem" class="del" data-act="ne-del">' + ICON.trash + 'Supprimer la note</button>';
+    + (S.guest ? "" : '<hr><button type="button" role="menuitem" class="del" data-act="ne-del">' + ICON.trash + 'Supprimer la note</button>');
   m.style.top = (r.bottom - er.top + 4) + "px"; m.style.right = Math.max(8, er.right - r.right + 4) + "px";
   ed.appendChild(bg); ed.appendChild(m); btn.setAttribute("aria-expanded", "true");
   var first = m.querySelector("button"); if (first) first.focus({preventScroll: true});
@@ -9089,7 +9314,7 @@ function closeDraw(save, fromPop){
     var data = exportDrawing();
     if (data && NE){
       var noteId = NE.note._id;
-      if (dp.fig){ var mid = dp.fig.dataset.media; db.doc("noteMedia/" + mid).set({noteId:noteId, kind:"drawing", data:data, createdAt:nowISO()}).catch(dbErr); S.media[mid] = {kind:"drawing", data:data}; var im = dp.fig.querySelector("img"); if (im) im.src = data; queueSave(); }
+      if (dp.fig){ var mid = dp.fig.dataset.media; mediaRef(mid, mediaIsSh(mid)).set({noteId:noteId, kind:"drawing", data:data, createdAt:nowISO()}).catch(dbErr); S.media[mid] = {kind:"drawing", data:data}; var im = dp.fig.querySelector("img"); if (im) im.src = data; queueSave(); }
       else putMedia(noteId, "drawing", data).then(function(id){ if (!NE) return; NE.added.push(id); insertBlock(figureHTML(id, "drawing")); }).catch(function(){ toast("Le dessin n'a pas pu être gardé."); });
     }
   }
@@ -9101,6 +9326,12 @@ function closeDraw(save, fromPop){
 
 /* ---------- actions des notes ---------- */
 function noteAction(act, b){
+  /* MyWorld_1.75 : partage */
+  if (act === "sh-open"){ neMenuClose(true); shSheet(); return true; }
+  if (act === "sh-invite"){ shInvite(); return true; }
+  if (act === "sh-rm"){ shRemove(b.dataset.e); return true; }
+  if (act === "sh-link"){ var u = b.dataset.u; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ toast("Lien copié : envoie-le à la personne invitée."); }).catch(function(){ toast(u); }); return true; }
+  if (act === "g-out"){ if (window.APP_SIGNOUT) window.APP_SIGNOUT(); return true; }
   if (/^bd-/.test(act) && act !== "bd-edit" && act !== "bd-full" && bdAct(act, b)) return true;   /* MyWorld_1.74 : éditeur de planche */
   var id = b.dataset.id;
   switch (act){
@@ -9112,16 +9343,16 @@ function noteAction(act, b){
     case "note-folders": foldersSheet(); return true;
     case "note-prefs": notePrefsSheet(); return true;
     case "note-trash": trashSheet(); return true;
-    case "note-restore": db.collection("notes").doc(id).update({deleted:false, deletedAt:null}).then(function(){ toast("Note restaurée."); setTimeout(trashSheet, 200); }).catch(dbErr); return true;
+    case "note-restore": noteRef(id).update({deleted:false, deletedAt:null}).then(function(){ toast("Note restaurée."); setTimeout(trashSheet, 200); }).catch(dbErr); return true;
     case "note-purge": var pn = S.notes.find(function(n){ return n._id === id; }); if (pn) purgeNote(pn).then(function(){ setTimeout(trashSheet, 200); }).catch(dbErr); return true;
-    case "note-pin": var nn = S.notes.find(function(n){ return n._id === id; }); if (nn) db.collection("notes").doc(id).update({pinned: !nn.pinned}).then(closeSheet).catch(dbErr); return true;
-    case "note-move": folderPicker(function(f){ db.collection("notes").doc(id).update({folder: f || null}).then(function(){ closeSheet(); toast("Note déplacée."); }).catch(dbErr); }); return true;
-    case "note-del": db.collection("notes").doc(id).update({deleted:true, deletedAt:nowISO()}).then(function(){ closeSheet(); toast("Note supprimée.", {undo:function(){ db.collection("notes").doc(id).update({deleted:false, deletedAt:null}).catch(dbErr); }}); }).catch(dbErr); return true;
+    case "note-pin": var nn = S.notes.find(function(n){ return n._id === id; }); if (nn) noteRef(id).update({pinned: !nn.pinned}).then(closeSheet).catch(dbErr); return true;
+    case "note-move": folderPicker(function(f){ noteRef(id).update({folder: f || null}).then(function(){ closeSheet(); toast("Note déplacée."); }).catch(dbErr); }); return true;
+    case "note-del": noteRef(id).update({deleted:true, deletedAt:nowISO()}).then(function(){ closeSheet(); toast("Note supprimée.", {undo:function(){ noteRef(id).update({deleted:false, deletedAt:null}).catch(dbErr); }}); }).catch(dbErr); return true;
     case "pick-folder": var cb = S.pickFolder; S.pickFolder = null; closeSheet(); if (cb) cb(b.dataset.f || null); return true;
     case "folder-ren": var old = b.dataset.f, nv = prompt("Nouveau nom du dossier", old); if (!nv || !nv.trim() || nv.trim() === old) return true; nv = cap(nv.trim());
-      saveSettings({noteFolders: noteFolders().map(function(f){ return f === old ? nv : f; })}).then(function(){ S.notes.filter(function(n){ return n.folder === old; }).forEach(function(n){ db.collection("notes").doc(n._id).update({folder: nv}).catch(function(){}); }); if (S.noteFolder === old) S.noteFolder = nv; render(); foldersSheet(); }); return true;
+      saveSettings({noteFolders: noteFolders().map(function(f){ return f === old ? nv : f; })}).then(function(){ S.notes.filter(function(n){ return n.folder === old; }).forEach(function(n){ noteRef(n._id).update({folder: nv}).catch(function(){}); }); if (S.noteFolder === old) S.noteFolder = nv; render(); foldersSheet(); }); return true;
     case "folder-del": var df = b.dataset.f;
-      saveSettings({noteFolders: noteFolders().filter(function(f){ return f !== df; })}).then(function(){ S.notes.filter(function(n){ return n.folder === df; }).forEach(function(n){ db.collection("notes").doc(n._id).update({folder: null}).catch(function(){}); }); if (S.noteFolder === df) S.noteFolder = "__all"; render(); foldersSheet(); toast("Dossier supprimé. Ses notes sont dans « Sans catégorie »."); }); return true;
+      saveSettings({noteFolders: noteFolders().filter(function(f){ return f !== df; })}).then(function(){ S.notes.filter(function(n){ return n.folder === df; }).forEach(function(n){ noteRef(n._id).update({folder: null}).catch(function(){}); }); if (S.noteFolder === df) S.noteFolder = "__all"; render(); foldersSheet(); toast("Dossier supprimé. Ses notes sont dans « Sans catégorie »."); }); return true;
   }
   if (!NE) return false;
   switch (act){
@@ -9140,7 +9371,7 @@ function noteAction(act, b){
     case "ne-folder": nePop(null); folderPicker(function(f){ setNoteField({folder: f || null}); }); return true;
     case "ne-share": nePop(null); var d = collectNote(); navigator.share({title: d.title || "Note", text: (d.title ? d.title + "\n\n" : "") + d.text}).catch(function(){}); return true;
     case "ne-del": nePop(null); var did = NE.note._id, wasSaved = NE.saved; NE.saved = false; NE.timer && clearTimeout(NE.timer);
-      if (wasSaved) db.collection("notes").doc(did).update({deleted:true, deletedAt:nowISO()}).then(function(){ toast("Note supprimée.", {undo:function(){ db.collection("notes").doc(did).update({deleted:false, deletedAt:null}).catch(dbErr); }}); }).catch(dbErr);
+      if (wasSaved) noteRef(did).update({deleted:true, deletedAt:nowISO()}).then(function(){ toast("Note supprimée.", {undo:function(){ noteRef(did).update({deleted:false, deletedAt:null}).catch(dbErr); }}); }).catch(dbErr);
       var ne = NE; NE.mediaStart = []; NE.added = []; document.getElementById("neBody").innerHTML = ""; document.getElementById("neTitle").value = ""; neBack(); return true;
     case "ne-img": nePop('<div class="bd-pick"><button type="button" data-act="ne-img-one">' + ICON.image + '<b>Une photo</b><span>Dans le texte</span></button><button type="button" data-act="ne-board"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="9" height="7" rx="1.5" transform="rotate(-6 7.5 7.5)"/><rect x="12" y="6" width="9" height="11" rx="1.5" transform="rotate(5 16.5 11.5)"/><rect x="4" y="13" width="8" height="7" rx="1.5"/></svg><b>Planche de photos</b><span>Plusieurs photos à placer</span></button></div>'); return true;
     case "ne-img-one": nePop(null); document.getElementById("neFile").click(); return true;
@@ -9206,7 +9437,7 @@ document.addEventListener("click", function(e){
   if (/^fid-/.test(act) && fidAct(act, b)) return;
   if (/^sl-/.test(act) && slAct(act, b)) return;
   if (/^(mood-|be-|by-|cc-)/.test(act) && beAct(act, b)) return;
-  if (/^(note-|ne-|nsel-|fmt$|nf$|nf-|fig-|pf-|bd-|aud-|rec-|dp-|pick-folder$|folder-)/.test(act) && noteAction(act, b)) return;
+  if (/^(note-|ne-|nsel-|fmt$|nf$|nf-|fig-|pf-|bd-|sh-|g-out|aud-|rec-|dp-|pick-folder$|folder-)/.test(act) && noteAction(act, b)) return;
   if (act === "mday"){ S.monthSel = b.dataset.d; document.getElementById("mBody").innerHTML = monthHTML(); var fb2 = document.querySelector('.mcell[data-d="' + S.monthSel + '"]'); if (fb2) fb2.focus({preventScroll:true}); return; }
   if (act === "month"){ S.monthOffset = 0; S.monthSel = null; openSheet("Le mois", '<div id="mBody">' + monthHTML() + '</div>'); return; }
   if (act === "mprev" || act === "mnext"){ S.monthOffset += act === "mnext" ? 1 : -1; document.getElementById("mBody").innerHTML = monthHTML(); return; }
@@ -10881,6 +11112,7 @@ function route(){
   var gd = hsh.match(/^gazette-(\d{4}-\d{2}-\d{2})$/);
   S.gzDay = gd ? gd[1] : null;
   S.view = gd ? "gazette" : TABS.indexOf(hsh) >= 0 ? hsh : "accueil";
+  if (window.MW_GUEST && S.view !== "notes"){ S.view = "notes"; gd = null; S.gzDay = null; }   /* MyWorld_1.75 : mini-appli « Notes partagées » */
   S.viewKey = gd ? hsh : S.view;
   var back = S.hist.length > 1 && S.hist[S.hist.length - 2] === S.viewKey;
   if (back) S.hist.pop(); else if (S.hist[S.hist.length - 1] !== S.viewKey) S.hist.push(S.viewKey);
@@ -10978,13 +11210,13 @@ navHint();
 /* ---------- démarrage ---------- */
 function snap(col, key, order){
   var ref = db.collection(col); if (order) ref = ref.orderBy(order[0], order[1]).limit(order[2]);
-  ref.onSnapshot(function(s){ S[key] = s.docs.map(function(d){ var o = Object.assign({}, d.data()); o._id = d.id; return o; }); if (key === "notes") S.notesLoaded = true; S.dbState = "ok"; renderSoon(); if (key === "items" || key === "notes") markReady(key); }, function(e){ if (e && e.code === "revoked"){ S.dbState = "off"; render(); } });
+  ref.onSnapshot(function(s){ var L = s.docs.map(function(d){ var o = Object.assign({}, d.data()); o._id = d.id; return o; }); if (key === "notes"){ S.notesPriv = L; notesMerge(); S.notesLoaded = true; } else S[key] = L; S.dbState = "ok"; renderSoon(); if (key === "items" || key === "notes") markReady(key); }, function(e){ if (e && e.code === "revoked"){ S.dbState = "off"; render(); } });
 }
 /* ---------- MyWorld_1.68 : lancement instantané ----------
    L'accueil s'affiche tout de suite avec la copie des données gardée dans le téléphone (mw-boot), sans attendre Firebase,
    puis se met à jour en silence quand les vraies données arrivent. Tant que Firebase n'est pas prêt, db et mcp sont des
    « files d'attente » : une action faite pendant ce temps (cocher un rappel, ajouter une course…) part dès qu'il est prêt. */
-var BOOT_KEY = "mw-boot", BOOT_WAIT = [], bootSaveT = 0;
+var BOOT_KEY = window.MW_GUEST ? "mw-boot-g" : "mw-boot", BOOT_WAIT = [], bootSaveT = 0;
 function bootReal(){ return new Promise(function(r){ if (db && !db.__q) r(); else BOOT_WAIT.push(r); }); }
 function bootId(){ var c = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", o = "", a = new Uint8Array(20); (window.crypto || {getRandomValues:function(x){ for (var i = 0; i < x.length; i++) x[i] = Math.random() * 256; return x; }}).getRandomValues(a); for (var i = 0; i < 20; i++) o += c[a[i] % 62]; return o; }
 /* écriture pendant l'attente : appliquée tout de suite à l'écran (S), envoyée à Firebase dès qu'il est prêt ; la promesse répond
@@ -11007,7 +11239,7 @@ function qDoc(get, col, id){ return { update:qWrite(get, col, id, "update"), set
 function qColl(get, col){ return { add:function(d){ var id = bootId(); qWrite(function(){ return get().doc(id); }, col, id, "set")(d); return Promise.resolve({id:id}); }, newId:bootId,
   doc:function(id){ return qDoc(function(){ return get().doc(id); }, col, id); }, onSnapshot:qSnap(get),
   orderBy:function(f, d){ return { limit:function(n){ return { onSnapshot:qSnap(function(){ return get().orderBy(f, d).limit(n); }) }; } }; } }; }
-var DBQ = { __q:true, collection:function(n){ return qColl(function(){ return db.collection(n); }, n); }, shared:function(n){ return qColl(function(){ return db.shared(n); }, ""); },
+var DBQ = { __q:true, sharedWhere:function(n, f, o, v){ return { onSnapshot:qSnap(function(){ return db.sharedWhere(n, f, o, v); }) }; }, collection:function(n){ return qColl(function(){ return db.collection(n); }, n); }, shared:function(n){ return qColl(function(){ return db.shared(n); }, ""); },
   doc:function(rel){ var p = rel.split("/"); return qDoc(function(){ return db.doc(rel); }, p[0], p[1]); }, importAll:function(b){ return bootReal().then(function(){ return db.importAll(b); }); } };
 function qCal(m){ return function(){ var a = arguments; return bootReal().then(function(){ return mcp[m].apply(mcp, a); }); }; }
 var MCPQ = { __q:true, callTool:qCal("callTool"), script:qCal("script"), sleep:qCal("sleep"), connect:qCal("connect"),
@@ -11016,7 +11248,7 @@ var MCPQ = { __q:true, callTool:qCal("callTool"), script:qCal("script"), sleep:q
 function bootLoad(){
   try {
     var b = JSON.parse(localStorage.getItem(BOOT_KEY) || "null"); if (!b || b.v !== 1) return false;
-    S.items = b.items || []; S.notes = b.notes || []; S.settings = b.settings || null; S.sleep = b.sleep || []; S.mood = b.mood || []; S.gazette = b.gazette || [];
+    S.items = b.items || []; S.notes = b.notes || []; S.notesPriv = S.notes.filter(function(n){ return !n._sh; }); S.notesSh = S.notes.filter(function(n){ return n._sh; }); S.settings = b.settings || null; S.sleep = b.sleep || []; S.mood = b.mood || []; S.gazette = b.gazette || [];
     S.notesLoaded = true; S.dbState = "ok"; S.boot = b.uid || "?"; S.purged = true; S.bootPurge = true;   /* pas de ménage des notes sur une copie */
     var c = JSON.parse(localStorage.getItem("gcalCache") || "null"); if (c && c.events) S.gcal = normEvents({events:c.events});
     return true;
@@ -11092,12 +11324,15 @@ function processShare(){
   commit({kind:"note", title:cap(title), text:body, items:[]});
 }
 window.addEventListener("carnet-ready", function(){ setTimeout(processShare, 300); });
-window.startData = function(dbApi, calApi, uid){
+window.startData = function(dbApi, calApi, uid, info){
+  info = info || {}; S.email = info.email || ""; S.name = info.name || "";
+  if (info.guest){ S.guest = 1; S.uid = uid || ""; db = dbApi; mcp = null; BOOT_WAIT.splice(0).forEach(function(r){ r(); }); shWatch(); markReady("items"); markReady("settings"); return; }   /* MyWorld_1.75 : « Notes partagées » */
   /* MyWorld_1.68 : la copie est-elle bien celle de ce compte ? sinon on repart de zéro */
   if (S.boot && uid && S.boot !== uid){ S.items = []; S.notes = []; S.settings = null; S.sleep = []; S.mood = []; S.gazette = []; S.gcal = []; S.notesLoaded = false; S.boot = null; render(); }
   S.uid = uid || "";
   db = dbApi; mcp = calApi;
   BOOT_WAIT.splice(0).forEach(function(r){ r(); });
+  shWatch();   /* MyWorld_1.75 : notes partagées avec moi (ou par moi) */
   snap("items","items"); snap("log","log"); snap("gazette","gazette",["addedAt","desc",80]); snap("notes","notes"); snap("sleep","sleep",["s","desc",400]); snap("mood","mood");
   setTimeout(function(){ slSync(false); }, 2500);
   setTimeout(vidSnap, 1500);   /* MyWorld_1.54 : liste commune de vidéos */

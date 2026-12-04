@@ -2,10 +2,14 @@
    Les réglages propres à votre projet sont dans firebase-config.js. */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, limit, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, limit, writeBatch, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, GOOGLE_CLIENT_ID, ALLOWED_EMAIL, AGENDA_TOKEN_URL } from "./firebase-config.js";
 
-const app = initializeApp(FIREBASE_CONFIG);
+/* MyWorld_1.75 : la mini-appli « Notes partagées » (/notes/) charge cette même page avec window.MW_GUEST : connexion à part
+   (appli Firebase nommée « notes », donc session et cache séparés de My World), tout compte Google vérifié est accepté ;
+   il ne voit que les notes dont la liste « members » contient son adresse (vérifié par les règles Firestore). */
+const GUEST = !!window.MW_GUEST;
+const app = GUEST ? initializeApp(FIREBASE_CONFIG, "notes") : initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
 const fs = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
 
@@ -40,6 +44,8 @@ function makeDb(uid){
     collection: (name) => coll(name),
     /* MyWorld_1.54 : espace commun (shared/…), par ex. shared/videos/items pour « Vidéos à deux » */
     shared: (name) => coll(name, "shared"),
+    /* MyWorld_1.75 : requête sur un espace commun (ex. notes partagées où « members » contient mon adresse) */
+    sharedWhere: (name, field, op, val) => ({ onSnapshot: (cb, err) => onSnapshot(query(collection(fs, "shared/" + name), where(field, op, val)), s => cb(wrapSnap(s)), err) }),
     doc: (rel) => docApi(base + "/" + rel),
     /* sauvegarde : import en lots de 400 écritures */
     importAll: async (backup) => {
@@ -220,7 +226,7 @@ function makeCal(email){
 
 /* ---------- connexion ---------- */
 const gate = document.getElementById("gate"), gateMsg = document.getElementById("gateMsg"), gateBtn = document.getElementById("gateBtn");
-const provider = new GoogleAuthProvider(); provider.setCustomParameters({ login_hint: ALLOWED_EMAIL, prompt: "select_account" });
+const provider = new GoogleAuthProvider(); provider.setCustomParameters(GUEST ? { prompt: "select_account" } : { login_hint: ALLOWED_EMAIL, prompt: "select_account" });
 gateBtn.addEventListener("click", async () => {
   gateMsg.textContent = "";
   try { await signInWithPopup(auth, provider); }
@@ -230,6 +236,14 @@ getRedirectResult(auth).catch(() => {});
 let started = false;
 onAuthStateChanged(auth, async (user) => {
   if (!user){ if (window.APP_BOOT_CLEAR) window.APP_BOOT_CLEAR(); document.documentElement.classList.remove("mw-wait"); gate.hidden = false; document.body.classList.add("locked"); return; }
+  if (GUEST){
+    if (!user.emailVerified){ gateMsg.textContent = "Ce compte Google n'est pas vérifié."; await signOut(auth); return; }
+    gate.hidden = true; document.body.classList.remove("locked");
+    if (started) return; started = true;
+    window.APP_SIGNOUT = () => { if (window.APP_BOOT_CLEAR) window.APP_BOOT_CLEAR(); return signOut(auth).then(() => location.reload()); };
+    window.startData(makeDb(user.uid), null, user.uid, { guest: true, email: (user.email || "").toLowerCase(), name: user.displayName || "" });
+    return;
+  }
   if ((user.email || "").toLowerCase() !== ALLOWED_EMAIL.toLowerCase()){
     gateMsg.textContent = "Ce compte n'a pas accès à cette appli. Connecte-toi avec " + ALLOWED_EMAIL + ".";
     await signOut(auth); return;
@@ -237,7 +251,7 @@ onAuthStateChanged(auth, async (user) => {
   gate.hidden = true; document.body.classList.remove("locked");
   if (started) return; started = true;
   window.APP_SIGNOUT = () => { if (window.APP_BOOT_CLEAR) window.APP_BOOT_CLEAR(); return signOut(auth).then(() => location.reload()); };
-  window.startData(makeDb(user.uid), makeCal(user.email), user.uid);
+  window.startData(makeDb(user.uid), makeCal(user.email), user.uid, { email: (user.email || "").toLowerCase(), name: user.displayName || "" });
 });
 
 /* ---------- lancement (MyWorld_1.68) ----------
@@ -281,7 +295,7 @@ function checkUpdate(){
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) showUpdateBtn(); hadController = true; });
   /* la copie locale signale que le code en ligne a changé et qu'elle s'est déjà mise à jour : un rechargement suffit */
   navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "mw-updated"){ swFresh = true; showUpdateBtn(); } });
-  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((reg) => {
+  navigator.serviceWorker.register(GUEST ? "notes/sw.js" : "./sw.js", { updateViaCache: "none" }).then((reg) => {
     swReg = reg;
     if (reg.waiting && navigator.serviceWorker.controller) showUpdateBtn();
     reg.addEventListener("updatefound", () => { const w = reg.installing, had = !!navigator.serviceWorker.controller; if (w && had) w.addEventListener("statechange", () => { if (w.state === "installed" || w.state === "activated") showUpdateBtn(); }); });   /* pas de bouton à la toute 1re installation */
