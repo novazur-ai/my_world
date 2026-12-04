@@ -3097,10 +3097,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.70";
+var APP_VERSION = "MyWorld_1.71";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.71", "d": "2026-12-04", "t": "Plus de clavier inattendu dans les notes", "l": ["Toucher un bloc replié, la flèche d'un titre, une pastille ou un bloc à copier, une case à cocher ou une photo n'ouvre plus le clavier."]},
   {"v": "1.70", "d": "2026-12-04", "t": "Copier un bloc replié", "l": ["Bouton copier dans l'en-tête des blocs à coche verte : le texte du bloc est copié, même fermé.", "Aussi dans l'appui long : « Copier le texte »."]},
   {"v": "1.69", "d": "2026-12-04", "t": "Notes mieux rangées", "l": ["Nouvel outil « Replier » : sélectionne un texte terminé, il devient une seule ligne qu'un toucher rouvre.", "Les titres se replient avec la flèche à leur gauche ; le bouton « Plan » en haut liste les parties de la note.", "Menu ⋮ : Tout replier / Tout déplier. Les titres sont enfin bien lisibles sur fond noir."]},
   {"v": "1.68", "d": "2026-12-04", "t": "Lancement instantané", "l": ["Plus d'écran au logo : l'accueil s'affiche tout de suite avec tes dernières données, puis se met à jour tout seul.", "Ce que tu fais pendant la première seconde (cocher, ajouter) est enregistré dès que la connexion est prête.", "Réglages › Mise à jour : temps de tes derniers lancements."]},
@@ -8224,8 +8225,35 @@ function nfOnHead(f, e){ return f.getAttribute("data-o") !== "1" || e.clientY - 
 function nfOnCopy(f, e){ var r = f.getBoundingClientRect(); return e.clientY - r.top < 44 && r.right - e.clientX >= 34 && r.right - e.clientX < 78; }
 function nfCopy(f){ var tx = noteText(f); if (!tx){ toast("Le bloc est vide."); return; } neCopyText(tx, f, "Texte du bloc copié"); }
 function nfOnChev(hd, e){ return hd.hasAttribute("data-hc") && e.clientX < hd.getBoundingClientRect().left + 2; }
+/* MyWorld_1.71 : zones des notes qu'on touche sans vouloir écrire (en-tête d'un bloc replié, flèche d'un titre, pastille
+   et bloc à copier en lecture, case à cocher, photo / dessin / son). Le toucher n'y ouvre jamais le clavier :
+   - clavier fermé : la zone de texte perd le focus (Android garde parfois le focus quand on ferme le clavier par le geste
+     retour, et rouvrait alors le clavier au toucher suivant) et n'est plus modifiable le temps du toucher ;
+   - clavier ouvert (en train d'écrire) : il reste ouvert, le curseur ne bouge pas. */
+function neNoKbZone(b, e){
+  var t = e.target; if (!t || !t.closest) return false;
+  var f = t.closest("div.fld"); if (f && b.contains(f) && nfOnHead(f, e)) return true;
+  var hd = t.closest("h1,h2,h3"); if (hd && hd.parentNode === b && nfOnChev(hd, e)) return true;
+  var c = t.closest("span.cpy"); if (c && b.contains(c) && !c.hasAttribute("data-cped")) return true;
+  var k = t.closest("div.cpb"); if (k && b.contains(k) && !k.hasAttribute("data-cped") && (document.activeElement !== b || neCpHead(k, e))) return true;
+  var li = t.closest("ul.todo>li"); if (li && b.contains(li) && e.clientX - li.getBoundingClientRect().left < 30) return true;
+  if (t.closest("figure") && b.contains(t.closest("figure"))) return true;
+  return false;
+}
+function neKbOpen(){ var vv = window.visualViewport; return !!(vv && vv.height < window.innerHeight * .78); }
+function neNoKbBind(b){
+  var back = function(){ clearTimeout(b._kbT); b._kbT = setTimeout(function(){ if (b.getAttribute("contenteditable") === "false") b.setAttribute("contenteditable", "true"); }, 400); };
+  b.addEventListener("pointerdown", function(e){
+    if (e.pointerType === "mouse" || !neNoKbZone(b, e) || neKbOpen()) return;
+    if (document.activeElement === b || b.contains((window.getSelection().anchorNode) || null)){ try { window.getSelection().removeAllRanges(); } catch(x){} b.blur(); }   /* le curseur resté dans la note la referait passer en écriture */
+    clearTimeout(b._kbT); b.setAttribute("contenteditable", "false");
+  }, true);
+  b.addEventListener("pointerup", back, true); b.addEventListener("pointercancel", back, true);
+  b.addEventListener("mousedown", function(e){ if (neNoKbZone(b, e)) e.preventDefault(); }, true);
+}
 function nfBind(b){
   nfHydrate(b);
+  neNoKbBind(b);   /* MyWorld_1.71 */
   var hit = function(e){
     var f = e.target.closest && e.target.closest("div.fld"); if (f && b.contains(f) && nfOnHead(f, e)) return {f: f};
     var hd = e.target.closest && e.target.closest("h1,h2,h3"); if (hd && hd.parentNode === b && nfOnChev(hd, e)) return {h: hd};
