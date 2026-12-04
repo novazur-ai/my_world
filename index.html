@@ -496,7 +496,7 @@ body.ne-open{overflow:hidden}
 .ne-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 0 14px;font-size:13px;color:var(--muted)}
 .ne-sep{width:1px;height:12px;background:currentColor;opacity:.4}
 .ne-folder{margin-left:auto;padding:4px 10px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:12px;font-weight:800;opacity:.85}
-.ne-body{position:relative;min-height:50vh;font-size:var(--nfs,17px);line-height:1.6;outline:none;overflow-wrap:anywhere}
+.ne-body{position:relative;isolation:isolate;min-height:50vh;font-size:var(--nfs,17px);line-height:1.6;outline:none;overflow-wrap:anywhere}
 .ne-body .cpb{position:relative;margin:10px 0;padding:12px 50px 12px 14px;min-height:50px;border:1.5px solid rgba(39,102,168,.28);background:rgba(39,102,168,.06);border-radius:14px;font-size:.94em;line-height:1.5;transition:border-color .2s,background .2s}
 .ne-body .cpb::before{content:none}   /* MyWorld_1.44 : plus d'étiquette « À copier » (demande de Théo) */
 .ne-body .cpb::after{content:"";position:absolute;right:8px;top:6px;width:32px;height:32px;border-radius:9px;background:rgba(39,102,168,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232766A8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2.5'/%3E%3Cpath d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
@@ -750,7 +750,7 @@ body.bd-open .toast{z-index:96!important}   /* au-dessus de l'éditeur de planch
 .nf.on{background:rgba(0,0,0,.08)}
 .note-editor.dark .nf.on{background:rgba(255,255,255,.14)}
 @media (prefers-reduced-motion: reduce){.nb-row,.nb-tg>span,.nb-fmt .nf-hl svg{transition:none!important}}
-.ne-pop{position:absolute;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));padding:12px 14px;background:inherit;background-attachment:fixed;border-top:1px solid rgba(0,0,0,.08);color:inherit} /* MyWorld_1.28 : même fond que la note, suit le fond choisi */
+.ne-pop{position:absolute;z-index:6;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));padding:12px 14px;background:inherit;background-attachment:fixed;border-top:1px solid rgba(0,0,0,.08);color:inherit} /* MyWorld_1.28 : même fond que la note, suit le fond choisi */
 .note-editor.dark .ne-pop{border-top-color:rgba(255,255,255,.1)}
 .note-editor.dark .bg-sw{border-color:rgba(255,255,255,.18)}
 .note-editor.dark .bg-sw.on{outline-color:#FFFFFF}
@@ -3256,10 +3256,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.79";
+var APP_VERSION = "MyWorld_1.80";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.80", "d": "2026-12-04", "t": "Correctif : photos de planche par-dessus les menus", "l": ["Les photos d'une planche (et les boutons des photos) ne passent plus au-dessus du panneau des fonds et des autres panneaux de la note."]},
   {"v": "1.79", "d": "2026-12-04", "t": "« Ce jour-là » en haut des News", "l": ["L'événement « Ce jour-là » s'affiche maintenant en haut de la page des News, en bandeau compact : l'année à gauche, l'événement à droite.", "Un toucher l'ouvre toujours en grand."]},
   {"v": "1.78", "d": "2026-12-04", "t": "Workflows dans les notes", "l": ["Bouton photo d'une note → « Workflow » : pose des blocs d'applis (Gmail, Slack, Notion, Stripe…) et relie-les, comme sur n8n.", "Blocs logiques (si / sinon, attente, filtre…), techniques (webhook, code…), IA et blocs libres ; nom + action sous chaque bloc.", "Tout est fictif : c'est pour dessiner tes idées d'automatisation."]},
   {"v": "1.77", "d": "2026-12-04", "t": "Légende des photos de planche", "l": ["Planche de photos : bouton « Légende » quand une photo est choisie. Le texte se place juste au-dessus de la photo, la suit et grandit avec elle.", "Le champ de texte a aussi un rond de couleur."]},
