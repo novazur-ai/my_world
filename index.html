@@ -610,6 +610,11 @@ html.mw-guest nav.tabs,html.mw-guest .pc-bar,html.mw-guest .n-seg,html.mw-guest 
 .bd-im{position:absolute;inset:0;overflow:hidden;border-radius:5px}
 .bd-ph img{position:absolute;max-width:none;display:block;object-fit:cover;-webkit-user-drag:none;user-select:none}
 .bd-ph img.bd-miss{visibility:hidden}
+.bd-cap{position:absolute;left:0;right:0;bottom:100%;margin-bottom:.35em;text-align:center;font-weight:900;line-height:1.15;overflow-wrap:anywhere;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 1px rgba(0,0,0,.5);font-family:var(--f-body);pointer-events:none}
+.bd-cap.dk,.bd-tx.dk{text-shadow:0 0 3px rgba(255,255,255,.85),0 0 1px rgba(255,255,255,.9)}
+.bd-ph.cap .bd-rt{top:auto;bottom:-42px}
+.bd-ph.cap .bd-rt::after{top:-16px}
+.bd-txc{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
 .bd-tx{white-space:pre;font-weight:900;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.5);font-family:var(--f-body)}
 .bd-empty{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;font-size:14px;opacity:.6}
 .bd-pen{position:absolute;right:8px;bottom:8px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:rgba(25,25,35,.55);color:#fff;display:grid;place-items:center}
@@ -3194,10 +3199,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.76";
+var APP_VERSION = "MyWorld_1.77";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.77", "d": "2026-12-04", "t": "Légende des photos de planche", "l": ["Planche de photos : bouton « Légende » quand une photo est choisie. Le texte se place juste au-dessus de la photo, la suit et grandit avec elle.", "Le champ de texte a aussi un rond de couleur."]},
   {"v": "1.76", "d": "2026-12-04", "t": "Notes partagées sur PC", "l": ["Sur ordinateur, la mini-appli « Notes partagées » ne montre plus que les notes (sans la semaine ni les blocs de l'accueil)."]},
   {"v": "1.75", "d": "2026-12-04", "t": "Notes partagées", "l": ["Menu ⋮ d'une note → « Partager la note » : invite un compte Google, vous écrivez à deux en direct.", "La personne invitée utilise la mini-appli « Notes partagées » (lien à copier dans la fenêtre de partage).", "Photos, dessins, sons et planches sont partagés aussi."]},
   {"v": "1.74", "d": "2026-12-04", "t": "Planche de photos", "l": ["Bouton photo d'une note → « Planche de photos » : choisis plusieurs photos, place-les librement.", "Déplacer, agrandir, tourner, devant / derrière, recadrer, ajouter du texte.", "Dans la note : toucher une photo = plein écran, le crayon = modifier."]},
@@ -7929,17 +7935,19 @@ window.addEventListener("popstate", function(){ if (PF && !(history.state || {})
    photo {k:"p", m:id noteMedia, x, y, w, h, r (degrés), c:[x, y, l, h] recadrage en fractions de la photo, ar (largeur/hauteur de la photo entière)} ;
    texte {k:"t", t, x, y, s (taille), r, col}. Ordre du tableau = ordre d'empilement (le dernier devant).
    Les photos restent des noteMedia de la note (collectNote les compte) : effacées avec la note, ou à la fermeture si retirées. */
-var BD_COL = ["#FFFFFF", "#111114", "#FFD24A", "#FF6B5A", "#5AB0FF"];
+var BD_COL = ["#FFFFFF", "#111114", "#FFD24A", "#FF6B5A", "#5AB0FF"], BD_CAP = .075;
 function bdData(fig){ try { var d = JSON.parse(fig.getAttribute("data-b") || "{}"); d.it = (d.it || []).filter(Boolean); return d; } catch(e){ return {v:1, it:[]}; } }
 function bdHeight(d, extra){ var H = 0; (d.it || []).forEach(function(o){ var b = o.k === "t" ? o.y + o.s * 1.4 * Math.max(1, String(o.t || "").split("\n").length) : o.y + o.h; H = Math.max(H, b); }); return Math.max(extra ? 900 : 300, H + 40 + (extra || 0)); }
 function bdMediaIds(fig){ return bdData(fig).it.filter(function(o){ return o.k === "p" && o.m; }).map(function(o){ return o.m; }); }
 function bdItemHTML(o, i, edit){
   var st = "left:" + (o.x / 10) + "cqw;top:" + (o.y / 10) + "cqw;transform:rotate(" + (o.r || 0) + "deg);z-index:" + (i + 1) + ";";
   var hd = edit ? '<span class="bd-h bd-rs" data-h="rs"></span><span class="bd-h bd-rt" data-h="rt"></span>' : '';
-  if (o.k === "t") return '<div class="bd-it bd-tx" data-i="' + i + '" style="' + st + 'font-size:' + (o.s / 10) + 'cqw;color:' + h(o.col || "#FFFFFF") + '">' + h(o.t || "") + hd + '</div>';
+  if (o.k === "t") return '<div class="bd-it bd-tx' + (o.col === "#111114" ? ' dk' : '') + '" data-i="' + i + '" style="' + st + 'font-size:' + (o.s / 10) + 'cqw;color:' + h(o.col || "#FFFFFF") + '">' + h(o.t || "") + hd + '</div>';
   var c = o.c || [0, 0, 1, 1];
   var im = '<img alt="Photo" decoding="async" data-m="' + h(o.m) + '" style="width:' + (100 / c[2]) + '%;height:' + (100 / c[3]) + '%;left:' + (-c[0] / c[2] * 100) + '%;top:' + (-c[1] / c[3] * 100) + '%"' + (edit ? '' : ' data-act="bd-full"') + '>';
-  return '<div class="bd-it bd-ph" data-i="' + i + '" style="' + st + 'width:' + (o.w / 10) + 'cqw;height:' + (o.h / 10) + 'cqw"><div class="bd-im">' + im + '</div>' + hd + '</div>';
+  /* MyWorld_1.77 : légende liée à la photo (o.cap = {t, col}) : juste au-dessus, taille proportionnelle à la largeur de la photo */
+  var cap = o.cap && o.cap.t ? '<div class="bd-cap' + (o.cap.col === "#111114" ? ' dk' : '') + '" style="font-size:' + (o.w * BD_CAP / 10) + 'cqw;color:' + h(o.cap.col || "#FFFFFF") + '">' + h(o.cap.t) + '</div>' : '';
+  return '<div class="bd-it bd-ph' + (cap ? ' cap' : '') + '" data-i="' + i + '" style="' + st + 'width:' + (o.w / 10) + 'cqw;height:' + (o.h / 10) + 'cqw">' + cap + '<div class="bd-im">' + im + '</div>' + hd + '</div>';
 }
 function bdFill(root){ root.querySelectorAll("img[data-m]").forEach(function(im){ if (im.getAttribute("src")) return; getMedia(im.dataset.m).then(function(m){ if (m && m.data) im.src = m.data; else im.classList.add("bd-miss"); }); }); }
 function bdHydrate(fig){
@@ -7985,7 +7993,7 @@ function bdOpen(fig){
   var el = document.createElement("div"); el.className = "bd-ed"; el.id = "bdEd"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Planche de photos");
   el.innerHTML = '<div class="bd-top"><button type="button" class="bd-ic" data-act="bd-cancel" aria-label="Annuler les changements">' + ICON.close + '</button><b>Planche</b><span class="bd-hint" id="bdHint"></span></div>'
     + '<div class="bd-sc" id="bdSc"><div class="bd-board" id="bdBoard"></div></div>'
-    + '<div class="bd-txbar" id="bdTx" hidden><input type="text" id="bdTxIn" maxlength="80" aria-label="Texte" enterkeyhint="done"><button type="button" data-act="bd-tx-ok">OK</button></div>'
+    + '<div class="bd-txbar" id="bdTx" hidden><button type="button" class="bd-txc" id="bdTxC" data-act="bd-tx-col" aria-label="Couleur du texte"></button><input type="text" id="bdTxIn" maxlength="80" aria-label="Texte" enterkeyhint="done"><button type="button" data-act="bd-tx-ok">OK</button></div>'
     + '<div class="bd-bar" id="bdBar"></div>';
   document.body.appendChild(el); document.body.classList.add("bd-open");
   history.pushState({ne:1, bd:1}, "");
@@ -8000,13 +8008,14 @@ var BD_IC = {
   down: bdIcon('<rect x="4" y="9" width="12" height="12" rx="2"/><path d="M8 5V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2"/>'),
   crop: bdIcon('<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>'),
   pen: bdIcon('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+  cap: bdIcon('<path d="M6 3h12M12 3v5"/><rect x="4" y="11" width="16" height="10" rx="2"/>'),
   col: bdIcon('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>')
 };
 function bdBar(){
   var bar = document.getElementById("bdBar"); if (!bar) return;
   var o = BD.sel >= 0 ? BD.d.it[BD.sel] : null, B = function(act, ic, t, cls){ return '<button type="button" class="bd-b' + (cls ? " " + cls : "") + '" data-act="' + act + '">' + ic + '<span>' + t + '</span></button>'; };
   if (BD.crop) bar.innerHTML = B("bd-crop-no", ICON.close, "Annuler", "del") + '<span class="bd-sp"></span>' + B("bd-crop-ok", bdIcon('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), "Valider", "ok");
-  else bar.innerHTML = (o ? B("bd-del", ICON.trash, "Retirer", "del") + B("bd-up", BD_IC.up, "Devant") + B("bd-down", BD_IC.down, "Derrière") + (o.k === "p" ? B("bd-crop", BD_IC.crop, "Recadrer") : B("bd-tx", BD_IC.pen, "Écrire") + B("bd-col", BD_IC.col, "Couleur"))
+  else bar.innerHTML = (o ? B("bd-del", ICON.trash, "Retirer", "del") + B("bd-up", BD_IC.up, "Devant") + B("bd-down", BD_IC.down, "Derrière") + (o.k === "p" ? B("bd-crop", BD_IC.crop, "Recadrer") + B("bd-cap", BD_IC.cap, o.cap && o.cap.t ? "Légende ✓" : "Légende") : B("bd-tx", BD_IC.pen, "Écrire") + B("bd-col", BD_IC.col, "Couleur"))
       : B("bd-add", BD_IC.add, "Photos") + B("bd-text", BD_IC.txt, "Texte")) + '<span class="bd-sp"></span>' + B("bd-done", bdIcon('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), "Terminé", "ok");
   var hint = document.getElementById("bdHint");
   if (hint) hint.textContent = BD.crop ? "Tire les coins pour recadrer" : o ? (o.k === "p" ? "Glisse · coin = taille · rond = tourner" : "Glisse · coin = taille") : "Touche une photo pour la choisir";
@@ -8021,7 +8030,7 @@ function bdDraw(){
 }
 function bdPos(i){ var o = BD.d.it[i], el = document.querySelector('#bdBoard .bd-it[data-i="' + i + '"]'); if (!o || !el) return;
   el.style.left = (o.x / 10) + "cqw"; el.style.top = (o.y / 10) + "cqw"; el.style.transform = "rotate(" + (o.r || 0) + "deg)";
-  if (o.k === "t") el.style.fontSize = (o.s / 10) + "cqw"; else { el.style.width = (o.w / 10) + "cqw"; el.style.height = (o.h / 10) + "cqw"; }
+  if (o.k === "t") el.style.fontSize = (o.s / 10) + "cqw"; else { el.style.width = (o.w / 10) + "cqw"; el.style.height = (o.h / 10) + "cqw"; var cp = el.querySelector(".bd-cap"); if (cp) cp.style.fontSize = (o.w * BD_CAP / 10) + "cqw"; }
   var bd = document.getElementById("bdBoard"); var need = bdHeight(BD.d, 300) / 10; if (parseFloat(bd.style.height) < need) bd.style.height = need + "cqw";
 }
 function bdBind(){
@@ -8075,6 +8084,8 @@ function bdAct(act, b){
     case "bd-tx": bdTxOpen(); return true;
     case "bd-tx-ok": bdTxOk(); return true;
     case "bd-col": if (o && o.k === "t"){ var ci = BD_COL.indexOf(o.col || "#FFFFFF"); o.col = BD_COL[(ci + 1) % BD_COL.length]; bdDraw(); } return true;
+    case "bd-cap": if (o && o.k === "p") bdTxOpen(); return true;
+    case "bd-tx-col": bdTxCol(); return true;
     case "bd-up": if (o){ BD.d.it.splice(BD.sel, 1); BD.d.it.push(o); BD.sel = BD.d.it.length - 1; bdDraw(); } return true;
     case "bd-down": if (o){ BD.d.it.splice(BD.sel, 1); BD.d.it.unshift(o); BD.sel = 0; bdDraw(); } return true;
     case "bd-del": if (o){ var at = BD.sel; BD.d.it.splice(at, 1); BD.sel = -1; bdDraw();
@@ -8087,9 +8098,24 @@ function bdAct(act, b){
   }
   return false;
 }
-function bdTxOpen(){ var o = BD && BD.d.it[BD.sel]; if (!o || o.k !== "t") return; var bar = document.getElementById("bdTx"), inp = document.getElementById("bdTxIn"); bar.hidden = false; inp.value = o.t === "Texte" ? "" : o.t; inp.placeholder = "Écris ton texte"; inp.focus(); }
-function bdTxOk(){ var o = BD && BD.d.it[BD.sel], bar = document.getElementById("bdTx"), inp = document.getElementById("bdTxIn"); if (!bar) return; bar.hidden = true; inp.blur();
-  if (o && o.k === "t"){ var t = inp.value.trim(); if (t) o.t = t; else if (o.t === "Texte"){ BD.d.it.splice(BD.sel, 1); BD.sel = -1; } bdDraw(); } }
+function bdTxOpen(){
+  var o = BD && BD.d.it[BD.sel]; if (!o) return; var bar = document.getElementById("bdTx"), inp = document.getElementById("bdTxIn");
+  if (o.k === "t"){ inp.value = o.t === "Texte" ? "" : o.t; inp.placeholder = "Écris ton texte"; BD.txCol = o.col || "#FFFFFF"; }
+  else if (o.k === "p"){ inp.value = o.cap && o.cap.t || ""; inp.placeholder = "Légende de la photo (vide = aucune)"; BD.txCol = o.cap && o.cap.col || "#FFFFFF"; }
+  else return;
+  BD.txFor = BD.sel; document.getElementById("bdTxC").style.background = BD.txCol; bar.hidden = false; inp.focus();
+}
+function bdTxCol(){ if (!BD) return; var ci = BD_COL.indexOf(BD.txCol || "#FFFFFF"); BD.txCol = BD_COL[(ci + 1) % BD_COL.length]; document.getElementById("bdTxC").style.background = BD.txCol; var inp = document.getElementById("bdTxIn"); if (inp) inp.focus(); }
+function bdTxOk(){
+  var o = BD && BD.d.it[BD.txFor != null ? BD.txFor : BD.sel], bar = document.getElementById("bdTx"), inp = document.getElementById("bdTxIn"); if (!bar) return; bar.hidden = true; inp.blur();
+  var t = inp.value.trim();
+  if (o && o.k === "t"){ o.col = BD.txCol || o.col; if (t) o.t = t; else if (o.t === "Texte"){ BD.d.it.splice(BD.d.it.indexOf(o), 1); BD.sel = -1; } }
+  else if (o && o.k === "p"){
+    if (t){ o.cap = {t:t, col:BD.txCol || "#FFFFFF"}; var ch = Math.ceil(o.w * BD_CAP * 1.35 * Math.max(1, Math.ceil(t.length * .55 * o.w * BD_CAP / o.w))) + 10; if (o.y < ch) o.y = ch; }   /* place pour la légende en haut de la planche */
+    else delete o.cap;
+  }
+  BD.txFor = null; bdDraw();
+}
 /* recadrage : la photo entière, un cadre à 4 coins qu'on tire (ou qu'on déplace en le glissant par le milieu) */
 function bdCropDraw(){
   var bd = document.getElementById("bdBoard"), o = BD.d.it[BD.crop.i], c = BD.crop.c, ar = o.ar || (o.w / o.h * (c[3] / c[2]) || 1.33);
@@ -9041,7 +9067,7 @@ function updateNeMeta(){
 function noteText(b){
   var c = b.cloneNode(true);
   c.querySelectorAll("figure").forEach(function(f){
-    if (f.dataset.kind === "board"){ var tx = bdData(f).it.filter(function(o){ return o.k === "t" && o.t; }).map(function(o){ return o.t; }); if (tx.length){ var d0 = document.createElement("div"); d0.textContent = tx.join("\n"); f.parentNode.insertBefore(d0, f); } }   /* 1.74 : textes de la planche (recherche) */
+    if (f.dataset.kind === "board"){ var tx = bdData(f).it.filter(function(o){ return (o.k === "t" && o.t) || (o.cap && o.cap.t); }).map(function(o){ return o.k === "t" ? o.t : o.cap.t; }); if (tx.length){ var d0 = document.createElement("div"); d0.textContent = tx.join("\n"); f.parentNode.insertBefore(d0, f); } }   /* 1.74 : textes de la planche (recherche) */
     f.remove(); });
   c.querySelectorAll("ul.todo>li").forEach(function(li){ li.insertBefore(document.createTextNode(li.dataset.done === "1" ? "☑ " : "☐ "), li.firstChild); });
   c.querySelectorAll("div.fld").forEach(function(f){ var t = document.createElement("div"); t.textContent = f.getAttribute("data-t") || ""; f.insertBefore(t, f.firstChild); });   /* MyWorld_1.69 : le titre d'un bloc replié fait partie du texte (recherche, aperçus) */
