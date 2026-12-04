@@ -1564,11 +1564,16 @@ body.fan-on nav.tabs a,body.fan-on .nav-add{opacity:.35;pointer-events:none;tran
 .m-fer{margin:8px 0 0;font-size:13px;font-weight:800;color:#B4532A}
 .m-vs{margin:4px 0 0;font-size:11.5px;font-weight:700;color:#9AA3AE}
 .hp-chip.fer em{background:#FBE3D6;color:#9A4320}
-.gz-eph{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;font:inherit;color:inherit;background:#FBF7EE;border:1px solid #EFE3C8;border-radius:20px;padding:14px 16px;cursor:pointer}
-.gz-eph .ey{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#8E6312}
-.gz-eph .yr{font-size:26px;font-weight:900;color:#5C4210;line-height:1.05}
-.gz-eph .t{font-size:14.5px;font-weight:700;color:#3B3426;line-height:1.4}
-.gz-eph .src{font-size:11px;font-weight:800;color:#A08A5C}
+.gz-eph{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;background:#FBF7EE;border:1px solid #EFE3C8;border-radius:18px;padding:11px 12px 11px 14px;cursor:pointer;min-height:68px}
+.gz-eph .yc{flex:none;display:flex;flex-direction:column;align-items:center;min-width:62px;padding-right:13px;border-right:1.5px solid #EFE3C8}
+.gz-eph .yr{font-size:23px;font-weight:900;color:#5C4210;line-height:1;font-variant-numeric:tabular-nums}
+.gz-eph .ago{margin-top:4px;font-size:10.5px;font-weight:800;color:#A08A5C;white-space:nowrap}
+.gz-eph .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gz-eph .ey{font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#8E6312}
+.gz-eph .t{font-size:14px;font-weight:700;color:#3B3426;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gz-eph .ch{flex:none;color:#C2A76B}
+.gz-eph .ey i{font-style:normal;font-weight:800;letter-spacing:0;text-transform:none;color:#A08A5C}
+.gz-eph:active{transform:scale(.985)}
 /* MyWorld_1.50 : essai de la dictée Whisper + recherche TMDB */
 .lab-open{margin-top:12px;width:100%}
 /* MyWorld_1.51 : note Films en mur d'affiches (B) + « C'est lequel ? » (C) + fiche (D) */
@@ -3251,10 +3256,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.78";
+var APP_VERSION = "MyWorld_1.79";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.79", "d": "2026-12-04", "t": "« Ce jour-là » en haut des News", "l": ["L'événement « Ce jour-là » s'affiche maintenant en haut de la page des News, en bandeau compact : l'année à gauche, l'événement à droite.", "Un toucher l'ouvre toujours en grand."]},
   {"v": "1.78", "d": "2026-12-04", "t": "Workflows dans les notes", "l": ["Bouton photo d'une note → « Workflow » : pose des blocs d'applis (Gmail, Slack, Notion, Stripe…) et relie-les, comme sur n8n.", "Blocs logiques (si / sinon, attente, filtre…), techniques (webhook, code…), IA et blocs libres ; nom + action sous chaque bloc.", "Tout est fictif : c'est pour dessiner tes idées d'automatisation."]},
   {"v": "1.77", "d": "2026-12-04", "t": "Légende des photos de planche", "l": ["Planche de photos : bouton « Légende » quand une photo est choisie. Le texte se place juste au-dessus de la photo, la suit et grandit avec elle.", "Le champ de texte a aussi un rond de couleur."]},
   {"v": "1.76", "d": "2026-12-04", "t": "Notes partagées sur PC", "l": ["Sur ordinateur, la mini-appli « Notes partagées » ne montre plus que les notes (sans la semaine ni les blocs de l'accueil)."]},
@@ -4772,7 +4778,8 @@ function ephPick(di){
 function ephHTML(di){
   var e = ephPick(di); if (!e) return "";
   var ago = +di.slice(0, 4) - e.y;
-  return '<button type="button" class="gz-eph" data-act="eph-open" data-d="' + h(di) + '"><span class="ey">Ce jour-là' + (ago > 0 ? " · il y a " + ago + " ans" : "") + '</span><span class="yr">' + h(String(e.y)) + '</span><span class="t">' + h(e.t) + '</span><span class="src">Wikipédia</span></button>';
+  /* MyWorld_1.79 : en haut de la page, format bandeau (année à gauche, événement à droite) */
+  return '<button type="button" class="gz-eph" data-act="eph-open" data-d="' + h(di) + '" aria-label="Ce jour-là, en ' + h(String(e.y)) + ' : ' + h(e.t) + '. Toucher pour lire."><span class="yc"><span class="yr">' + h(String(e.y)) + '</span>' + (ago > 0 ? '<span class="ago">il y a ' + ago + ' ans</span>' : "") + '</span><span class="tx"><span class="ey">Ce jour-là<i> · Wikipédia</i></span><span class="t">' + h(e.t) + '</span></span><svg class="ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
 }
 function ephOpen(di){
   var e = ephPick(di); if (!e) return;
@@ -4954,6 +4961,7 @@ function viewGazette(){
   var f = S.topicFilter && withNews.indexOf(S.topicFilter) >= 0 ? S.topicFilter : "Tout";
   var nums = gzNumsOf(S.gzDay).filter(function(x){ return x && x.n; }), ni = (S.gzNum || 0) % Math.max(1, nums.length);
   var html = '<div class="gz gut"><button type="button" class="gz-back" data-act="gz-days"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Toutes les News</button>';
+  html += ephHTML(S.gzDay);   /* MyWorld_1.79 : « Ce jour-là » en haut */
   var une = gzUneOf(S.gzDay);
   if (une) html += '<button type="button" class="gz-une" data-act="gz-une"><span class="ey">À la une</span><span class="t">' + h(une.title) + '</span>' + (une.lead ? '<span class="l">' + h(une.lead) + '</span>' : "") + '</button>';
   if (nums.length){
@@ -4971,7 +4979,6 @@ function viewGazette(){
     html += (ranked ? '<p class="gz-lbl">Tes ' + list.length + ' infos du jour</p>' : '') + '<div class="gz-list">' + list.map(function(g){ var c = gzCol(g.topic), rt = rates[g._id];
       return '<button type="button" class="gz-card' + (read.indexOf(g._id) >= 0 ? " read" : "") + '" data-act="gz-open" data-id="' + h(g._id) + '"><span class="gz-tp" style="color:' + c[1] + '">' + gzIcon(g.topic, 13) + h(g.topic || "") + (rt && !rt.imp ? '<i class="gz-rt r' + (rt.r < 0 ? 0 : rt.r + 1) + '" aria-label="Noté"></i>' : '') + '</span><span class="t">' + h(g.title) + '</span>' + (g.lead ? '<span class="l">' + h(g.lead) + '</span>' : "") + '<span class="meta">' + h(g.source || "") + (gzWhen(g) ? " · " + h(gzWhen(g)) : "") + '</span></button>'; }).join("") + '</div>';
   }
-  html += ephHTML(S.gzDay);
   html += '<button type="button" class="lt-add" data-act="settings" data-sec="news"><span class="lt-addi">' + LT_PLUS + '</span><span>Gérer mes sujets</span></button></div>';
   return html;
 }
