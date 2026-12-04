@@ -518,6 +518,36 @@ body.ne-open{overflow:hidden}
 .note-editor.dark .ne-body .cpy.cp-done{background:#1E9E5A;border-color:#1E9E5A;color:#FFFFFF}
 @keyframes cpPop{from{transform:scale(.4)}to{transform:none}}
 .ne-body.empty::before{content:attr(data-ph);position:absolute;opacity:.4;pointer-events:none}
+/* MyWorld_1.69 : blocs repliés (div.fld, data-t = titre, data-o = 1 ouvert / 0 fermé) et titres repliables (data-f = 1 replié) */
+.ne-body .fld{position:relative;margin:10px 0;padding:0 14px 10px;border:1.5px solid rgba(47,116,64,.26);background:rgba(47,116,64,.05);border-radius:14px;font-size:.94em;line-height:1.5}
+.ne-body .fld::before{content:attr(data-t);display:block;height:44px;line-height:44px;margin:0 -14px;padding:0 40px 0 40px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-user-select:none;user-select:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F7440' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 10'/%3E%3C/svg%3E") 12px 50%/19px no-repeat}
+.ne-body .fld::after{content:"";position:absolute;right:10px;top:11px;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888890' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/20px no-repeat;transform:rotate(180deg);transition:transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ne-body .fld[data-o="0"]{padding-bottom:0;cursor:pointer}
+.ne-body .fld[data-o="0"]::after{transform:none}
+.ne-body .fld[data-o="0"]>*{display:none!important}
+.ne-body .fld[data-o="1"]>*{animation:fldIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes fldIn{from{opacity:0;transform:translateY(-5px)}}
+.note-editor.dark .ne-body .fld{border-color:rgba(95,211,154,.26);background:rgba(95,211,154,.06)}
+.note-editor.dark .ne-body .fld::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FD39A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 10'/%3E%3C/svg%3E")}
+.ne-body>h1,.ne-body>h2,.ne-body>h3{position:relative}
+.ne-body>[data-hc]::before{content:"";position:absolute;left:-20px;top:50%;width:19px;height:30px;margin-top:-15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888890' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat;opacity:.45;transition:transform .2s,opacity .2s;cursor:pointer}
+.ne-body>[data-hc][data-f="1"]::before{transform:rotate(-90deg);opacity:.9}
+.ne-body>[data-hc][data-f="1"]::after{content:"…";margin-left:.35em;opacity:.45;font-weight:700}
+.ne-body>[data-hid]{display:none!important}
+.ne-body [data-flash]{animation:nfFlash 1s ease}
+@keyframes nfFlash{0%,40%{background-color:rgba(45,123,239,.22)}to{background-color:transparent}}
+@media (prefers-reduced-motion: reduce){.ne-body .fld>*,.ne-body [data-flash]{animation:none!important}}
+.ne-mn.ne-planm{max-height:min(60vh,420px);overflow-y:auto}
+.ne-mn.ne-planm button{font-weight:700;min-height:42px}
+.ne-mn.ne-planm button.l1{padding-left:30px;font-weight:600}
+.ne-mn.ne-planm button.l2{padding-left:46px;font-weight:600;font-size:14px}
+.ne-mn.ne-planm button span{overflow:hidden;text-overflow:ellipsis}
+.ne-mn.ne-planm .pl-f{color:#2F7440}
+.note-editor.dark .ne-mn.ne-planm .pl-f{color:#5FD39A}
+.ne-mn .nf-ren{display:flex;gap:8px;padding:6px}
+.ne-mn .nf-ren input{flex:1;min-width:0;height:42px;border:1.5px solid rgba(45,123,239,.5);border-radius:10px;padding:0 10px;font:inherit;font-size:15px;background:transparent;color:inherit}
+.ne-mn .nf-ren button{width:auto;min-height:42px;padding:0 14px;background:#2D7BEF;color:#fff;justify-content:center}
+.ne-body h1,.ne-body h2,.ne-body h3{color:inherit}   /* MyWorld_1.69 : les titres prennent la couleur du texte de la note (sur fond noir, ils étaient bleu nuit, presque invisibles) */
 .ne-body h1{font-size:1.6em;font-weight:800;line-height:1.2;margin:.45em 0 .2em}
 .ne-body h2{font-size:1.36em;font-weight:800;line-height:1.25;margin:.42em 0 .2em}
 .ne-body h3{font-size:1.16em;font-weight:800;margin:.4em 0 .2em}
@@ -3064,10 +3094,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.68";
+var APP_VERSION = "MyWorld_1.69";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.69", "d": "2026-12-04", "t": "Notes mieux rangées", "l": ["Nouvel outil « Replier » : sélectionne un texte terminé, il devient une seule ligne qu'un toucher rouvre.", "Les titres se replient avec la flèche à leur gauche ; le bouton « Plan » en haut liste les parties de la note.", "Menu ⋮ : Tout replier / Tout déplier. Les titres sont enfin bien lisibles sur fond noir."]},
   {"v": "1.68", "d": "2026-12-04", "t": "Lancement instantané", "l": ["Plus d'écran au logo : l'accueil s'affiche tout de suite avec tes dernières données, puis se met à jour tout seul.", "Ce que tu fais pendant la première seconde (cocher, ajouter) est enregistré dès que la connexion est prête.", "Réglages › Mise à jour : temps de tes derniers lancements."]},
   {"v": "1.67", "d": "2026-12-02", "t": "Accueil allégé", "l": ["Le bouton animé du jeu n'est plus sur l'accueil : l'appli travaille encore moins.", "Le jeu s'ouvre toujours depuis sa fleur dans les applis, ou en disant « ouvre le jeu »."]},
   {"v": "1.66", "d": "2026-12-02", "t": "Plus rapide, moins gourmande", "l": ["L'appli s'ouvre plus vite, surtout le soir quand la lune est levée.", "Le ciel animé et le bouton du jeu se mettent en pause quand tu ne les vois pas : moins de batterie utilisée.", "Rien ne change à l'écran."]},
@@ -7305,6 +7336,8 @@ function sortedNotes(){
   });
 }
 var ICON = {
+  fold:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 19h16"/><path d="M9 9.5l3 3 3-3"/><path d="M12 12.5V7"/></svg>',
+  plan:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h10M9 12h10M9 19h10"/><path d="M5 5v14h4M5 12h4"/></svg>',
   pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 4 4H6l4-4z"/><path d="M12 14v7"/></svg>',
   audio:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>',
   folder:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
@@ -7475,7 +7508,7 @@ function cleanHTML(html){
     Array.prototype.slice.call(node.childNodes).forEach(function(c){
       if (c.nodeType === 3) return;
       if (c.nodeType !== 1 || !ALLOWED[c.tagName]){ if (c.nodeType === 1 && c.childNodes.length && c.tagName !== "SCRIPT" && c.tagName !== "STYLE"){ walk(c); while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); } c.remove(); return; }
-      Array.prototype.slice.call(c.attributes).forEach(function(a){ var ok = (c.tagName === "FIGURE" && /^data-(media|kind|dur|size)$/.test(a.name)) || (c.tagName === "UL" && a.name === "class" && a.value === "todo") || (c.tagName === "LI" && a.name === "data-done") || (a.name === "class" && ((c.tagName === "DIV" && /\bcpb\b/.test(a.value)) || (c.tagName === "SPAN" && /\bcpy\b/.test(a.value)))); if (!ok) c.removeAttribute(a.name); else if (a.name === "class" && /\bcp[by]\b/.test(a.value)) c.setAttribute("class", c.tagName === "DIV" ? "cpb" : "cpy"); });
+      Array.prototype.slice.call(c.attributes).forEach(function(a){ var ok = (c.tagName === "FIGURE" && /^data-(media|kind|dur|size)$/.test(a.name)) || (c.tagName === "DIV" && /^data-(t|o|th)$/.test(a.name)) || (/^H[123]$/.test(c.tagName) && a.name === "data-f") || (c.tagName === "UL" && a.name === "class" && a.value === "todo") || (c.tagName === "LI" && a.name === "data-done") || (a.name === "class" && ((c.tagName === "DIV" && /\b(cpb|fld)\b/.test(a.value)) || (c.tagName === "SPAN" && /\bcpy\b/.test(a.value)))); if (!ok) c.removeAttribute(a.name); else if (a.name === "class" && /\b(cp[by]|fld)\b/.test(a.value)) c.setAttribute("class", c.tagName === "DIV" ? (/\bfld\b/.test(a.value) ? "fld" : "cpb") : "cpy"); });
       if (c.tagName === "FIGURE") c.innerHTML = ""; else walk(c);
     });
   })(t.content);
@@ -7889,10 +7922,10 @@ function openNote(id, preset, from){
   var bg = noteBg(n.bg), pr = notePrefs();
   var el = document.createElement("div"); el.id = "noteEd"; el.className = "note-editor bg-" + bg.id + (bg.dark ? " dark" : ""); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Note");
   el.style.cssText = noteBgStyle(bg.id) + "--nfs:" + ({petite:15, moyenne:17, grande:19})[pr.size] + "px";
-  el.innerHTML = '<div class="ne-top"><button type="button" class="ne-ic" data-act="ne-back" aria-label="Retour">' + ICON.back + '</button><span style="flex:1"></span><button type="button" class="ne-ic pc-big-btn" data-act="pc-big" aria-label="Agrandir la note" aria-pressed="false">' + PC_BIG_IC + '</button><button type="button" class="ne-ic" data-act="ne-undo" aria-label="Annuler">' + ICON.undo + '</button><button type="button" class="ne-ic" data-act="ne-redo" aria-label="Rétablir">' + ICON.redo + '</button><button type="button" class="ne-ic" data-act="ne-bg" aria-label="Fond de la note">' + ICON.palette + '</button><button type="button" class="ne-ic" data-act="ne-menu" aria-label="Plus d\'options" aria-haspopup="menu" aria-expanded="false">' + ICON.more + '</button></div>'
+  el.innerHTML = '<div class="ne-top"><button type="button" class="ne-ic" data-act="ne-back" aria-label="Retour">' + ICON.back + '</button><span style="flex:1"></span><button type="button" class="ne-ic pc-big-btn" data-act="pc-big" aria-label="Agrandir la note" aria-pressed="false">' + PC_BIG_IC + '</button><button type="button" class="ne-ic" data-act="ne-undo" aria-label="Annuler">' + ICON.undo + '</button><button type="button" class="ne-ic" data-act="ne-redo" aria-label="Rétablir">' + ICON.redo + '</button><button type="button" class="ne-ic" data-act="ne-bg" aria-label="Fond de la note">' + ICON.palette + '</button><button type="button" class="ne-ic ne-plan" data-act="ne-plan" aria-label="Plan de la note" aria-haspopup="menu" aria-expanded="false" hidden>' + ICON.plan + '</button><button type="button" class="ne-ic" data-act="ne-menu" aria-label="Plus d\'options" aria-haspopup="menu" aria-expanded="false">' + ICON.more + '</button></div>'
     + '<div class="ne-scroll"><input class="ne-title" id="neTitle" type="text" placeholder="Titre" value="' + h(n.title) + '" maxlength="120" aria-label="Titre"><p class="ne-meta"><span id="neDate"></span><span class="ne-sep"></span><span id="neCount"></span><button type="button" class="ne-folder" data-act="ne-folder" id="neFolder"></button></p>'
     + '<div class="ne-body" id="neBody" contenteditable="true" data-ph="Commence à écrire…" aria-label="Contenu de la note">' + cleanHTML(n.html) + '</div></div>'
-    + '<div class="ne-bar" id="neBar"><div class="nb-stage"><div class="nb-row nb-base"><button type="button" class="ne-ic" data-act="ne-rec" aria-label="Note vocale">' + ICON.wave + '</button><button type="button" class="ne-ic" data-act="ne-img" aria-label="Ajouter une photo">' + ICON.image + '</button><button type="button" class="ne-ic" data-act="ne-draw" aria-label="Dessiner">' + ICON.draw + '</button><button type="button" class="ne-ic" data-act="ne-todo" aria-label="Liste à cocher">' + ICON.check + '</button><button type="button" class="ne-ic nb-cp" data-act="ne-copy" aria-label="Texte à copier">' + ICON.copy + '</button></div>'
+    + '<div class="ne-bar" id="neBar"><div class="nb-stage"><div class="nb-row nb-base"><button type="button" class="ne-ic" data-act="ne-rec" aria-label="Note vocale">' + ICON.wave + '</button><button type="button" class="ne-ic" data-act="ne-img" aria-label="Ajouter une photo">' + ICON.image + '</button><button type="button" class="ne-ic" data-act="ne-draw" aria-label="Dessiner">' + ICON.draw + '</button><button type="button" class="ne-ic" data-act="ne-todo" aria-label="Liste à cocher">' + ICON.check + '</button><button type="button" class="ne-ic nb-cp" data-act="ne-copy" aria-label="Texte à copier">' + ICON.copy + '</button><button type="button" class="ne-ic nb-cp" data-act="ne-fold" aria-label="Replier le texte sélectionné">' + ICON.fold + '</button></div>'
     + '<div class="nb-row nb-fmt" aria-hidden="true"><button type="button" class="ne-ic nf nf-hl" data-act="nf" data-f="hl" aria-label="Surligner" aria-pressed="false" tabindex="-1">' + ICON.hl + '</button><button type="button" class="ne-ic nf" data-act="nf" data-f="h1" aria-label="Grand titre" aria-pressed="false" tabindex="-1"><span class="nf-h">H<sub>1</sub></span></button><button type="button" class="ne-ic nf" data-act="nf" data-f="h2" aria-label="Moyen titre" aria-pressed="false" tabindex="-1"><span class="nf-h">H<sub>2</sub></span></button><button type="button" class="ne-ic nf" data-act="nf" data-f="h3" aria-label="Petit titre" aria-pressed="false" tabindex="-1"><span class="nf-h">H<sub>3</sub></span></button><button type="button" class="ne-ic nf" data-act="nf" data-f="b" aria-label="Gras" aria-pressed="false" tabindex="-1"><b class="nf-b">B</b></button></div></div>'
     + '<button type="button" class="ne-ic nb-tg" data-act="ne-fmt" aria-label="Mise en forme" aria-expanded="false"><span class="tg-t">' + ICON.text + '</span><span class="tg-x">' + ICON.close + '</span></button></div>'
     + '<div class="ne-pop" id="nePop" hidden></div><input type="file" id="neFile" accept="image/*" hidden>';
@@ -7904,7 +7937,7 @@ function openNote(id, preset, from){
   body.querySelectorAll("figure[data-media]").forEach(hydrateFigure);
   updateNeMeta();
   S.fwFi = null; S.fwTab = "voir"; if (fwIsWall(n)) fwMount(el);   /* MyWorld_1.51 : note Films en mur d'affiches */
-  if (!isNew){ NE.last = collectNote(); NE.sig = JSON.stringify(NE.last); }
+  if (!isNew){ NE.last = collectNote(); NE.sig = JSON.stringify(NE.last); NE.core = nfCore(NE.last); }
   body.addEventListener("input", function(){ updateNeMeta(); queueSave(); keepCaret(); });
   body.addEventListener("keyup", keepCaret);
   /* toucher le vide sous le texte (ou à côté) ne ferme pas le clavier : le curseur va à la fin */
@@ -7929,7 +7962,9 @@ function openNote(id, preset, from){
   document.addEventListener("selectionchange", trackRange);
   document.addEventListener("selectionchange", neFmtState);
   el.querySelector("#neBar").addEventListener("mousedown", function(e){ if (e.target.closest(".nf,.nb-tg,.nb-cp")) e.preventDefault(); });
+  el.querySelector(".ne-top").addEventListener("mousedown", function(e){ if (e.target.closest(".ne-plan")) e.preventDefault(); });
   neCpBind(body);
+  nfBind(body);   /* MyWorld_1.69 */
   el.querySelector("#neFile").onchange = onPickImage;
   if (pcSw && history.state && history.state.ne) history.replaceState({ne:1}, ""); else history.pushState({ne:1}, "");
   if (isNew && !preset) setTimeout(function(){ body.focus(); }, from ? 300 : 60);
@@ -8134,6 +8169,223 @@ function neCopyTool(){
   }
   neCpHydrate(b); updateNeMeta(); queueSave();
 }
+/* ---------- MyWorld_1.69 : ranger le texte des notes (choix de Théo : pistes 1 + 4, sommaire B) ----------
+   1 · Bloc replié (div.fld) : l'outil « Replier » de la barre range le texte sélectionné (lignes entières) dans un bloc
+       fermé : une ligne avec une coche verte et son titre (data-t : la 1re ligne, ou le titre sélectionné en tête).
+       Toucher = ouvrir / fermer (data-o) ; appui long = Renommer · Défaire le bloc · Supprimer. Fermé, il n'est pas modifiable.
+   4 · Titres repliables : la flèche à gauche d'un grand / moyen / petit titre replie ce qui suit, jusqu'au titre suivant
+       de même niveau ou plus grand (data-f). Placer le curseur dans un titre replié le déplie (on n'écrit jamais dans du caché).
+   B · Bouton « Plan » dans la barre du haut (seulement s'il y a des titres ou des blocs) : liste des titres et des blocs,
+       toucher = y aller (déplie ce qu'il faut). Menu ⋮ : Tout replier / Tout déplier.
+   Replier ou déplier n'est pas une modification : la note garde sa date. */
+function nfCore(d){ return JSON.stringify(Object.assign({}, d, {html: String(d.html || "").replace(/ data-[fo]="[01]"/g, "")})); }
+function nfLvl(n){ return n && n.nodeType === 1 && /^H[123]$/.test(n.tagName) ? +n.tagName[1] : 0; }
+function nfHas(b){ b = b || document.getElementById("neBody"); return !!(b && b.querySelector(":scope>[data-hc],div.fld")); }
+function nfHydrate(b){
+  b = b || document.getElementById("neBody"); if (!b) return;
+  Array.prototype.slice.call(b.childNodes).forEach(function(n){ if (n.nodeType === 3 && n.data.replace(/[\s​]/g, "")){ var d = document.createElement("div"); n.parentNode.insertBefore(d, n); d.appendChild(n); } });
+  b.querySelectorAll("div.fld").forEach(function(f){ if (f.getAttribute("data-o") === "1") f.removeAttribute("contenteditable"); else { f.setAttribute("data-o", "0"); f.setAttribute("contenteditable", "false"); } });
+  var K = Array.prototype.slice.call(b.children);
+  K.forEach(function(k){ k.removeAttribute("data-hid"); });
+  K.forEach(function(k, i){
+    var L = nfLvl(k); if (!L) return;
+    var j = i + 1, c = 0; while (j < K.length && !(nfLvl(K[j]) && nfLvl(K[j]) <= L)){ if ((K[j].textContent || "").replace(/[\s​]/g, "") || K[j].querySelector("figure,img,li")) c++; j++; }
+    if (c){ k.setAttribute("data-hc", c); } else { k.removeAttribute("data-hc"); k.removeAttribute("data-f"); }
+  });
+  K.forEach(function(k, i){
+    if (k.getAttribute("data-f") !== "1" || !k.hasAttribute("data-hc")) return;
+    var L = nfLvl(k); for (var j = i + 1; j < K.length && !(nfLvl(K[j]) && nfLvl(K[j]) <= L); j++) K[j].setAttribute("data-hid", "1");
+  });
+  var pb = document.querySelector("#noteEd .ne-plan"); if (pb) pb.hidden = !nfHas(b);
+}
+function nfSaveFold(){ updateNeMeta(); queueSave(); }
+function nfHeadToggle(hd){
+  if (hd.getAttribute("data-f") === "1") hd.removeAttribute("data-f");
+  else {
+    hd.setAttribute("data-f", "1");
+    /* le curseur ne reste ni dans le titre (il se redéplierait) ni dans le texte qui va être caché */
+    var b = document.getElementById("neBody"), s = window.getSelection();
+    if (s.rangeCount){ var n = s.getRangeAt(0).startContainer; while (n && n.parentNode !== b) n = n.parentNode; if (n === hd || (n && hd.compareDocumentPosition(n) & 4)){ s.removeAllRanges(); if (document.activeElement === b) b.blur(); } }
+  }
+  nfHydrate(); nfSaveFold();
+}
+function nfFldToggle(f, open){
+  var o = open != null ? open : f.getAttribute("data-o") !== "1";
+  var b = document.getElementById("neBody"), s = window.getSelection();
+  if (!o && s.rangeCount && f.contains(s.getRangeAt(0).startContainer)){ var r = document.createRange(); r.setStartAfter(f); r.collapse(true); s.removeAllRanges(); s.addRange(r); }
+  f.setAttribute("data-o", o ? "1" : "0"); nfHydrate(b); nfSaveFold();
+}
+function nfOnHead(f, e){ return f.getAttribute("data-o") !== "1" || e.clientY - f.getBoundingClientRect().top < 44; }
+function nfOnChev(hd, e){ return hd.hasAttribute("data-hc") && e.clientX < hd.getBoundingClientRect().left + 2; }
+function nfBind(b){
+  nfHydrate(b);
+  var hit = function(e){
+    var f = e.target.closest && e.target.closest("div.fld"); if (f && b.contains(f) && nfOnHead(f, e)) return {f: f};
+    var hd = e.target.closest && e.target.closest("h1,h2,h3"); if (hd && hd.parentNode === b && nfOnChev(hd, e)) return {h: hd};
+    return null;
+  };
+  b.addEventListener("mousedown", function(e){ if (hit(e)) e.preventDefault(); });
+  b.addEventListener("click", function(e){
+    var x = hit(e); if (!x) return;
+    if (NE && NE.nfLongAt && Date.now() - NE.nfLongAt < 900){ e.preventDefault(); return; }
+    e.preventDefault();
+    if (x.f) nfFldToggle(x.f); else nfHeadToggle(x.h);
+  });
+  /* appui long sur l'en-tête d'un bloc : Renommer · Défaire le bloc · Supprimer */
+  var lp = null, end = function(){ if (lp){ clearTimeout(lp.t); lp = null; } };
+  var fire = function(){ var L = lp; lp = null; if (!L) return; NE.nfLongAt = Date.now(); try { navigator.vibrate && navigator.vibrate(12); } catch(e){} if (document.activeElement === b) b.blur(); nfMenu(L.f, L.x, L.y); };
+  b.addEventListener("pointerdown", function(e){ if (e.button > 0) return; var x = hit(e); if (!x || !x.f) return; end(); lp = {f: x.f, x: e.clientX, y: e.clientY, t: setTimeout(fire, 420)}; });
+  b.addEventListener("pointermove", function(e){ if (lp && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 10) end(); });
+  b.addEventListener("pointerup", end);
+  b.addEventListener("pointercancel", function(){ setTimeout(function(){ if (lp && !lp.sys) end(); }, 0); });
+  b.addEventListener("contextmenu", function(e){ var x = hit(e); if (!x || !x.f) return; e.preventDefault(); if (!NE.nfLongAt || Date.now() - NE.nfLongAt > 900){ if (!lp) lp = {f: x.f, x: e.clientX, y: e.clientY, sys: 1}; fire(); } });
+  /* le curseur arrive dans un titre replié (toucher son texte, flèches) : il se déplie */
+  var onSel = function(){
+    if (!NE || document.activeElement !== b) return; var s = window.getSelection(); if (!s.rangeCount) return;
+    var n = s.getRangeAt(0).startContainer; while (n && n.parentNode !== b) n = n.parentNode;
+    if (n && n.nodeType === 1 && n.getAttribute("data-f") === "1"){ n.removeAttribute("data-f"); nfHydrate(b); nfSaveFold(); }
+  };
+  document.addEventListener("selectionchange", onSel); NE.nfSel = onSel;
+  /* effacer contre du texte caché : on déplie d'abord (rien ne disparaît sans être vu) */
+  b.addEventListener("beforeinput", function(e){
+    if (!/^delete/.test(e.inputType)) return;
+    var s = window.getSelection(); if (!s.rangeCount || !s.isCollapsed) return;
+    var r = s.getRangeAt(0), n = r.startContainer; while (n && n.parentNode !== b) n = n.parentNode; if (!n) return;
+    var probe = document.createRange(); probe.selectNodeContents(n);
+    var atStart = r.compareBoundaryPoints(Range.START_TO_START, probe) <= 0 || !(probe.setEnd(r.startContainer, r.startOffset), probe.toString().replace(/​/g, "")), nb = null;
+    if (/Backward/.test(e.inputType) && atStart) nb = n.previousElementSibling;
+    else if (/Forward/.test(e.inputType)){ var p2 = document.createRange(); p2.selectNodeContents(n); p2.setStart(r.startContainer, r.startOffset); if (!p2.toString().replace(/​/g, "")) nb = n.nextElementSibling; }
+    if (nb && (nb.hasAttribute("data-hid") || (nb.classList && nb.classList.contains("fld") && nb.getAttribute("data-o") !== "1"))){
+      e.preventDefault();
+      if (nb.classList.contains("fld")) nfFldToggle(nb, true); else nfReveal(nb);
+      toast("J'ai déplié le texte caché avant d'effacer.");
+    }
+  });
+  var inT = 0; b.addEventListener("input", function(){ clearTimeout(inT); inT = setTimeout(function(){ nfHydrate(b); }, 160); });
+}
+/* déplie les titres qui cachent cet élément */
+function nfReveal(el){
+  var b = document.getElementById("neBody"), K = Array.prototype.slice.call(b.children), i = K.indexOf(el), need = 9;
+  for (var j = i - 1; j >= 0 && need > 1; j--){ var L = nfLvl(K[j]); if (L && L < need){ need = L; K[j].removeAttribute("data-f"); } }
+  nfHydrate(b); nfSaveFold();
+}
+function nfTool(){
+  var b = document.getElementById("neBody"); if (!b) return;
+  placeCaret();
+  var s = window.getSelection(), r = s.rangeCount ? s.getRangeAt(0) : null;
+  if (!r || !b.contains(r.commonAncestorContainer)) return;
+  var top = function(n, off, end){ if (n === b){ var c = b.childNodes[end ? off - 1 : off]; return c || null; } while (n && n.parentNode !== b) n = n.parentNode; return n; };
+  if (r.collapsed || !r.toString().replace(/[\s​]/g, "")){
+    var inF = top(r.startContainer, r.startOffset); toast(inF && inF.classList && inF.classList.contains("fld") ? "Touche l'en-tête du bloc pour le replier." : "Sélectionne le texte terminé, puis touche Replier."); return;
+  }
+  var a = top(r.startContainer, r.startOffset), z = top(r.endContainer, r.endOffset, true); if (!a || !z) return;
+  if (r.endOffset === 0 && r.endContainer !== b && z !== a && z.previousSibling){ var pr = document.createRange(); pr.selectNodeContents(z); pr.setEnd(r.endContainer, 0); if (!pr.toString()) z = z.previousSibling; }
+  var before = b.innerHTML, nid = NE.note && NE.note._id;
+  var list = [], n = a; while (n){ list.push(n); if (n === z) break; n = n.nextSibling; }
+  /* pas de bloc dans un bloc : un bloc sélectionné est d'abord défait */
+  var flat = []; list.forEach(function(x){ if (x.nodeType === 1 && x.classList.contains("fld")){ Array.prototype.slice.call(x.childNodes).forEach(function(c){ flat.push(c); }); } else flat.push(x); });
+  flat = flat.filter(function(x){ return !(x.nodeType === 3 && !x.data.replace(/[\s​]/g, "")); }); if (!flat.length) return;
+  var f = document.createElement("div"); f.className = "fld";
+  var first = flat[0], title = "";
+  if (nfLvl(first)){ title = first.textContent.trim(); f.setAttribute("data-th", first.tagName.toLowerCase()); flat.shift(); }
+  if (!title){ var fx = flat[0], fl = (fx.nodeType === 3 ? fx.data : (fx.innerText || fx.textContent || "")).split(/\n/).map(function(l){ return l.replace(/​/g, "").trim(); }).filter(Boolean);
+    title = fl[0] || "Texte replié";
+    /* 1re ligne courte et seule sur sa ligne : elle devient le titre (pas de doublon à l'ouverture) ; « Défaire le bloc » la remet */
+    if (fl.length === 1 && title.length <= 48 && flat.length > 1 && !(fx.querySelector && fx.querySelector("figure,ul,span.cpy"))){ f.setAttribute("data-th", "div"); flat.shift(); first = fx; } }
+  if (title.length > 48){ title = title.slice(0, 46).replace(/\s+\S*$/, "") + "…"; }
+  f.setAttribute("data-t", title); f.setAttribute("data-o", "0");
+  a.parentNode.insertBefore(f, list[0]);
+  flat.forEach(function(x){ f.appendChild(x); });
+  list.forEach(function(x){ if (x.parentNode === b && x !== f) x.remove(); });
+  if (first && f.hasAttribute("data-th") && first.parentNode && first !== f) first.remove();
+  if (!f.childNodes.length){ var e0 = document.createElement("div"); e0.innerHTML = "<br>"; f.appendChild(e0); }
+  var nx = f.nextSibling; if (!nx){ nx = document.createElement("div"); nx.innerHTML = "<br>"; b.appendChild(nx); }
+  var rr = document.createRange(); rr.setStart(nx, 0); rr.collapse(true); s.removeAllRanges(); s.addRange(rr);
+  nfHydrate(b); updateNeMeta(); queueSave();
+  toast("Texte replié : touche-le pour l'ouvrir, appui long pour le renommer.", {undo: function(){ var b2 = document.getElementById("neBody"); if (!b2 || !NE || (NE.note && NE.note._id) !== nid) return; b2.innerHTML = before; neCpHydrate(b2); b2.querySelectorAll("figure[data-media]").forEach(hydrateFigure); nfHydrate(b2); updateNeMeta(); queueSave(); }});
+}
+function nfMenu(f, x, y){
+  var ed = document.getElementById("noteEd"); if (!ed || !f) return;
+  nePop(null); NE.nfEl = f;
+  var er = ed.getBoundingClientRect();
+  var PEN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+  var OPEN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
+  var bg = document.createElement("div"); bg.className = "ne-mbg"; bg.id = "neMnBg"; bg.setAttribute("data-act", "ne-menu-close");
+  var m = document.createElement("div"); m.className = "ne-mn ne-cpm"; m.id = "neMn"; m.setAttribute("role", "menu"); m.setAttribute("aria-label", "Bloc replié");
+  m.innerHTML = '<button type="button" role="menuitem" data-act="nf-ren">' + PEN + 'Renommer</button><button type="button" role="menuitem" data-act="nf-off">' + OPEN + 'Défaire le bloc</button><hr><button type="button" role="menuitem" class="del" data-act="nf-del">' + ICON.trash + 'Supprimer</button>';
+  ed.appendChild(bg); ed.appendChild(m);
+  var w = m.offsetWidth || 220, hh = m.offsetHeight || 150, left = Math.min(Math.max(8, x - er.left - w / 2), er.width - w - 8), top = y - er.top + 14;
+  if (top + hh > er.height - 12) top = Math.max(8, y - er.top - hh - 14);
+  m.style.left = left + "px"; m.style.top = top + "px"; m.style.right = "auto"; m.style.transformOrigin = "top center";
+}
+function nfRen(){
+  var m = document.getElementById("neMn"), f = NE && NE.nfEl; if (!m || !f) return;
+  m.innerHTML = '<div class="nf-ren"><input type="text" maxlength="60" aria-label="Titre du bloc" enterkeyhint="done"><button type="button" data-act="nf-ren-ok">OK</button></div>';
+  var inp = m.querySelector("input"); inp.value = f.getAttribute("data-t") || "";
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); nfRenOk(); } else if (e.key === "Escape") neMenuClose(); });
+  inp.focus(); inp.select();
+}
+function nfRenOk(){
+  var m = document.getElementById("neMn"), f = NE && NE.nfEl, inp = m && m.querySelector(".nf-ren input"); if (!f || !inp) return;
+  var t = inp.value.replace(/\s+/g, " ").trim(); if (t){ f.setAttribute("data-t", t); updateNeMeta(); queueSave(); }
+  neMenuClose(true);
+}
+function nfOff(){
+  var f = NE && NE.nfEl; neMenuClose(true); if (!f || !f.isConnected) return;
+  var b = document.getElementById("neBody"), before = b.innerHTML, nid = NE.note && NE.note._id, th = f.getAttribute("data-th");
+  if (th && /^(h[123]|div)$/.test(th)){ var hd = document.createElement(th); hd.textContent = f.getAttribute("data-t") || ""; f.parentNode.insertBefore(hd, f); }
+  while (f.firstChild) f.parentNode.insertBefore(f.firstChild, f); f.remove();
+  NE.nfEl = null; nfHydrate(b); updateNeMeta(); queueSave();
+  toast("Le texte n'est plus replié.", {undo: function(){ var b2 = document.getElementById("neBody"); if (!b2 || !NE || (NE.note && NE.note._id) !== nid) return; b2.innerHTML = before; neCpHydrate(b2); b2.querySelectorAll("figure[data-media]").forEach(hydrateFigure); nfHydrate(b2); updateNeMeta(); queueSave(); }});
+}
+function nfDel(){
+  var f = NE && NE.nfEl; neMenuClose(true); if (!f || !f.isConnected) return;
+  var b = document.getElementById("neBody"), before = b.innerHTML, nid = NE.note && NE.note._id;
+  f.remove(); NE.nfEl = null; nfHydrate(b); updateNeMeta(); queueSave();
+  toast("Bloc supprimé.", {undo: function(){ var b2 = document.getElementById("neBody"); if (!b2 || !NE || (NE.note && NE.note._id) !== nid) return; b2.innerHTML = before; neCpHydrate(b2); b2.querySelectorAll("figure[data-media]").forEach(hydrateFigure); nfHydrate(b2); updateNeMeta(); queueSave(); }});
+}
+function nfAll(close){
+  var b = document.getElementById("neBody"); if (!b) return;
+  b.querySelectorAll(":scope>[data-hc]").forEach(function(h){ if (close) h.setAttribute("data-f", "1"); else h.removeAttribute("data-f"); });
+  b.querySelectorAll("div.fld").forEach(function(f){ f.setAttribute("data-o", close ? "0" : "1"); });
+  if (close){ try { window.getSelection().removeAllRanges(); } catch(e){} if (document.activeElement === b) b.blur(); }
+  nfHydrate(b); nfSaveFold(); toast(close ? "Tout est replié." : "Tout est déplié.");
+}
+/* B · plan de la note */
+function nfPlan(){
+  var ed = document.getElementById("noteEd"), b = document.getElementById("neBody"); if (!ed || !b) return;
+  if (document.getElementById("neMn")){ neMenuClose(); return; }
+  nePop(null);
+  var items = [], cur = 0;
+  Array.prototype.slice.call(b.children).forEach(function(k){
+    var L = nfLvl(k);
+    if (L && k.textContent.trim()){ cur = L; items.push({el: k, t: k.textContent.trim(), l: Math.min(2, L - 1)}); }
+    else if (k.classList && k.classList.contains("fld")) items.push({el: k, t: k.getAttribute("data-t") || "Texte replié", l: Math.min(2, cur), f: 1});
+  });
+  if (!items.length) return;
+  NE.planEls = items.map(function(x){ return x.el; });
+  var btn = ed.querySelector('[data-act="ne-plan"]'), r = btn.getBoundingClientRect(), er = ed.getBoundingClientRect();
+  var CK = '<svg class="pl-f" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></svg>';
+  var bg = document.createElement("div"); bg.className = "ne-mbg"; bg.id = "neMnBg"; bg.setAttribute("data-act", "ne-menu-close");
+  var m = document.createElement("div"); m.className = "ne-mn ne-planm"; m.id = "neMn"; m.setAttribute("role", "menu"); m.setAttribute("aria-label", "Plan de la note");
+  m.innerHTML = items.map(function(x, i){ return '<button type="button" role="menuitem" class="l' + x.l + '" data-act="nf-go" data-i="' + i + '">' + (x.f ? CK : "") + '<span>' + h(x.t.length > 44 ? x.t.slice(0, 42) + "…" : x.t) + '</span></button>'; }).join("");
+  m.style.top = (r.bottom - er.top + 4) + "px"; m.style.right = Math.max(8, er.right - r.right + 4) + "px";
+  ed.appendChild(bg); ed.appendChild(m); btn.setAttribute("aria-expanded", "true");
+  if (document.activeElement === b) b.blur();
+}
+function nfGo(i){
+  var el = NE && NE.planEls && NE.planEls[i]; neMenuClose(true);
+  var pb = document.querySelector('#noteEd [data-act="ne-plan"]'); if (pb) pb.setAttribute("aria-expanded", "false");
+  if (!el || !el.isConnected) return;
+  if (el.hasAttribute("data-hid")) nfReveal(el);
+  if (el.classList.contains("fld") && el.getAttribute("data-o") !== "1") nfFldToggle(el, true);
+  requestAnimationFrame(function(){
+    var sc = document.querySelector("#noteEd .ne-scroll"); if (!sc) return;
+    var top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 12;
+    sc.scrollTo({top: Math.max(0, top), behavior: REDUCED ? "auto" : "smooth"});
+    el.setAttribute("data-flash", "1"); setTimeout(function(){ el.removeAttribute("data-flash"); }, 1100);
+  });
+}
 function placeCaret(){
   var b = document.getElementById("neBody"); b.focus();
   var s = window.getSelection();
@@ -8160,6 +8412,7 @@ function noteText(b){
   var c = b.cloneNode(true);
   c.querySelectorAll("figure").forEach(function(f){ f.remove(); });
   c.querySelectorAll("ul.todo>li").forEach(function(li){ li.insertBefore(document.createTextNode(li.dataset.done === "1" ? "☑ " : "☐ "), li.firstChild); });
+  c.querySelectorAll("div.fld").forEach(function(f){ var t = document.createElement("div"); t.textContent = f.getAttribute("data-t") || ""; f.insertBefore(t, f.firstChild); });   /* MyWorld_1.69 : le titre d'un bloc replié fait partie du texte (recherche, aperçus) */
   c.querySelectorAll("div,p,h3,li,ul,ol").forEach(function(x){ x.parentNode.insertBefore(document.createTextNode("\n"), x); x.appendChild(document.createTextNode("\n")); });
   c.querySelectorAll("br").forEach(function(x){ x.parentNode.insertBefore(document.createTextNode("\n"), x); });
   return (c.textContent || "").replace(/\u200B/g, "").split("\n").map(function(l){ return l.trim(); }).join("\n").replace(/\n{2,}/g, "\n").trim();
@@ -8185,7 +8438,9 @@ function saveNote(){
   var sig = JSON.stringify(d);
   if (NE.saved && sig === NE.sig) return Promise.resolve();
   NE.sig = sig; NE.last = d;
-  d.updatedAt = nowISO(); Object.assign(n, d); NE.saved = true; updateNeMeta();
+  /* MyWorld_1.69 : seulement replié / déplié → la note garde sa date (elle ne remonte pas dans « récentes ») */
+  var core = nfCore(d), foldOnly = NE.saved && NE.core === core && n.updatedAt; NE.core = core;
+  d.updatedAt = foldOnly ? n.updatedAt : nowISO(); Object.assign(n, d); NE.saved = true; updateNeMeta();
   return db.collection("notes").doc(n._id).set(Object.assign({}, d, {deleted:false})).catch(dbErr);
 }
 function closeNote(skipHistory, noAnim){
@@ -8203,6 +8458,7 @@ function closeNote(skipHistory, noAnim){
   stopRecording(true);
   document.removeEventListener("selectionchange", trackRange);
   document.removeEventListener("selectionchange", neFmtState);
+  if (ne.nfSel) document.removeEventListener("selectionchange", ne.nfSel);   /* MyWorld_1.69 */
   var el = document.getElementById("noteEd"), nid = ne.note._id;
   if (el){ el.id = ""; if (document.activeElement && el.contains(document.activeElement)) document.activeElement.blur();
     if (noAnim) el.remove(); else if (pcOn()) el.animate([{opacity:1, transform:"none"}, {opacity:0, transform:"translateX(24px)"}], {duration:160, easing:"ease-in"}).onfinish = function(){ el.remove(); }; else neAnimClose(el, nid, function(){ el.remove(); }); }
@@ -8236,6 +8492,7 @@ function neMenu(){
     + '<button type="button" role="menuitem" data-act="ne-folder">' + ICON.folder + 'Déplacer vers un dossier</button>'
     + (navigator.share ? '<button type="button" role="menuitem" data-act="ne-share">' + SH + 'Partager le texte</button>' : "")
     + (fwOffer(n) ? '<button type="button" role="menuitem" data-act="fw-mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (fwOn() ? '<path d="M5 6h14M5 12h14M5 18h9"/>' : '<rect x="3.5" y="4" width="7" height="10" rx="1.5"/><rect x="13.5" y="4" width="7" height="10" rx="1.5"/><path d="M4 18h6M14 18h6"/>') + '</svg>' + (fwOn() ? "Afficher en texte" : "Mur d'affiches") + '</button>' : "")
+    + (nfHas() ? '<button type="button" role="menuitem" data-act="nf-all" data-v="1">' + ICON.fold + 'Tout replier</button><button type="button" role="menuitem" data-act="nf-all" data-v="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 19h16"/><path d="M9 12.5l3-3 3 3"/><path d="M12 9.5V17"/></svg>Tout déplier</button>' : "")
     + '<hr><button type="button" role="menuitem" class="del" data-act="ne-del">' + ICON.trash + 'Supprimer la note</button>';
   m.style.top = (r.bottom - er.top + 4) + "px"; m.style.right = Math.max(8, er.right - r.right + 4) + "px";
   ed.appendChild(bg); ed.appendChild(m); btn.setAttribute("aria-expanded", "true");
@@ -8481,6 +8738,14 @@ function noteAction(act, b){
     case "rec-stop": stopRecording(false); return true;
     case "rec-cancel": stopRecording(true); return true;
     case "ne-copy": nePop(null); neCopyTool(); return true;
+    case "ne-fold": nePop(null); nfTool(); return true;
+    case "ne-plan": nfPlan(); return true;
+    case "nf-go": nfGo(+b.dataset.i); return true;
+    case "nf-all": neMenuClose(true); nfAll(b.dataset.v === "1"); return true;
+    case "nf-ren": nfRen(); return true;
+    case "nf-ren-ok": nfRenOk(); return true;
+    case "nf-off": nfOff(); return true;
+    case "nf-del": nfDel(); return true;
     case "ne-todo": nePop(null); placeCaret(); document.execCommand("insertHTML", false, '<ul class="todo"><li data-done="0">&#8203;</li></ul>'); queueSave(); return true;
     case "ne-fmt": neFmt(); return true;
     case "nf": neFmtApply(b.dataset.f); return true;
@@ -8521,7 +8786,7 @@ document.addEventListener("click", function(e){
   if (/^fid-/.test(act) && fidAct(act, b)) return;
   if (/^sl-/.test(act) && slAct(act, b)) return;
   if (/^(mood-|be-|by-|cc-)/.test(act) && beAct(act, b)) return;
-  if (/^(note-|ne-|nsel-|fmt$|nf$|fig-|aud-|rec-|dp-|pick-folder$|folder-)/.test(act) && noteAction(act, b)) return;
+  if (/^(note-|ne-|nsel-|fmt$|nf$|nf-|fig-|aud-|rec-|dp-|pick-folder$|folder-)/.test(act) && noteAction(act, b)) return;
   if (act === "mday"){ S.monthSel = b.dataset.d; document.getElementById("mBody").innerHTML = monthHTML(); var fb2 = document.querySelector('.mcell[data-d="' + S.monthSel + '"]'); if (fb2) fb2.focus({preventScroll:true}); return; }
   if (act === "month"){ S.monthOffset = 0; S.monthSel = null; openSheet("Le mois", '<div id="mBody">' + monthHTML() + '</div>'); return; }
   if (act === "mprev" || act === "mnext"){ S.monthOffset += act === "mnext" ? 1 : -1; document.getElementById("mBody").innerHTML = monthHTML(); return; }
