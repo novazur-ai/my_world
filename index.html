@@ -591,7 +591,7 @@ body.ne-open{overflow:hidden}
 .fl-ln.tmp{stroke-dasharray:6 5}
 .fl-hit{fill:none;stroke:transparent;stroke-width:22;pointer-events:stroke;cursor:pointer}
 .fl-lab{font:800 10.5px var(--f-body)}
-.fl-ed .fl-cv{flex:1;overflow:auto;overscroll-behavior:contain;background:#17171C;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;touch-action:pan-x pan-y}
+.fl-ed .fl-cv{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;background:#17171C;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;touch-action:none}
 .fl-ed .fl-area{position:relative}
 .fl-ed .fl-svg{pointer-events:none}.fl-ed .fl-svg .fl-hit{pointer-events:stroke}
 .fl-ed .fl-nd{cursor:grab;touch-action:none;color:#EEE}
@@ -680,8 +680,11 @@ body.bd-open .toast{z-index:96!important}   /* au-dessus de l'éditeur de planch
 .bd-top b{font-size:17px;font-weight:900}
 .bd-hint{margin-left:auto;font-size:12px;opacity:.65;text-align:right}
 .bd-ic{width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center}
-.bd-sc{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px 30px}
-.bd-board{position:relative;width:100%;container-type:inline-size;border-radius:12px;background:#1E1E24;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:5cqw 5cqw;touch-action:pan-y}
+.bd-sc{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;padding:10px 12px 30px;touch-action:none}
+.bd-sc .bd-board{margin:0 auto;flex:none}
+.zp-badge{position:absolute;left:50%;top:calc(62px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:6;padding:5px 12px;border-radius:999px;background:rgba(20,20,26,.82);color:#fff;font-size:13px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .25s}
+.zp-badge.on{opacity:1}
+.bd-board{position:relative;width:100%;container-type:inline-size;border-radius:12px;background:#1E1E24;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:5cqw 5cqw;touch-action:none}
 .bd-board .bd-it{touch-action:none;cursor:grab}
 .bd-board .bd-it.sel{outline:2px solid #2D7BEF;outline-offset:3px;z-index:999!important}
 .bd-h{position:absolute;display:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2.5px solid #2D7BEF;box-shadow:0 2px 6px rgba(0,0,0,.4);touch-action:none}
@@ -3256,10 +3259,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.80";
+var APP_VERSION = "MyWorld_1.81";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.81", "d": "2026-12-04", "t": "Zoom dans les planches et les workflows", "l": ["Planche de photos et workflow : pince avec deux doigts pour zoomer ou dézoomer toute la page ; un doigt sur le fond la déplace.", "Sur une photo choisie, les deux doigts règlent toujours sa taille et sa rotation."]},
   {"v": "1.80", "d": "2026-12-04", "t": "Correctif : photos de planche par-dessus les menus", "l": ["Les photos d'une planche (et les boutons des photos) ne passent plus au-dessus du panneau des fonds et des autres panneaux de la note."]},
   {"v": "1.79", "d": "2026-12-04", "t": "« Ce jour-là » en haut des News", "l": ["L'événement « Ce jour-là » s'affiche maintenant en haut de la page des News, en bandeau compact : l'année à gauche, l'événement à droite.", "Un toucher l'ouvre toujours en grand."]},
   {"v": "1.78", "d": "2026-12-04", "t": "Workflows dans les notes", "l": ["Bouton photo d'une note → « Workflow » : pose des blocs d'applis (Gmail, Slack, Notion, Stripe…) et relie-les, comme sur n8n.", "Blocs logiques (si / sinon, attente, filtre…), techniques (webhook, code…), IA et blocs libres ; nom + action sous chaque bloc.", "Tout est fictif : c'est pour dessiner tes idées d'automatisation."]},
@@ -8048,6 +8052,55 @@ function bdUpload(files){
 /* ---------- éditeur plein écran ---------- */
 var BD = null;
 window.mwBoard = function(){ return BD; };   /* lecture seule, pour les bancs de test */
+/* ---------- MyWorld_1.81 : zoom et déplacement de la page entière (planche de photos et workflows) ----------
+   Le défilement de la zone est géré ici (touch-action:none) : 1 doigt sur le fond = déplacer (avec élan), 2 doigts = zoom
+   autour du point entre les doigts, Ctrl + molette (pincement du pavé tactile sur PC) = zoom. Les gestes sur un élément
+   (photo, bloc, poignée) restent à l'éditeur : o.isItem(cible) et o.busy(). o.content() = élément dont la taille suit le zoom,
+   o.getZ() / o.setZ(z) lisent et appliquent le zoom (borné entre o.min et o.max). */
+function zpBind(sc, o){
+  var T = null, fl = 0, badge = null, bt = 0;
+  var pt = function(t){ return {x:t.clientX, y:t.clientY}; };
+  var anchor = function(cx, cy){ var r = o.content().getBoundingClientRect(); return {u:(cx - r.left) / (r.width || 1), v:(cy - r.top) / (r.height || 1)}; };
+  var keep = function(a, cx, cy){ var r = o.content().getBoundingClientRect(); sc.scrollLeft += r.left + a.u * r.width - cx; sc.scrollTop += r.top + a.v * r.height - cy; };
+  var show = function(z){
+    if (!badge){ badge = document.createElement("div"); badge.className = "zp-badge"; sc.parentNode.appendChild(badge); }
+    badge.textContent = Math.round(z * 100) + " %"; badge.classList.add("on"); clearTimeout(bt); bt = setTimeout(function(){ if (badge) badge.classList.remove("on"); }, 900);
+  };
+  var zoomAt = function(z, cx, cy, a){ z = Math.max(o.min, Math.min(o.max, z)); if (Math.abs(z - o.getZ()) < .001) return; a = a || anchor(cx, cy); o.setZ(z); keep(a, cx, cy); show(z); };
+  var stopFling = function(){ if (fl){ cancelAnimationFrame(fl); fl = 0; } };
+  var startPan = function(t){ T = {pan:1, id:t.identifier, x:t.clientX, y:t.clientY, sl:sc.scrollLeft, st:sc.scrollTop, vx:0, vy:0, lt:performance.now(), lx:t.clientX, ly:t.clientY, moved:0}; };
+  var startPinch = function(ts){ var a = pt(ts[0]), b = pt(ts[1]), m = {x:(a.x + b.x) / 2, y:(a.y + b.y) / 2};
+    T = {pinch:1, d0:Math.hypot(a.x - b.x, a.y - b.y) || 1, z0:o.getZ(), an:anchor(m.x, m.y), moved:1}; o.moved && o.moved(); };
+  sc.addEventListener("touchstart", function(e){
+    stopFling();
+    if (o.busy()){ T = null; return; }
+    if (e.touches.length === 2){ startPinch(e.touches); return; }
+    if (e.touches.length === 1 && !o.isItem(e.target)) startPan(e.touches[0]);
+  }, {passive:true});
+  sc.addEventListener("touchmove", function(e){
+    if (!T) return;
+    if (T.pinch){ if (e.touches.length < 2) return; if (e.cancelable) e.preventDefault();
+      var a = pt(e.touches[0]), b = pt(e.touches[1]), m = {x:(a.x + b.x) / 2, y:(a.y + b.y) / 2};
+      zoomAt(T.z0 * Math.hypot(a.x - b.x, a.y - b.y) / T.d0, m.x, m.y, T.an); keep(T.an, m.x, m.y); return; }
+    var t = Array.prototype.find.call(e.touches, function(x){ return x.identifier === T.id; }); if (!t) return;
+    if (e.cancelable) e.preventDefault();
+    var dx = t.clientX - T.x, dy = t.clientY - T.y; if (Math.abs(dx) + Math.abs(dy) > 6 && !T.moved){ T.moved = 1; o.moved && o.moved(); }
+    sc.scrollLeft = T.sl - dx; sc.scrollTop = T.st - dy;
+    var now = performance.now(), dt = Math.max(1, now - T.lt); T.vx = .8 * ((T.lx - t.clientX) / dt) + .2 * T.vx; T.vy = .8 * ((T.ly - t.clientY) / dt) + .2 * T.vy; T.lt = now; T.lx = t.clientX; T.ly = t.clientY;
+  }, {passive:false});
+  var end = function(e){
+    if (!T) return;
+    if (T.pinch){ if (e.touches.length === 1 && !o.isItem(e.touches[0].target)) startPan(e.touches[0]); else if (!e.touches.length) T = null; return; }
+    if (e.touches.length) return;
+    var vx = T.vx, vy = T.vy, idle = performance.now() - T.lt; T = null;
+    if (REDUCED || idle > 80 || Math.hypot(vx, vy) < .15) return;
+    var last = performance.now(), step = function(now){ var dt = now - last; last = now; sc.scrollLeft += vx * dt; sc.scrollTop += vy * dt; var k = Math.pow(.995, dt); vx *= k; vy *= k; fl = Math.hypot(vx, vy) > .02 ? requestAnimationFrame(step) : 0; };
+    fl = requestAnimationFrame(step);
+  };
+  sc.addEventListener("touchend", end); sc.addEventListener("touchcancel", end);
+  sc.addEventListener("wheel", function(e){ if (!e.ctrlKey) return; e.preventDefault(); zoomAt(o.getZ() * Math.exp(-e.deltaY * .01), e.clientX, e.clientY); }, {passive:false});
+  return {stop:stopFling, zoom:zoomAt};
+}
 function bdOpen(fig){
   if (!fig || BD) return; figTools(null);
   var b = document.getElementById("neBody"); if (b && document.activeElement === b) b.blur();
@@ -8059,7 +8112,7 @@ function bdOpen(fig){
     + '<div class="bd-bar" id="bdBar"></div>';
   document.body.appendChild(el); document.body.classList.add("bd-open");
   history.pushState({ne:1, bd:1}, "");
-  BD.el = el; bdDraw(); bdBind();
+  BD.el = el; BD.z = 1; bdDraw(); bdBind();
   if (!REDUCED) el.animate([{opacity:0, transform:"translateY(14px)"}, {opacity:1, transform:"none"}], {duration:200, easing:"cubic-bezier(.2,.8,.2,1)"});
 }
 function bdIcon(p){ return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
@@ -8080,10 +8133,11 @@ function bdBar(){
   else bar.innerHTML = (o ? B("bd-del", ICON.trash, "Retirer", "del") + B("bd-up", BD_IC.up, "Devant") + B("bd-down", BD_IC.down, "Derrière") + (o.k === "p" ? B("bd-crop", BD_IC.crop, "Recadrer") + B("bd-cap", BD_IC.cap, o.cap && o.cap.t ? "Légende ✓" : "Légende") : B("bd-tx", BD_IC.pen, "Écrire") + B("bd-col", BD_IC.col, "Couleur"))
       : B("bd-add", BD_IC.add, "Photos") + B("bd-text", BD_IC.txt, "Texte")) + '<span class="bd-sp"></span>' + B("bd-done", bdIcon('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), "Terminé", "ok");
   var hint = document.getElementById("bdHint");
-  if (hint) hint.textContent = BD.crop ? "Tire les coins pour recadrer" : o ? (o.k === "p" ? "Glisse · coin = taille · rond = tourner" : "Glisse · coin = taille") : "Touche une photo pour la choisir";
+  if (hint) hint.textContent = BD.crop ? "Tire les coins pour recadrer" : o ? (o.k === "p" ? "Glisse · coin = taille · rond = tourner" : "Glisse · coin = taille") : "Touche une photo · pince pour zoomer";
 }
 function bdDraw(){
   if (!BD) return; var bd = document.getElementById("bdBoard"); if (!bd) return;
+  bd.style.width = BD.crop ? "" : (BD.z * 100) + "%";   /* 1.81 : zoom de la page (recadrage toujours à 100 %) */
   if (BD.crop){ bdCropDraw(); bdBar(); return; }
   bd.style.height = (bdHeight(BD.d, 300) / 10) + "cqw";
   bd.innerHTML = BD.d.it.map(function(o, i){ return bdItemHTML(o, i, true); }).join("") + (BD.d.it.length ? "" : '<p class="bd-empty">Ajoute des photos ou du texte avec les boutons du bas.</p>');
@@ -8103,8 +8157,9 @@ function bdBind(){
     if (BD.crop) return;
     P.set(e.pointerId, {x:e.clientX, y:e.clientY});
     var it = e.target.closest(".bd-it");
-    if (P.size === 2 && BD.sel >= 0){ var a = Array.from(P.values()), o = BD.d.it[BD.sel]; g = {pinch:1, d0:Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, a0:Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x), o:Object.assign({}, o)}; return; }
-    if (!it){ if (BD.sel >= 0){ BD.sel = -1; bdDraw(); } g = null; return; }
+    if (P.size >= 2){ if (P.size === 2 && BD.sel >= 0 && g && g.i === BD.sel){ var a = Array.from(P.values()), o = BD.d.it[BD.sel]; g = {pinch:1, d0:Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, a0:Math.atan2(a[1].y - a[0].y, a[1].x - a[0].x), o:Object.assign({}, o)}; } BD.tap = null; return; }   /* 1.81 : 2 doigts = taille/rotation seulement si le 1er doigt tient la photo choisie, sinon zoom de la page */
+    if (!it){ if (P.size === 1) BD.tap = {x:e.clientX, y:e.clientY}; g = null; return; }   /* 1.81 : on ne désélectionne qu'au lever du doigt, si la page n'a pas bougé */
+    BD.tap = null;
     var i = +it.dataset.i, o = BD.d.it[i];
     if (BD.sel !== i){ BD.sel = i; bd.querySelectorAll(".bd-it.sel").forEach(function(x){ x.classList.remove("sel"); }); it.classList.add("sel"); bdBar(); }
     var c = center(i);
@@ -8122,8 +8177,16 @@ function bdBind(){
     else { o.x = Math.round(Math.max(-200, Math.min(950, g.o.x + (e.clientX - g.x0) * g.u))); o.y = Math.round(Math.max(-100, g.o.y + (e.clientY - g.y0) * g.u)); }
     bdPos(g.i);
   });
-  var up = function(e){ P.delete(e.pointerId); if (P.size < 2 && g && g.pinch) g = null; if (!P.size) g = null; };
+  var up = function(e){ P.delete(e.pointerId); if (P.size < 2 && g && g.pinch) g = null; if (!P.size) g = null;
+    if (e.type === "pointerup" && BD.tap && !P.size && Math.abs(e.clientX - BD.tap.x) + Math.abs(e.clientY - BD.tap.y) < 10 && BD.sel >= 0){ BD.sel = -1; bdDraw(); } if (!P.size) BD.tap = null; };
   bd.addEventListener("pointerup", up); bd.addEventListener("pointercancel", up);
+  var sc0 = document.getElementById("bdSc");   /* toucher le fond hors de la planche (dézoomée) = désélectionner aussi */
+  sc0.addEventListener("pointerdown", function(e){ if (!bd.contains(e.target) && !BD.crop) BD.tap = {x:e.clientX, y:e.clientY}; });
+  sc0.addEventListener("pointerup", function(e){ if (bd.contains(e.target) || !BD || !BD.tap) return; if (Math.abs(e.clientX - BD.tap.x) + Math.abs(e.clientY - BD.tap.y) < 10 && BD.sel >= 0){ BD.sel = -1; bdDraw(); } BD.tap = null; });
+  zpBind(document.getElementById("bdSc"), {min:.5, max:3, content:function(){ return bd; }, getZ:function(){ return BD.z; },
+    setZ:function(z){ BD.z = z; bd.style.width = (z * 100) + "%"; },
+    isItem:function(t){ return !!(t && t.closest && t.closest(".bd-it, .bd-crop")); }, busy:function(){ return !BD || !!BD.crop || !!(g && (g.pinch || g.i != null)); },
+    moved:function(){ BD.tap = null; if (P.size > 1 && g && !g.pinch) g = null; }});
   document.getElementById("bdTxIn").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); bdTxOk(); } });
 }
 /* agrandir / réduire autour du centre (photo : largeur et hauteur ; texte : taille) */
@@ -8315,7 +8378,7 @@ window.mwFlow = function(){ return FL; };   /* lecture seule, pour les bancs */
 function flOpen(fig, pick){
   if (!fig || FL) return; figTools(null);
   var b = document.getElementById("neBody"); if (b && document.activeElement === b) b.blur();
-  FL = {fig:fig, d:flData(fig), orig:fig.getAttribute("data-b") || "", sel:null, selE:-1};
+  FL = {fig:fig, d:flData(fig), orig:fig.getAttribute("data-b") || "", sel:null, selE:-1, z:1};
   var el = document.createElement("div"); el.className = "fl-ed bd-ed"; el.id = "flEd"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Workflow");
   el.innerHTML = '<div class="bd-top"><button type="button" class="bd-ic" data-act="fl-cancel" aria-label="Annuler les changements">' + ICON.close + '</button><b>Workflow</b><span class="bd-hint" id="flHint"></span></div>'
     + '<div class="fl-cv" id="flCv"><div class="fl-area" id="flArea"></div></div><div class="fl-panel" id="flPanel" hidden></div><div class="bd-bar" id="flBar"></div>';
@@ -8325,9 +8388,10 @@ function flOpen(fig, pick){
   if (!REDUCED) el.animate([{opacity:0, transform:"translateY(14px)"}, {opacity:1, transform:"none"}], {duration:200, easing:"cubic-bezier(.2,.8,.2,1)"});
   if (pick || !FL.d.n.length) flPick(null);
 }
-function flArea(){ var bx = flBox(FL.d), cv = document.getElementById("flCv"); var W = Math.max(cv ? cv.clientWidth : 360, bx.x + bx.w + 260), H = Math.max(cv ? cv.clientHeight : 500, bx.y + bx.h + 260); return {x:0, y:0, w:W, h:H}; }
+function flArea(){ var bx = flBox(FL.d), cv = document.getElementById("flCv"), z = FL.z || 1; var W = Math.max(cv ? cv.clientWidth / z : 360, bx.x + bx.w + 260), H = Math.max(cv ? cv.clientHeight / z : 500, bx.y + bx.h + 260); return {x:0, y:0, w:Math.ceil(W), h:Math.ceil(H)}; }
 function flRender(){
   if (!FL) return; var ar = document.getElementById("flArea"); if (!ar) return;
+  ar.style.zoom = FL.z || 1;   /* 1.81 : zoom de la page */
   ar.innerHTML = flDraw(FL.d, true, flArea());
   var n = FL.sel && FL.d.n.find(function(x){ return x.i === FL.sel; }), bar = document.getElementById("flBar");
   var B = function(act, ic, t, cls){ return '<button type="button" class="bd-b' + (cls ? " " + cls : "") + '" data-act="' + act + '">' + ic + '<span>' + t + '</span></button>'; };
@@ -8335,34 +8399,44 @@ function flRender(){
   if (n) bar.innerHTML = B("fl-del", ICON.trash, "Retirer", "del") + B("fl-mod", I('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'), "Modifier") + B("fl-dup", I('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'), "Dupliquer") + B("fl-next", I('<path d="M5 12h12M13 6l6 6-6 6"/>'), "Suivant") + '<span class="bd-sp"></span>' + B("fl-done", I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), "Terminé", "ok");
   else if (FL.selE >= 0) bar.innerHTML = B("fl-edel", ICON.trash, "Retirer le lien", "del") + '<span class="bd-sp"></span>' + B("fl-done", I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), "Terminé", "ok");
   else bar.innerHTML = B("fl-add", I('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'), "Bloc") + '<span class="bd-sp"></span>' + B("fl-done", I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), "Terminé", "ok");
-  var hint = document.getElementById("flHint"); if (hint) hint.textContent = n ? "Glisse le rond de droite vers un bloc pour relier" : FL.selE >= 0 ? "Lien choisi" : FL.d.n.length ? "Touche un bloc ou un lien" : "Ajoute ton premier bloc";
+  var hint = document.getElementById("flHint"); if (hint) hint.textContent = n ? "Glisse le rond de droite vers un bloc pour relier" : FL.selE >= 0 ? "Lien choisi" : FL.d.n.length ? "Touche un bloc · pince pour zoomer" : "Ajoute ton premier bloc";
 }
 function flBind(){
   var cv = document.getElementById("flCv"), g = null;
   var nodeAt = function(x, y){ var e = document.elementFromPoint(x, y); var nd = e && e.closest && e.closest(".fl-nd"); return nd ? nd.dataset.i : null; };
+  var np = 0;
   cv.addEventListener("pointerdown", function(e){
     if (!FL || document.getElementById("flPanel").hidden === false) return;
+    if (e.pointerType === "touch" && ++np > 1){ if (g && g.node && !g.moved){ g.node.x = g.nx; g.node.y = g.ny; } g = null; FL.tap = null; return; }   /* 1.81 : 2e doigt = zoom de la page, pas de bloc déplacé */
     var port = e.target.closest(".fl-pout"), nd = e.target.closest(".fl-nd"), hit = e.target.closest(".fl-hit");
     if (port && nd){ var n = FL.d.n.find(function(x){ return x.i === nd.dataset.i; }); g = {link:1, from:n, o:+port.dataset.out}; FL.sel = n.i; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch(x){} return; }
     if (nd){ var n2 = FL.d.n.find(function(x){ return x.i === nd.dataset.i; }); g = {node:n2, x0:e.clientX, y0:e.clientY, nx:n2.x, ny:n2.y, moved:0}; if (FL.sel !== n2.i){ FL.sel = n2.i; FL.selE = -1; flRender(); } e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch(x){} return; }
     if (hit){ FL.selE = +hit.dataset.e; FL.sel = null; flRender(); return; }
-    if (FL.sel || FL.selE >= 0){ FL.sel = null; FL.selE = -1; flRender(); }
+    FL.tap = {x:e.clientX, y:e.clientY};   /* 1.81 : désélection au lever du doigt, si la page n'a pas bougé */
   });
   cv.addEventListener("pointermove", function(e){
     if (!g) return;
-    if (g.node){ var dx = e.clientX - g.x0, dy = e.clientY - g.y0; if (Math.abs(dx) + Math.abs(dy) > 4) g.moved = 1; g.node.x = Math.round(Math.max(10, g.nx + dx)); g.node.y = Math.round(Math.max(24, g.ny + dy));
+    if (g.node){ var dx = (e.clientX - g.x0) / FL.z, dy = (e.clientY - g.y0) / FL.z; if (Math.abs(dx) + Math.abs(dy) > 4) g.moved = 1; g.node.x = Math.round(Math.max(10, g.nx + dx)); g.node.y = Math.round(Math.max(24, g.ny + dy));
       var el = document.querySelector('#flArea .fl-nd[data-i="' + g.node.i + '"]'); if (el){ el.style.left = g.node.x + "px"; el.style.top = g.node.y + "px"; } var sv = document.querySelector("#flArea .fl-svg"); if (sv) sv.innerHTML = flSVG(FL.d, true); }
-    else if (g.link){ var ar = document.getElementById("flArea").getBoundingClientRect(), a = flPort(g.from, g.o, "out"), p = {x:e.clientX - ar.left, y:e.clientY - ar.top};
+    else if (g.link){ var ar = document.getElementById("flArea").getBoundingClientRect(), a = flPort(g.from, g.o, "out"), p = {x:(e.clientX - ar.left) / FL.z, y:(e.clientY - ar.top) / FL.z};
       var sv2 = document.querySelector("#flArea .fl-svg"); if (sv2) sv2.innerHTML = flSVG(FL.d, true) + '<path class="fl-ln tmp" d="' + flPath(a, p) + '" stroke="#2D7BEF"/>'; }
   });
   var up = function(e){
+    if (FL && FL.tap && e.type === "pointerup" && Math.abs(e.clientX - FL.tap.x) + Math.abs(e.clientY - FL.tap.y) < 10 && (FL.sel || FL.selE >= 0)){ FL.sel = null; FL.selE = -1; flRender(); }
+    if (FL) FL.tap = null;
     var G = g; g = null; if (!G) return;
     if (G.link){ var to = nodeAt(e.clientX, e.clientY);
       if (to && to !== G.from.i && !FL.d.e.some(function(x){ return x.f === G.from.i && x.o === G.o && x.t === to; })){ FL.d.e.push({f:G.from.i, o:G.o, t:to}); try { navigator.vibrate && navigator.vibrate(8); } catch(x){} }
       flRender(); }
     else if (G.node && G.moved) flRender();
   };
-  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", function(){ g = null; flRender(); });
+  var dec = function(e){ if (e.pointerType === "touch") np = Math.max(0, np - 1); };
+  cv.addEventListener("pointerup", function(e){ dec(e); up(e); }); cv.addEventListener("pointercancel", function(e){ dec(e); g = null; if (FL) FL.tap = null; flRender(); });
+  zpBind(cv, {min:.35, max:2, content:function(){ return document.getElementById("flArea"); }, getZ:function(){ return FL ? FL.z : 1; },
+    setZ:function(z){ FL.z = z; var ar = document.getElementById("flArea"), bx = flArea(); ar.style.zoom = z; var fi = ar.querySelector(".fl-in"), sv = ar.querySelector(".fl-svg");
+      if (fi){ fi.style.width = bx.w + "px"; fi.style.height = bx.h + "px"; } if (sv){ sv.setAttribute("width", bx.w); sv.setAttribute("height", bx.h); sv.setAttribute("viewBox", "0 0 " + bx.w + " " + bx.h); } },
+    isItem:function(t){ return !!(t && t.closest && t.closest(".fl-nd, .fl-hit, .fl-panel")); }, busy:function(){ return !FL || !!g || !document.getElementById("flPanel").hidden; },
+    moved:function(){ if (FL) FL.tap = null; }});
 }
 function flId(){ return "n" + Math.random().toString(36).slice(2, 8); }
 function flFree(x, y){ var tries = 0; while (tries++ < 12 && FL.d.n.some(function(n){ return Math.abs(n.x - x) < 100 && Math.abs(n.y - y) < 100; })) y += 120; return {x:x, y:y}; }
@@ -8390,12 +8464,12 @@ function flAdd(k){
   var d = FL.d, a = FL.pickAfter && d.n.find(function(x){ return x.i === FL.pickAfter; }), df = flDef(k), pos;
   if (a){ var used = d.e.filter(function(e){ return e.f === a.i; }).length; pos = flFree(a.x + 160, a.y + (a.k === "if" ? (used ? 80 : -60) : 0)); }
   else if (d.n.length){ var last = d.n[d.n.length - 1]; pos = flFree(last.x + 160, last.y); }
-  else { var cv = document.getElementById("flCv"); pos = {x:Math.round((cv.scrollLeft || 0) + 30), y:Math.round((cv.scrollTop || 0) + 80)}; }
+  else { var cv = document.getElementById("flCv"); pos = {x:Math.round((cv.scrollLeft || 0) / FL.z + 30), y:Math.round((cv.scrollTop || 0) / FL.z + 80)}; }
   var n = {i:flId(), k:k, x:pos.x, y:pos.y, a:df.acts[0]}; if (k === "custom"){ n.t = "Mon appli"; n.c = FL_CCOL[0]; }
   d.n.push(n);
   if (a){ var o = a.k === "if" ? (d.e.some(function(e){ return e.f === a.i && e.o === 0; }) ? 1 : 0) : 0; d.e.push({f:a.i, o:o, t:n.i}); }
   FL.sel = n.i; FL.selE = -1; document.getElementById("flPanel").hidden = true; flRender();
-  var cv2 = document.getElementById("flCv"); if (cv2 && n.x + 160 > cv2.scrollLeft + cv2.clientWidth) cv2.scrollTo({left:n.x - 60, behavior:REDUCED ? "auto" : "smooth"});
+  var cv2 = document.getElementById("flCv"); if (cv2 && (n.x + 160) * FL.z > cv2.scrollLeft + cv2.clientWidth) cv2.scrollTo({left:(n.x - 60) * FL.z, behavior:REDUCED ? "auto" : "smooth"});
   flMod();
 }
 /* modifier un bloc : action (suggestions de l'appli), nom affiché, couleur du bloc libre */
