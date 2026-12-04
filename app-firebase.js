@@ -229,48 +229,22 @@ gateBtn.addEventListener("click", async () => {
 getRedirectResult(auth).catch(() => {});
 let started = false;
 onAuthStateChanged(auth, async (user) => {
-  if (!user){ gate.hidden = false; document.body.classList.add("locked"); return; }
+  if (!user){ if (window.APP_BOOT_CLEAR) window.APP_BOOT_CLEAR(); document.documentElement.classList.remove("mw-wait"); gate.hidden = false; document.body.classList.add("locked"); return; }
   if ((user.email || "").toLowerCase() !== ALLOWED_EMAIL.toLowerCase()){
     gateMsg.textContent = "Ce compte n'a pas accès à cette appli. Connecte-toi avec " + ALLOWED_EMAIL + ".";
     await signOut(auth); return;
   }
   gate.hidden = true; document.body.classList.remove("locked");
   if (started) return; started = true;
-  window.APP_SIGNOUT = () => signOut(auth).then(() => location.reload());
-  window.startData(makeDb(user.uid), makeCal(user.email));
+  window.APP_SIGNOUT = () => { if (window.APP_BOOT_CLEAR) window.APP_BOOT_CLEAR(); return signOut(auth).then(() => location.reload()); };
+  window.startData(makeDb(user.uid), makeCal(user.email), user.uid);
 });
 
-/* ---------- écran de lancement ----------
-   MyWorld_1.19 : plus d'attente imposée. L'appli s'ouvre depuis la copie gardée dans le téléphone (sw.js) et l'écran part
-   dès que les données sont là. 1re ouverture du jour : courte animation du logo (au moins 0,5 s) ; ensuite le logo
-   rétrécit jusqu'au +. La recherche de nouvelle version se fait après, en coulisse : la nouvelle version sert
-   à l'ouverture suivante (petit message pour prévenir). */
-const splash = document.getElementById("splash"), t0 = Date.now();
-let splashOpen = !!splash;
-function hideSplash(){
-  if (!splashOpen) return; splashOpen = false;
-  const quick = splash.classList.contains("quick");
-  setTimeout(() => {
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = "#0B4F7C";
-    if (quick){
-      const lg = splash.querySelector(".sp-lg"), pl = document.querySelector("nav.tabs .nav-add");
-      const b = pl && pl.getBoundingClientRect();
-      if (lg && b && b.width > 0 && getComputedStyle(pl).visibility !== "hidden"){
-        const a = lg.getBoundingClientRect();
-        splash.style.setProperty("--qx", Math.round(b.left + b.width / 2 - (a.left + a.width / 2)) + "px");
-        splash.style.setProperty("--qy", Math.round(b.top + b.height / 2 - (a.top + a.height / 2)) + "px");
-        splash.style.setProperty("--qs", Math.max(.08, Math.min(.6, b.width * 1.15 / (a.width * .727))).toFixed(3));
-        setTimeout(() => { pl.classList.remove("mw-pop"); void pl.offsetWidth; pl.classList.add("mw-pop"); setTimeout(() => pl.classList.remove("mw-pop"), 420); }, 470);
-      } else splash.classList.remove("quick");   /* pas de + à l'écran : sortie courte classique */
-    }
-    splash.classList.add("out"); setTimeout(() => splash.remove(), splash.classList.contains("quick") ? 680 : 820);
-  }, Math.max(0, (quick ? 0 : 500) - (Date.now() - t0)));
-}
-const timeout = (ms) => new Promise((r) => setTimeout(r, ms));
-const appReady = new Promise((resolve) => {
-  window.addEventListener("carnet-ready", resolve, { once: true });
-  new MutationObserver(() => { if (!gate.hidden) resolve(); }).observe(gate, { attributes: true, attributeFilter: ["hidden"] });
-});
+/* ---------- lancement (MyWorld_1.68) ----------
+   Plus d'écran de lancement : l'accueil s'affiche tout de suite avec la copie des données gardée dans le téléphone
+   (index.html, bootLoad), puis se met à jour quand Firebase est prêt. Toute 1re ouverture (pas de copie) : rien ne
+   s'affiche tant que les données ne sont pas là, 6 s au plus. */
+setTimeout(() => document.documentElement.classList.remove("mw-wait"), 6000);
 
 /* nouvelle version (MyWorld_1.24) : cherchée à chaque démarrage ET à chaque retour dans l'appli (Android garde souvent
    l'appli en mémoire : « fermer / rouvrir » ne la relance pas). Dès qu'elle est installée, un bouton « Mettre à jour l'app »
@@ -322,6 +296,4 @@ function recheckUpdate(force){
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") recheckUpdate(false); });
 window.addEventListener("online", () => recheckUpdate(true));
-Promise.race([appReady, timeout(4000)]).then(() => requestAnimationFrame(() => requestAnimationFrame(hideSplash)));
-setTimeout(hideSplash, 8000);
 setTimeout(checkUpdate, 600);
