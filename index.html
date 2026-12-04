@@ -572,6 +572,7 @@ html.mw-guest nav.tabs,html.mw-guest .pc-bar,html.mw-guest .n-seg,html.mw-guest 
 .g-head{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}
 .g-head>div{flex:1;min-width:0}
 .g-head h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
+.g-head h1.g-t{margin:0 0 4px}
 .g-head p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.35}
 .g-head small{font-size:12px;opacity:.8}
 .g-out{flex:none;height:38px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:13px}
@@ -3193,10 +3194,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.75";
+var APP_VERSION = "MyWorld_1.76";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.76", "d": "2026-12-04", "t": "Notes partagées sur PC", "l": ["Sur ordinateur, la mini-appli « Notes partagées » ne montre plus que les notes (sans la semaine ni les blocs de l'accueil)."]},
   {"v": "1.75", "d": "2026-12-04", "t": "Notes partagées", "l": ["Menu ⋮ d'une note → « Partager la note » : invite un compte Google, vous écrivez à deux en direct.", "La personne invitée utilise la mini-appli « Notes partagées » (lien à copier dans la fenêtre de partage).", "Photos, dessins, sons et planches sont partagés aussi."]},
   {"v": "1.74", "d": "2026-12-04", "t": "Planche de photos", "l": ["Bouton photo d'une note → « Planche de photos » : choisis plusieurs photos, place-les librement.", "Déplacer, agrandir, tourner, devant / derrière, recadrer, ajouter du texte.", "Dans la note : toucher une photo = plein écran, le crayon = modifier."]},
   {"v": "1.73", "d": "2026-12-04", "t": "Affiches sur l'accueil", "l": ["Une note Films montre 2 affiches sur l'accueil au lieu du texte.", "À chaque lancement, 2 autres films à voir de la note sont tirés au hasard."]},
@@ -5065,6 +5067,7 @@ function pcHomeHTML(){
   var td = todosOpen().filter(function(x){ return todoMoment(x) === "auj"; }).sort(function(a, b){ return String(rmDate(a)).localeCompare(String(rmDate(b))); });
   var rap = td.length ? '<section class="pc-card" aria-labelledby="pcRapT"><div class="pc-h"><h2 id="pcRapT">Rappels du jour</h2><a href="#listes" class="link-btn">Tout voir</a></div><div class="lt-card">'
     + td.map(function(x){ var lt = todoLate(x); return rmRow(x, lt ? rmDate(x) : null, lt); }).join("") + '</div></section>' : "";
+  if (S.guest || window.MW_GUEST) return '<div class="pc-home"><div class="pc-main">' + viewNotes() + '</div></div>';   /* MyWorld_1.76 : « Notes partagées » sur PC = seulement les notes */
   return '<div class="pc-home"><aside class="pc-side" aria-label="Aujourd\'hui">' + weekStripHTML() + homeProgHTML() + rap + homeTilesHTML() + '</aside><div class="pc-main">' + viewNotes() + '</div></div>';
 }
 function pcMore(b){
@@ -7493,7 +7496,7 @@ function viewNotes(){
   var pr = notePrefs(), folders = noteFolders(), list = sortedNotes();
   var chips = [["__all","Tous"]].concat(folders.map(function(f){ return [f, f]; })).concat([["__none","Sans catégorie"]]).map(function(c){ return '<button type="button" class="tchip" data-act="note-folder" data-f="' + h(c[0]) + '" aria-pressed="' + (S.noteFolder === c[0]) + '">' + h(c[1]) + '</button>'; }).join("");
   var pcN = pcOn() && pcHomeView(S.view);   /* MyWorld_1.63 : sur PC la recherche est dans le ciel, et les notes sur 3 colonnes */
-  var tools = '<div class="n-tools">' + (pcN ? '<h2 class="pc-nt">Mes notes</h2>' : '<label class="n-search">' + ICON.search + '<span class="sr">Rechercher des notes</span><input id="noteSearch" type="search" placeholder="Rechercher des notes" value="' + h(S.noteQuery) + '" autocomplete="off"></label>') + '<div class="n-seg"><button type="button" data-act="note-folders" aria-label="Dossiers">' + ICON.folder + '</button><button type="button" data-act="note-prefs" aria-label="Options des notes">' + ICON.more + '</button><button type="button" class="n-seg-add" data-act="note-new" aria-label="Nouvelle note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>';
+  var tools = '<div class="n-tools">' + (pcN ? (S.guest || window.MW_GUEST ? '' : '<h2 class="pc-nt">Mes notes</h2>') : '<label class="n-search">' + ICON.search + '<span class="sr">Rechercher des notes</span><input id="noteSearch" type="search" placeholder="Rechercher des notes" value="' + h(S.noteQuery) + '" autocomplete="off"></label>') + '<div class="n-seg"><button type="button" data-act="note-folders" aria-label="Dossiers">' + ICON.folder + '</button><button type="button" data-act="note-prefs" aria-label="Options des notes">' + ICON.more + '</button><button type="button" class="n-seg-add" data-act="note-new" aria-label="Nouvelle note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>';
   var fsz = '--nfs:' + ({petite:13, moyenne:14, grande:16})[pr.size] + 'px';
   var cols = pr.layout === "liste" ? '<div class="n-col">' + list.map(noteCard).join("") + '</div>' : (pcOn() ? [0, 1, 2] : [0, 1]).map(function(c, j, A){ return '<div class="n-col">' + list.filter(function(x, i){ return i % A.length === c; }).map(noteCard).join("") + '</div>'; }).join("");
   var body = list.length ? '<div class="n-grid' + (pr.layout === "liste" ? " liste" : "") + '" style="' + fsz + '">' + cols + '</div>'
@@ -7502,7 +7505,7 @@ function viewNotes(){
   var selBar = '<div class="nsel-bar" role="toolbar" aria-label="Actions sur la sélection"><button type="button" class="nsel-del" data-act="nsel-del">' + ICON.trash + '<span>Supprimer</span></button><button type="button" data-act="nsel-pin">' + ICON.pin + '<span id="nselPinL">' + nselPinLabel() + '</span></button><button type="button" class="nsel-main" data-act="nsel-move">' + ICON.folder + '<span>Déplacer</span></button></div>';
   if (S.guest || window.MW_GUEST){   /* MyWorld_1.75 : mini-appli « Notes partagées » */
     var nn = liveNotes().length;
-    var gh = '<div class="g-head"><div><p>'  + (S.notesLoaded ? (nn ? nn + " note" + (nn > 1 ? "s" : "") + " avec toi" : "Aucune note partagée avec toi pour l'instant.") : "Chargement…") + (S.email ? '<br><small>' + h(S.email) + '</small>' : "") + '</p></div><button type="button" class="g-out" data-act="g-out">Se déconnecter</button></div>';
+    var gh = '<div class="g-head"><div>' + (pcOn() ? '<h1 class="g-t">Notes partagées</h1>' : '') + '<p>'  + (S.notesLoaded ? (nn ? nn + " note" + (nn > 1 ? "s" : "") + " avec toi" : "Aucune note partagée avec toi pour l'instant.") : "Chargement…") + (S.email ? '<br><small>' + h(S.email) + '</small>' : "") + '</p></div><button type="button" class="g-out" data-act="g-out">Se déconnecter</button></div>';
     if (S.shErr) gh += '<div class="card soft-empty" style="margin-top:12px">Les notes partagées ne sont pas accessibles pour l\'instant (règles de la base ?).</div>';
     return '<section class="section gut" style="margin-top:18px" aria-label="Notes partagées">' + gh + tools + (list.length ? body : "") + '</section>';
   }
