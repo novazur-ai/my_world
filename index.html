@@ -520,15 +520,18 @@ body.ne-open{overflow:hidden}
 .ne-body.empty::before{content:attr(data-ph);position:absolute;opacity:.4;pointer-events:none}
 /* MyWorld_1.69 : blocs repliés (div.fld, data-t = titre, data-o = 1 ouvert / 0 fermé) et titres repliables (data-f = 1 replié) */
 .ne-body .fld{position:relative;margin:10px 0;padding:0 14px 10px;border:1.5px solid rgba(47,116,64,.26);background:rgba(47,116,64,.05);border-radius:14px;font-size:.94em;line-height:1.5}
-.ne-body .fld::before{content:attr(data-t);display:block;height:44px;line-height:44px;margin:0 -14px;padding:0 40px 0 40px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-user-select:none;user-select:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F7440' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 10'/%3E%3C/svg%3E") 12px 50%/19px no-repeat}
+.ne-body .fld::before{content:attr(data-t);display:block;height:44px;line-height:44px;margin:0 -14px;padding:0 84px 0 40px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-user-select:none;user-select:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F7440' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 10'/%3E%3C/svg%3E") 12px 50%/19px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F7440' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2.5'/%3E%3Cpath d='M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9'/%3E%3C/svg%3E") right 44px center/19px no-repeat}
 .ne-body .fld::after{content:"";position:absolute;right:10px;top:11px;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888890' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/20px no-repeat;transform:rotate(180deg);transition:transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .ne-body .fld[data-o="0"]{padding-bottom:0;cursor:pointer}
+.ne-body .fld.cp-done{border-color:#1E9E5A;background-color:rgba(30,158,90,.1)}
+.ne-body .fld.cp-done::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F7440' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 10'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E9E5A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.note-editor.dark .ne-body .fld.cp-done::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FD39A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 10'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FD39A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 .ne-body .fld[data-o="0"]::after{transform:none}
 .ne-body .fld[data-o="0"]>*{display:none!important}
 .ne-body .fld[data-o="1"]>*{animation:fldIn .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes fldIn{from{opacity:0;transform:translateY(-5px)}}
 .note-editor.dark .ne-body .fld{border-color:rgba(95,211,154,.26);background:rgba(95,211,154,.06)}
-.note-editor.dark .ne-body .fld::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FD39A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 10'/%3E%3C/svg%3E")}
+.note-editor.dark .ne-body .fld::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FD39A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 10'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FD39A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2.5'/%3E%3Cpath d='M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9'/%3E%3C/svg%3E")}
 .ne-body>h1,.ne-body>h2,.ne-body>h3{position:relative}
 .ne-body>[data-hc]::before{content:"";position:absolute;left:-20px;top:50%;width:19px;height:30px;margin-top:-15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888890' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat;opacity:.45;transition:transform .2s,opacity .2s;cursor:pointer}
 .ne-body>[data-hc][data-f="1"]::before{transform:rotate(-90deg);opacity:.9}
@@ -3094,10 +3097,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.69";
+var APP_VERSION = "MyWorld_1.70";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.70", "d": "2026-12-04", "t": "Copier un bloc replié", "l": ["Bouton copier dans l'en-tête des blocs à coche verte : le texte du bloc est copié, même fermé.", "Aussi dans l'appui long : « Copier le texte »."]},
   {"v": "1.69", "d": "2026-12-04", "t": "Notes mieux rangées", "l": ["Nouvel outil « Replier » : sélectionne un texte terminé, il devient une seule ligne qu'un toucher rouvre.", "Les titres se replient avec la flèche à leur gauche ; le bouton « Plan » en haut liste les parties de la note.", "Menu ⋮ : Tout replier / Tout déplier. Les titres sont enfin bien lisibles sur fond noir."]},
   {"v": "1.68", "d": "2026-12-04", "t": "Lancement instantané", "l": ["Plus d'écran au logo : l'accueil s'affiche tout de suite avec tes dernières données, puis se met à jour tout seul.", "Ce que tu fais pendant la première seconde (cocher, ajouter) est enregistré dès que la connexion est prête.", "Réglages › Mise à jour : temps de tes derniers lancements."]},
   {"v": "1.67", "d": "2026-12-02", "t": "Accueil allégé", "l": ["Le bouton animé du jeu n'est plus sur l'accueil : l'appli travaille encore moins.", "Le jeu s'ouvre toujours depuis sa fleur dans les applis, ou en disant « ouvre le jeu »."]},
@@ -8216,6 +8220,9 @@ function nfFldToggle(f, open){
   f.setAttribute("data-o", o ? "1" : "0"); nfHydrate(b); nfSaveFold();
 }
 function nfOnHead(f, e){ return f.getAttribute("data-o") !== "1" || e.clientY - f.getBoundingClientRect().top < 44; }
+/* MyWorld_1.70 : bouton copier de l'en-tête (entre le titre et la flèche) : copie le texte du bloc, ouvert ou fermé */
+function nfOnCopy(f, e){ var r = f.getBoundingClientRect(); return e.clientY - r.top < 44 && r.right - e.clientX >= 34 && r.right - e.clientX < 78; }
+function nfCopy(f){ var tx = noteText(f); if (!tx){ toast("Le bloc est vide."); return; } neCopyText(tx, f, "Texte du bloc copié"); }
 function nfOnChev(hd, e){ return hd.hasAttribute("data-hc") && e.clientX < hd.getBoundingClientRect().left + 2; }
 function nfBind(b){
   nfHydrate(b);
@@ -8229,7 +8236,7 @@ function nfBind(b){
     var x = hit(e); if (!x) return;
     if (NE && NE.nfLongAt && Date.now() - NE.nfLongAt < 900){ e.preventDefault(); return; }
     e.preventDefault();
-    if (x.f) nfFldToggle(x.f); else nfHeadToggle(x.h);
+    if (x.f && nfOnCopy(x.f, e)) nfCopy(x.f); else if (x.f) nfFldToggle(x.f); else nfHeadToggle(x.h);
   });
   /* appui long sur l'en-tête d'un bloc : Renommer · Défaire le bloc · Supprimer */
   var lp = null, end = function(){ if (lp){ clearTimeout(lp.t); lp = null; } };
@@ -8312,7 +8319,7 @@ function nfMenu(f, x, y){
   var OPEN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
   var bg = document.createElement("div"); bg.className = "ne-mbg"; bg.id = "neMnBg"; bg.setAttribute("data-act", "ne-menu-close");
   var m = document.createElement("div"); m.className = "ne-mn ne-cpm"; m.id = "neMn"; m.setAttribute("role", "menu"); m.setAttribute("aria-label", "Bloc replié");
-  m.innerHTML = '<button type="button" role="menuitem" data-act="nf-ren">' + PEN + 'Renommer</button><button type="button" role="menuitem" data-act="nf-off">' + OPEN + 'Défaire le bloc</button><hr><button type="button" role="menuitem" class="del" data-act="nf-del">' + ICON.trash + 'Supprimer</button>';
+  m.innerHTML = '<button type="button" role="menuitem" data-act="nf-copy">' + ICON.copy + 'Copier le texte</button><button type="button" role="menuitem" data-act="nf-ren">' + PEN + 'Renommer</button><button type="button" role="menuitem" data-act="nf-off">' + OPEN + 'Défaire le bloc</button><hr><button type="button" role="menuitem" class="del" data-act="nf-del">' + ICON.trash + 'Supprimer</button>';
   ed.appendChild(bg); ed.appendChild(m);
   var w = m.offsetWidth || 220, hh = m.offsetHeight || 150, left = Math.min(Math.max(8, x - er.left - w / 2), er.width - w - 8), top = y - er.top + 14;
   if (top + hh > er.height - 12) top = Math.max(8, y - er.top - hh - 14);
@@ -8743,6 +8750,7 @@ function noteAction(act, b){
     case "nf-go": nfGo(+b.dataset.i); return true;
     case "nf-all": neMenuClose(true); nfAll(b.dataset.v === "1"); return true;
     case "nf-ren": nfRen(); return true;
+    case "nf-copy": var fc = NE.nfEl; neMenuClose(true); if (fc && fc.isConnected) nfCopy(fc); return true;
     case "nf-ren-ok": nfRenOk(); return true;
     case "nf-off": nfOff(); return true;
     case "nf-del": nfDel(); return true;
