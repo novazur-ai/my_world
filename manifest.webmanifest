@@ -43,6 +43,24 @@
   },
   "shortcuts": [
     {
+      "name": "Nouvelle note",
+      "short_name": "Nouvelle note",
+      "description": "Écrire une nouvelle note",
+      "url": "./?sc=note",
+      "icons": [
+        {
+          "src": "icons/sc-note-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/sc-note-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Mes cartes de fidélité",
       "short_name": "Mes cartes",
       "description": "Afficher tes cartes de fidélité",
@@ -55,6 +73,24 @@
         },
         {
           "src": "icons/sc-cartes-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Parler à My World",
+      "short_name": "Parler",
+      "description": "Ouvrir My World micro en écoute",
+      "url": "./?sc=voix",
+      "icons": [
+        {
+          "src": "icons/sc-voix-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/sc-voix-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

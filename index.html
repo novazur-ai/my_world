@@ -22,7 +22,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="My World">
-<link rel="manifest" href="manifest.webmanifest?v=36">
+<link rel="manifest" href="manifest.webmanifest?v=37">
 <link rel="icon" href="icons/icon-192-v6.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-180-v6.png">
 <style>
@@ -3259,10 +3259,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.81";
+var APP_VERSION = "MyWorld_1.82";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.82", "d": "2026-12-05", "t": "Raccourcis de l'icône", "l": ["Appui long sur l'icône My World : Nouvelle note, Mes cartes et Parler à My World (l'appli s'ouvre micro en écoute).", "Les raccourcis peuvent mettre un jour à apparaître (ou demander de réinstaller l'appli)."]},
   {"v": "1.81", "d": "2026-12-04", "t": "Zoom dans les planches et les workflows", "l": ["Planche de photos et workflow : pince avec deux doigts pour zoomer ou dézoomer toute la page ; un doigt sur le fond la déplace.", "Sur une photo choisie, les deux doigts règlent toujours sa taille et sa rotation."]},
   {"v": "1.80", "d": "2026-12-04", "t": "Correctif : photos de planche par-dessus les menus", "l": ["Les photos d'une planche (et les boutons des photos) ne passent plus au-dessus du panneau des fonds et des autres panneaux de la note."]},
   {"v": "1.79", "d": "2026-12-04", "t": "« Ce jour-là » en haut des News", "l": ["L'événement « Ce jour-là » s'affiche maintenant en haut de la page des News, en bandeau compact : l'année à gauche, l'événement à droite.", "Un toucher l'ouvre toujours en grand."]},
@@ -11579,7 +11580,8 @@ document.addEventListener("wheel", function(e){
     rec = new SR(); rec.lang = "fr-FR"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
     base = input.value ? input.value.replace(/\s+$/,"") + " " : "";
     rec.onresult = function(ev){ var txt = ""; for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript; input.value = base + txt.trim(); if (txt.trim()) bubSet(cap(txt.trim())); };
-    rec.onerror = function(ev){ var c = ev && ev.error; if (c === "not-allowed" || c === "service-not-allowed") toast("Autorise le micro pour cette appli dans les réglages de Chrome."); else if (c === "no-speech") toast("Je n'ai rien entendu. Réessaie."); else if (c !== "aborted") toast("La dictée n'a pas fonctionné. Réessaie."); stop(); };
+    rec.onerror = function(ev){ var c = ev && ev.error; if ((c === "not-allowed" || c === "service-not-allowed") && Date.now() - (S.scVoiceAt || 0) < 4000){ S.scVoiceAt = 0; toast("Touche le + pour parler."); if (nav && nav.animate && !REDUCED) nav.animate([{transform:"scale(1)"}, {transform:"scale(1.18)"}, {transform:"scale(1)"}], {duration:420, iterations:2}); }
+      else if (c === "not-allowed" || c === "service-not-allowed") toast("Autorise le micro pour cette appli dans les réglages de Chrome."); else if (c === "no-speech") toast("Je n'ai rien entendu. Réessaie."); else if (c !== "aborted") toast("La dictée n'a pas fonctionné. Réessaie."); stop(); };
     rec.onend = function(){ var had = rec !== null, wasPlus = plus; stop(); if (had && wasPlus && !input.value.trim()) toast("Je n'ai rien entendu. Réessaie."); if (had && auto && input.value.trim()){ auto = false; S.capVoice = Date.now(); var f = document.getElementById("captureForm"); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", {cancelable:true})); return; } if (had && input.value.trim()){ input.focus(); hint.innerHTML = "<strong>Vérifie, puis touche +</strong>"; setTimeout(function(){ if (hint.textContent === "Vérifie, puis touche +") hint.textContent = ""; }, 5000); } };
     try { rec.start(); btn.classList.add("on"); btn.setAttribute("aria-pressed","true"); btn.setAttribute("aria-label","Arrêter la dictée"); hint.textContent = "Je t'écoute…";
       if (plus){ S.micOn = true; document.body.classList.add("mic-on"); bubSet("Je t'écoute…", true); if (nav) nav.setAttribute("aria-label", "Arrêter l'écoute"); try { navigator.vibrate && navigator.vibrate(12); } catch(e){} }
@@ -11702,6 +11704,22 @@ document.addEventListener("visibilitychange", function(){ if (!document.hidden &
 
 var readyParts = {items:0, notes:0, settings:0}, readySent = false;
 function markReady(k){ readyParts[k] = 1; if (!readySent && readyParts.items && readyParts.notes && readyParts.settings){ readySent = true; S.boot = null; lchSave(); if (S.bootPurge){ S.bootPurge = false; S.purged = false; } if (RQ) render(); bootShow(); window.dispatchEvent(new Event("carnet-ready")); bootSaveSoon(); } }
+/* MyWorld_1.82 : raccourcis de l'icône (appui long sur My World) : ?sc=note = nouvelle note, ?sc=voix = micro du + en écoute */
+(function(){
+  try {
+    var q = new URLSearchParams(location.search), k = q.get("sc"); if (!k) return;
+    history.replaceState(null, "", location.pathname + (k === "note" || k === "voix" ? "#accueil" : location.hash));
+    S.scGo = k; setTimeout(scRun, 60);   /* juste après le 1er affichage (ce code passe après route()) */
+  } catch(e){}
+})();
+function scRun(){
+  var k = S.scGo; S.scGo = null; if (!k) return;
+  if (k === "note"){ openNote(null, null, document.querySelector(".nav-add")); return; }
+  if (k === "voix"){
+    S.scVoiceAt = Date.now();
+    if (!(S.dictate && S.dictate(true, true))){ addOpen("text"); return; }
+  }
+}
 /* Partage depuis une autre appli (ex. Notes Xiaomi → Partager → My World) : la note arrive dans tes notes */
 (function(){
   try {
