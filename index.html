@@ -567,6 +567,81 @@ body.ne-open{overflow:hidden}
 /* MyWorld_1.22 : 3 tailles d'aperçu (G = toute la largeur, comme avant) */
 .ne-body figure[data-size="m"]{width:66%}
 .ne-body figure[data-size="p"]{width:40%;min-width:128px}
+/* MyWorld_1.86 : accueil Bento */
+.bt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:84px;gap:10px;grid-auto-flow:row dense}
+body.pc .bt{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bt-t{position:relative;min-width:0;border-radius:22px;background:var(--card,#fff);color:var(--text);box-shadow:0 6px 16px rgba(30,30,45,.06)}
+.bt-t.s-l{grid-column:span 2}.bt-t.s-g{grid-column:span 2;grid-row:span 2}.bt-t.s-b{grid-column:span 4;grid-row:span 2}
+body.pc .bt-t.s-b{grid-column:span 2}
+.bt-b{display:flex;flex-direction:column;width:100%;height:100%;padding:12px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;border-radius:inherit;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bt-b:active{transform:scale(.98)}
+.bt-b svg{flex:none}
+.bt-lab{font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.75;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.bt-end{margin-top:auto;display:flex;flex-direction:column;min-width:0}
+.bt-end small,.bt-row small{font-size:12px;font-weight:800;opacity:.78;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-mid{flex:1;display:grid;place-items:center}
+.bt-row{display:flex;align-items:center;gap:12px;height:100%;min-width:0}.bt-row>span:last-child{min-width:0;display:flex;flex-direction:column}
+.bt-v{font-size:21px;font-weight:900;line-height:1.05;display:flex;align-items:center;gap:6px;white-space:nowrap}.bt-v.sm{font-size:17px}
+.bt-xl{font-size:34px;font-weight:900;line-height:1}
+.bt-t2{font-size:16px;font-weight:900;line-height:1.2;margin-top:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.bt-t2.one{-webkit-line-clamp:1;margin-top:2px}
+.bt-t3{font-size:13px;font-weight:800;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bt-nm{font-size:14px;font-weight:900;flex:1}
+.bt-dot{width:8px;height:8px;border-radius:50%;background:#E5533D;display:inline-block;flex:none}
+.bt-bang{width:24px;height:24px;border-radius:50%;background:#D9822B;color:#fff;display:grid;place-items:center;font-size:14px}
+.bt-chip{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.bt-ring{border-radius:50%;display:grid;place-items:center;flex:none}.bt-ring b{border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;font-weight:900;color:var(--text)}
+.bt-list{margin-top:8px;display:flex;flex-direction:column;gap:4px;min-width:0;overflow:hidden}
+.bt-list i{font-style:normal;font-size:13px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-list i.mut{opacity:.65}.bt-list i.late{color:#B23A2B}
+.bt-news i{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--ink-soft,#3B4452)}
+.bt-pst{flex:1;min-height:0;display:flex;gap:8px;margin-top:8px;justify-content:center}
+.bt-pst .fw-pst{position:relative;display:block;height:100%;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:#2A2629;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.bt-pst .fw-pst img{width:100%;height:100%;object-fit:cover;display:block}
+.bt-pst.sm{margin-top:4px}
+.bt-mds{margin-top:auto;display:flex;justify-content:space-between}.bt-md{display:flex;flex-direction:column;align-items:center;gap:1px}.bt-md i{font-style:normal;font-size:10px;font-weight:800;opacity:.6}
+.bt-yr{font-size:22px;font-weight:900;color:#5C4210;padding-right:12px;border-right:1.5px solid #EFE3C8}
+.bt-navy{background:#0B4F7C;color:#fff}.bt-teal{background:#D3EFEA;color:#1E6B60}.bt-coral{background:#FDE2D6;color:#A8402F}.bt-blue{background:#E4EEFA;color:#2C679C}
+.bt-sun{background:#FFF4DD;color:#7A560F}.bt-pink{background:#F8D9E4;color:#8A2E55}.bt-dark{background:#17171C;color:#fff}.bt-warn{background:#FCE8D2;color:#8A4A12}
+.bt-game{background:linear-gradient(135deg,#123B5C,#244A66);color:#fff}.bt-cream{background:#FBF7EE;color:#3B3426}
+.bt-hn{height:100%;display:flex;flex-direction:column;padding:10px 0 8px;overflow:hidden}
+.bt-hn .section-head{padding:0 14px;margin:0 0 6px}.bt-hn .section-head h2{font-size:16px}
+.bt-hn .hn-wrap{flex:1;min-height:0}.bt-hn .hn-row{padding:0 14px 4px;height:100%;align-items:stretch}
+.bt-foot0{display:flex;justify-content:center;margin-top:14px}
+.bt-mod{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card,#fff);color:var(--ink-soft,#3B4452);font:inherit;font-size:13.5px;font-weight:900}
+/* mode modification */
+.bt.edit .bt-t{animation:btWig .32s ease-in-out infinite alternate;touch-action:pan-y}
+.bt.edit .bt-t:nth-child(2n){animation-delay:-.16s}
+@keyframes btWig{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+@media (prefers-reduced-motion: reduce){.bt.edit .bt-t{animation:none}}
+.bt.edit .bt-t.sel{outline:3px solid #2D7BEF;outline-offset:3px;animation:none}
+.bt-sh{position:absolute;inset:0;z-index:2;border:0;background:transparent;border-radius:inherit;cursor:grab}
+.bt-x{position:absolute;top:-7px;left:-7px;z-index:3;width:26px;height:26px;border-radius:50%;border:2px solid var(--page,#F2F6F9);background:#3B4452;color:#fff;display:grid;place-items:center;padding:0}
+.bt-t.bt-ph{opacity:.25;animation:none;outline:2px dashed #2D7BEF;outline-offset:2px}
+.bt-ghost{position:fixed;z-index:120;pointer-events:none;margin:0;box-shadow:0 18px 36px rgba(20,34,63,.3);transition:none;animation:none!important}
+.bt-topbar{position:fixed;left:0;right:0;top:0;z-index:110;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#1E3A64,#335884);color:#fff;border-radius:0 0 24px 24px;box-shadow:0 8px 24px rgba(20,34,63,.25);transition:background .2s}
+.bt-topbar.hot{background:#C2412D}
+.bt-tb-t{flex:1;min-width:0;display:flex;flex-direction:column}.bt-tb-t b{font-size:18px;font-weight:900}.bt-tb-t span{font-size:12.5px;font-weight:800;opacity:.88}
+.bt-done{height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:#0B4F7C;font:inherit;font-size:14px;font-weight:900}
+.bt-footbar{position:fixed;left:0;right:0;bottom:0;z-index:110;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;background:var(--page,#F2F6F9);box-shadow:0 -8px 20px rgba(20,34,63,.08)}
+.bt-fb{flex:1;height:50px;border-radius:16px;border:0;background:#E2E7EE;color:#3B4452;font:inherit;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:6px}
+.bt-fb.main{background:#0B4F7C;color:#fff}.bt-fb.del{flex:0 0 auto;padding:0 16px;background:#FBE3DF;color:#B23A2B}
+.bt-szs{flex:1;display:flex;gap:4px;padding:4px;border-radius:16px;background:#1C2430}
+.bt-sz{flex:1;height:42px;border-radius:12px;border:0;background:transparent;color:#C9D1DC;font:inherit;font-size:13px;font-weight:900}.bt-sz.on{background:#2D7BEF;color:#fff}
+body.bt-editing nav.tabs,body.bt-editing #navFade,body.bt-editing .pc-bar{visibility:hidden}
+body.bt-editing #app{padding-bottom:90px}
+body.pc.bt-editing .bt-topbar{left:50%;right:auto;width:min(760px,96vw);transform:translateX(-50%)}
+body.pc.bt-editing .bt-footbar{left:50%;right:auto;width:min(760px,96vw);transform:translateX(-50%);border-radius:20px 20px 0 0}
+.bt-q{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:14px;background:#F2F4F7;color:#5E6673}
+.bt-q input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;font-weight:700;outline:none;color:var(--text)}
+.bt-ah{margin:14px 2px 8px;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#5E6673}
+.bt-ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bt-ai{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 10px;border-radius:16px;border:0;background:#F5F7FA;color:var(--text);font:inherit;text-align:left}
+.bt-ai .bt-chip{background:#E6EEF6;color:#0B4F7C}
+.bt-ai-t{min-width:0;display:flex;flex-direction:column}.bt-ai-t b{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bt-ai-t small{font-size:11px;font-weight:800;color:#5E6673}
+.bt-ai.here{background:#EEF6EF}.bt-ai.here small{color:#2F7440}.bt-ai.soon{opacity:.55}.bt-ai.soon small{color:#8E6312}
+.bt-ai[hidden],.bt-acat[hidden]{display:none}
+.bt-ahint{margin:14px 2px 0;font-size:12px;font-weight:800;color:#5E6673}
 /* MyWorld_1.78 : workflows */
 .ne-body figure[data-kind="flow"]{overflow:visible;border-radius:12px}
 .fl-v{position:relative;border-radius:12px;background:rgba(127,127,140,.1);padding:6px 0;cursor:pointer}
@@ -3263,10 +3338,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.85";
+var APP_VERSION = "MyWorld_1.86";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.86", "d": "2026-12-05", "t": "Nouvel accueil en blocs", "l": ["L'accueil devient une grille de blocs de tailles différentes (Prochain, Nuit, Courses, Rappels, Notes, Films, News, Vidéos, Météo…), sous la semaine.", "« Modifier l'accueil » (ou appui long sur un bloc) : glisse les blocs pour les ranger, dans la barre du haut pour les retirer, touche-en un pour sa taille, et « Ajouter un bloc »."]},
   {"v": "1.85", "d": "2026-12-05", "t": "Affiches des films dans la page Notes", "l": ["Page Notes du téléphone : la carte d'une note Films montre 2 affiches au lieu de la liste des titres."]},
   {"v": "1.84", "d": "2026-12-05", "t": "Affiches des films sur PC", "l": ["Sur ordinateur, la carte d'une note Films montre 3 affiches au lieu de la liste des titres, comme sur l'accueil du téléphone."]},
   {"v": "1.83", "d": "2026-12-05", "t": "Notes partagées : l'invité peut créer des notes", "l": ["Dans « Notes partagées », la personne invitée peut créer ses propres notes avec le + : elles sont partagées automatiquement avec toi.", "Elle peut supprimer seulement les notes qu'elle a créées ; toi, tu gardes la main sur toutes."]},
@@ -4288,7 +4364,7 @@ function hnFilmPair(n, k){
   var mix = function(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   return mix(voir).concat(mix(vus)).slice(0, k || 2);
 }
-function homeNotesHTML(){
+function homeNotesHTML(tile){
   /* MyWorld_1.40 : d'abord toutes les épinglées (petites tuiles, 2 par colonne), puis les 5 dernières modifiées, la plus récente à gauche */
   var A = liveNotes().filter(function(n){ return (n.title || n.text || n.thumb); }).sort(function(a, b){ return String(b.updatedAt || b.createdAt || "").localeCompare(String(a.updatedAt || a.createdAt || "")); });
   var P = A.filter(function(n){ return n.pinned; }), L = A.filter(function(n){ return !n.pinned; }).slice(0, 5);
@@ -4297,13 +4373,13 @@ function homeNotesHTML(){
   var pinCols = ""; for (var pi = 0; pi < P.length; pi += 2) pinCols += '<div class="hn-pcol">' + pinT(P[pi]) + (P[pi + 1] ? pinT(P[pi + 1]) : '') + '</div>';
   var PLUS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   /* 1.23 : tirer le carrousel vers la droite → « + Lâche pour créer » → nouvelle note. Bouton caché pour clavier et lecteur d'écran. */
-  return '<section class="section gut hn" aria-labelledby="hnT"><div class="section-head"><h2 id="hnT">Notes</h2><button type="button" class="sr" data-act="note-new">Nouvelle note</button>' + (A.length ? '<button type="button" class="link-btn" data-act="home-go" data-k="notes">Tout voir</button>' : '') + '</div><div class="hn-wrap" id="hnWrap"><div class="hn-pull" aria-hidden="true"><span class="hn-pdot">' + PLUS + '</span><i>Tire pour<br>créer</i></div><div class="hn-row" id="hnRow">'
+  return (tile ? '<div class="hn bt-hn" aria-labelledby="hnT"><div class="section-head">' : '<section class="section gut hn" aria-labelledby="hnT"><div class="section-head">') + '<h2 id="hnT">Notes</h2><button type="button" class="sr" data-act="note-new">Nouvelle note</button>' + (A.length ? '<button type="button" class="link-btn" data-act="home-go" data-k="notes">Tout voir</button>' : '') + '</div><div class="hn-wrap" id="hnWrap"><div class="hn-pull" aria-hidden="true"><span class="hn-pdot">' + PLUS + '</span><i>Tire pour<br>créer</i></div><div class="hn-row" id="hnRow">'
     + (A.length ? pinCols + L.map(function(n){ var bg = noteBg(n.bg), pv = (n.text || "").split("\n").filter(function(l){ return l.trim(); }).slice(0, 3).join("\n");
         var fp = hnFilmPair(n);   /* MyWorld_1.73 : note Films = 2 affiches au lieu du texte */
         if (fp) return '<button type="button" class="hn-card hn-films bg-' + bg.id + (bg.dark ? ' dark' : '') + '" data-act="note-open" data-id="' + h(n._id) + '" style="' + noteBgStyle(bg.id) + '" aria-label="' + h((n.title || "Films") + " : " + fp.map(function(f){ return f.t; }).join(", ")) + '">' + (n.title ? '<b>' + h(n.title) + '</b>' : '') + '<div class="hn-pst">' + fp.map(function(f){ return fwPoster(f, "w154"); }).join("") + '</div></button>';
         return '<button type="button" class="hn-card bg-' + bg.id + (bg.dark ? ' dark' : '') + '" data-act="note-open" data-id="' + h(n._id) + '" style="' + noteBgStyle(bg.id) + '">' + (n.title ? '<b>' + h(n.title) + '</b>' : '') + (pv ? '<span>' + h(pv) + '</span>' : '') + '</button>'; }).join("")
       : '<button type="button" class="hn-empty" data-act="note-new">' + PLUS + 'Nouvelle note</button>')
-    + '</div></div></section>';
+    + '</div></div>' + (tile ? '</div>' : '</section>');
 }
 /* geste « tirer pour créer » : seulement quand le carrousel est tout à gauche, au doigt, vers la droite */
 var HN_ARM = 72;
@@ -4446,7 +4522,7 @@ function programmeHTML(){
 }
 function viewAccueil(){
   /* MyWorld_1.67 : bouton du jeu retiré de l'accueil (demande de Théo, performance et batterie) ; le jeu reste dans le lanceur (fleur) et au + (« ouvre le jeu »). homeGameHTML() est gardée pour la conversation du jeu. */
-  return weekStripHTML() + homeProgHTML() + homeMoodHTML() + homeTilesHTML() + homeNotesHTML();
+  return weekStripHTML() + (S.btEdit ? "" : homeProgHTML() + homeMoodHTML()) + btHTML();   /* MyWorld_1.86 : grille Bento (les notes sont un bloc) */
 }
 /* ---------- Fiche d'un rendez-vous ---------- */
 function remText(rem, time){
@@ -5147,7 +5223,7 @@ function pcHomeHTML(){
   var rap = td.length ? '<section class="pc-card" aria-labelledby="pcRapT"><div class="pc-h"><h2 id="pcRapT">Rappels du jour</h2><a href="#listes" class="link-btn">Tout voir</a></div><div class="lt-card">'
     + td.map(function(x){ var lt = todoLate(x); return rmRow(x, lt ? rmDate(x) : null, lt); }).join("") + '</div></section>' : "";
   if (S.guest || window.MW_GUEST) return '<div class="pc-home"><div class="pc-main">' + viewNotes() + '</div></div>';   /* MyWorld_1.76 : « Notes partagées » sur PC = seulement les notes */
-  return '<div class="pc-home"><aside class="pc-side" aria-label="Aujourd\'hui">' + weekStripHTML() + homeProgHTML() + rap + homeTilesHTML() + '</aside><div class="pc-main">' + viewNotes() + '</div></div>';
+  return '<div class="pc-home"><aside class="pc-side" aria-label="Aujourd\'hui">' + weekStripHTML() + (S.btEdit ? "" : homeProgHTML() + rap) + btHTML() + '</aside><div class="pc-main">' + viewNotes() + '</div></div>';
 }
 function pcMore(b){
   var m = document.getElementById("pcMenu"); if (!m) return;
@@ -5241,6 +5317,8 @@ function render(){
   if (NE) pcEdTop();
   if (v === "accueil") hgWatch();
   if (window.SKY_REMEASURE) SKY_REMEASURE();
+  if (S.btEdit && !(v === "accueil" || pcH)){ S.btEdit = false; S.btSel = null; S.btDraft = null; }
+  btChrome();   /* MyWorld_1.86 */
   gameSync();
 }
 /* ===== MyWorld_1.1 : jeu « La Veille de Forpharos » (nom donné en 1.5) =====
@@ -9918,6 +9996,7 @@ document.addEventListener("click", function(e){
   if (act === "note-import"){ noteImportSheet(); return; }
   if (act.indexOf("co-") === 0 && coAct(act, b)) return;
   if (act === "home-game"){ location.hash = "jeu"; return; }
+  if (/^bt-/.test(act) && btAction(act, b)) return;   /* MyWorld_1.86 : accueil Bento */
   if (act === "home-go"){ var hk = b.dataset.k;
     if (hk === "courses" || hk === "notes" || hk === "sommeil" || hk === "bienetre"){ location.hash = hk; return; }
     if (hk === "todo"){ S.listTab = "todo"; S.todoMom = "auj"; location.hash = "listes"; return; }
@@ -11126,6 +11205,260 @@ function beAct(act, b){
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return; var nb = document.querySelector('[data-act="be-month"][data-n="' + (dx > 0 ? -1 : 1) + '"]'); if (nb && !nb.disabled) nb.click(); }, { passive: true });
 })();
 
+/* ===== MyWorld_1.86 : accueil en grille « Bento » (canevas « Nouveau tableau de bord : 10 pistes », piste 1, maquette
+   « Bento détaillé » validée par Théo le 5/12) =====
+   La semaine reste en haut, puis le « du moment » (carte de service + programme du jour, humeur), puis la grille.
+   Grille de 4 colonnes (2 sur PC), rangées de 84 px ; tailles : p = Petit 1×1, l = Large 2×1, g = Grand 2×2, b = Bandeau 4×2.
+   Disposition gardée dans settings.homeBento = [{k, s}] ; « Modifier l'accueil » (bouton sous la grille ou appui long sur
+   un bloc) : glisser-déposer pour ranger, glisser un bloc dans la barre du haut = le retirer, toucher = choisir sa taille,
+   « Ajouter un bloc » = feuille avec recherche et rubriques. Toute nouvelle fonction de l'appli = une entrée de BT_DEF. */
+var BT_IC = {
+  cal:'<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  cart:'<path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/>',
+  bell:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/>',
+  note:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/>',
+  film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  news:'<path d="M4 5h13v14a1 1 0 0 0 1 1H5a1 1 0 0 1-1-1z"/><path d="M17 9h3v10a1 1 0 0 1-2 0M7 9h7M7 13h7M7 16h4"/>',
+  play:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.5l4 2.5-4 2.5z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  cake:'<path d="M4 21h16v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 1 4 1 6-.5 2 1.5 4 1.5 6 0 1.5 1 3 1 4 .5M12 11V7"/>',
+  card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 9.5v5M10 9.5v5M13 9.5v5M16 9.5v5"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  game:'<path d="M3 21V9h3v2h2V9h3v2h2V9h3v2h2V9h3v12z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  eph:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M6 12h12"/>', pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'
+};
+function btI(k, s, sw){ return '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2.1) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BT_IC[k] + '</svg>'; }
+var BT_SZ = {p:"Petit", l:"Large", g:"Grand", b:"Bandeau"};
+/* k : clé ; n : nom ; c : rubrique ; z : tailles possibles (la 1re = celle à l'ajout) ; pc : false = pas sur PC (les notes y sont déjà à côté) */
+var BT_DEF = [
+  {k:"nx", n:"Prochain", c:"auj", z:["g", "l"], ic:"cal"},
+  {k:"meteo", n:"Météo", c:"auj", z:["p", "l"], ic:"sun"},
+  {k:"news", n:"News", c:"auj", z:["l", "g"], ic:"news"},
+  {k:"co", n:"Courses", c:"maison", z:["p", "l", "g"], ic:"cart"},
+  {k:"td", n:"Rappels", c:"maison", z:["p", "l", "g"], ic:"bell"},
+  {k:"carte", n:"Carte de fidélité", c:"maison", z:["l", "p"], ic:"card"},
+  {k:"recettes", n:"Recettes", c:"maison", z:["l"], ic:"book", soon:1},
+  {k:"sl", n:"Nuit", c:"moi", z:["l", "p", "g"], ic:"moon"},
+  {k:"mood", n:"Humeur · 7 jours", c:"moi", z:["l"], ic:"heart"},
+  {k:"anniv", n:"Anniversaires", c:"moi", z:["l", "p"], ic:"cake"},
+  {k:"notes", n:"Notes", c:"moi", z:["b"], ic:"note", pc:false},
+  {k:"vid", n:"Vidéos", c:"loisirs", z:["p", "l"], ic:"play"},
+  {k:"films", n:"Films à voir", c:"loisirs", z:["g", "l"], ic:"film"},
+  {k:"jeu", n:"La Veille de Forpharos", c:"loisirs", z:["l"], ic:"game"},
+  {k:"eph", n:"Ce jour-là", c:"loisirs", z:["l"], ic:"eph"}
+];
+var BT_CATS = [["auj", "Aujourd'hui"], ["maison", "Maison"], ["moi", "Moi"], ["loisirs", "Loisirs"]];
+var BT_DEFAULT = [{k:"nx", s:"g"}, {k:"sl", s:"l"}, {k:"co", s:"p"}, {k:"td", s:"p"}, {k:"notes", s:"b"}, {k:"films", s:"g"}, {k:"news", s:"l"}, {k:"vid", s:"p"}, {k:"meteo", s:"p"}, {k:"anniv", s:"l"}, {k:"carte", s:"l"}];
+function btDef(k){ return BT_DEF.find(function(d){ return d.k === k; }); }
+function btLayout(){
+  var L = S.btDraft || (S.settings && S.settings.homeBento) || BT_DEFAULT;
+  return L.filter(function(x){ var d = btDef(x.k); return d && !d.soon && d.z.indexOf(x.s) >= 0; });
+}
+function btSave(L, undoMsg){
+  var before = btLayout().map(function(x){ return {k:x.k, s:x.s}; });
+  S.btDraft = L.map(function(x){ return {k:x.k, s:x.s}; });
+  if (db) saveSettings({homeBento: S.btDraft});
+  if (undoMsg) toast(undoMsg, {undo:function(){ S.btDraft = before; if (db) saveSettings({homeBento: before}); render(); }});
+  render();
+}
+var bL = function(t, col){ return '<span class="bt-lab"' + (col ? ' style="color:' + col + '"' : '') + '>' + t + '</span>'; };
+function btRing(v, sz, col){ var i = Math.round(sz * .76); return '<span class="bt-ring" style="width:' + sz + 'px;height:' + sz + 'px;background:conic-gradient(' + col + ' 0 ' + v + '%,rgba(127,127,140,.18) 0)"><b style="width:' + i + 'px;height:' + i + 'px;font-size:' + Math.round(sz * .28) + 'px">' + v + '</b></span>'; }
+/* contenu de chaque bloc : {a: attributs du bouton (action), cls: classes de couleur, h: contenu, lbl: texte pour lecteur d'écran} */
+var BT_R = {
+  nx: function(s){
+    var nx = homeNext(), bd = nx && (nx.e.src === "bday" || /^anniversaire\b/i.test(nx.e.title)), t = "", a = ' data-act="home-go" data-k="month"';
+    if (nx){ t = bd ? nx.e.title.replace(/^anniversaire\s+(?:de\s+|d['’]\s*)?/i, "") : splitTitle(nx.e.title, nx.e.meta && nx.e.src === "gcal" ? nx.e.meta : nx.e.place).core;
+      a = nx.e.src === "gcal" ? ' data-act="ev-open" data-gid="' + h(nx.e.gid) + '" data-d="' + h(nx.e.date || nx.di) + '"' : ' data-act="home-go" data-k="month" data-d="' + h(nx.di) + '"'; }
+    var when = nx ? homeWhen(nx) : "", tm = nx && nx.e.time ? fmtTime(nx.e.time) : "";
+    var day = nx ? (nx.i === 0 ? "Aujourd'hui" : nx.i === 1 ? "Demain" : cap(JOURS_LONG[parseISO(nx.di).getDay()]) + (nx.i >= 7 ? " " + parseISO(nx.di).getDate() : "")) : "";
+    if (s === "g") return {a:a, cls:"bt-navy", lbl:nx ? "Prochain : " + t + ", " + when : "Rien de prévu",
+      h:'<span class="bt-top">' + bL("Prochain") + btI(bd ? "cake" : "cal") + '</span><span class="bt-end">' + (nx ? (tm ? '<b class="bt-xl">' + h(tm) + '</b>' : '') + '<b class="bt-t2">' + h(t) + '</b><small>' + h(tm ? day : when) + '</small>' : '<b class="bt-t2">Rien de prévu</b><small>Les 60 prochains jours</small>') + '</span>'};
+    return {a:a, cls:"bt-navy", lbl:nx ? "Prochain : " + t + ", " + when : "Rien de prévu", h:bL("Prochain") + '<span class="bt-end"><b class="bt-t2 one">' + h(nx ? t : "Rien de prévu") + '</b><small>' + h(when) + '</small></span>'};
+  },
+  sl: function(s){
+    var ns = slNights(), n = ns[ns.length - 1], fresh = n && n.key >= iso(addDays(today(), -1)), st = slStale(), a = ' data-act="home-go" data-k="bienetre"';
+    if (st) return {a:a, cls:"bt-warn", lbl:"Sommeil : aucune nuit depuis " + st + " jours", h:'<span class="bt-top">' + bL("Nuit") + '<b class="bt-bang">!</b></span><span class="bt-end"><b class="bt-t2">Pas de nuit</b><small>depuis ' + st + ' j</small></span>'};
+    if (!n) return {a:a, cls:"", lbl:"Sommeil", h:bL("Nuit") + '<span class="bt-end"><b class="bt-t2">—</b></span>'};
+    var lab = fresh ? "Nuit" : "Le " + fmtShort(n.key), lbl = "Sommeil : " + slHM(n.sleep) + ", note " + n.score;
+    if (s === "p") return {a:a, cls:"", lbl:lbl, h:'<span class="bt-top">' + btRing(n.score, 40, slTone(n.score)) + '</span><span class="bt-end"><b class="bt-v">' + h(slHM(n.sleep, "h")) + '</b></span>'};
+    if (s === "g") return {a:a, cls:"", lbl:lbl, h:bL(lab) + '<span class="bt-mid">' + btRing(n.score, 86, slTone(n.score)) + '</span><span class="bt-end"><b class="bt-t2">' + h(slHM(n.sleep)) + '</b><small>' + h(n.score >= 85 ? "Excellente" : n.score >= 70 ? "Bonne" : n.score >= 50 ? "Moyenne" : "Difficile") + '</small></span>'};
+    return {a:a, cls:"", lbl:lbl, h:'<span class="bt-row">' + btRing(n.score, 50, slTone(n.score)) + '<span>' + bL(lab) + '<b class="bt-v">' + h(slHM(n.sleep)) + '</b></span></span>'};
+  },
+  co: function(s){
+    var co = coOpen(), left = co.filter(function(x){ return !x.done; }), a = ' data-act="home-go" data-k="courses"', lbl = "Courses : " + left.length + " à prendre";
+    if (s === "p") return {a:a, cls:"bt-teal", lbl:lbl, h:btI("cart") + '<span class="bt-end"><b class="bt-v">' + left.length + '</b><small>courses</small></span>'};
+    var n = s === "g" ? 5 : 2;
+    return {a:a, cls:"bt-teal", lbl:lbl, h:'<span class="bt-top">' + bL("Courses · " + left.length) + btI("cart") + '</span><span class="bt-list">' + (left.length ? left.slice(0, n).map(function(x){ return '<i>' + h(cap(x.title || "")) + (x.qty && x.qty > 1 ? " · " + x.qty : "") + '</i>'; }).join("") : '<i class="mut">Liste vide</i>') + (left.length > n ? '<i class="mut">+ ' + (left.length - n) + '</i>' : '') + '</span>'};
+  },
+  td: function(s){
+    var td = todosOpen().filter(function(x){ return todoMoment(x) === "auj"; }), late = td.filter(todoLate).length, a = ' data-act="home-go" data-k="todo"', lbl = "Rappels du jour : " + td.length + (late ? ", " + late + " en retard" : "");
+    if (s === "p") return {a:a, cls:"bt-coral", lbl:lbl, h:btI("bell") + '<span class="bt-end"><b class="bt-v">' + td.length + (late ? '<i class="bt-dot"></i>' : '') + '</b><small>' + (late ? late + " en retard" : "rappels") + '</small></span>'};
+    var n = s === "g" ? 4 : 2;
+    return {a:a, cls:"bt-coral", lbl:lbl, h:'<span class="bt-top">' + bL("Rappels · " + td.length) + btI("bell") + '</span><span class="bt-list">' + (td.length ? td.slice(0, n).map(function(x){ return '<i' + (todoLate(x) ? ' class="late"' : '') + '>' + h(cap(x.title || "")) + '</i>'; }).join("") : '<i class="mut">Rien pour aujourd\'hui</i>') + (td.length > n ? '<i class="mut">+ ' + (td.length - n) + '</i>' : '') + '</span>'};
+  },
+  notes: function(){ return {raw: homeNotesHTML(true)}; },
+  films: function(s){
+    var n = liveNotes().find(function(x){ return fwIsWall(x) && (x.films || []).some(function(f){ return f.p; }); });
+    if (!n) return {a:' data-act="home-go" data-k="notes"', cls:"bt-dark", lbl:"Films à voir", h:bL("Films à voir", "#C9C2B4") + '<span class="bt-end"><small>Crée une note « Films à voir » : ses affiches arriveront ici.</small></span>'};
+    var fp = hnFilmPair(n, 2), nv = (n.films || []).filter(function(f){ return !f.seen; }).length;
+    return {a:' data-act="note-open" data-id="' + h(n._id) + '"', cls:"bt-dark", lbl:(n.title || "Films") + " : " + fp.map(function(f){ return f.t; }).join(", "),
+      h:bL(h(n.title || "Films") + " · " + nv, "#C9C2B4") + '<span class="bt-pst' + (s === "l" ? " sm" : "") + '">' + fp.map(function(f){ return fwPoster(f, s === "g" ? "w185" : "w154"); }).join("") + '</span>'};
+  },
+  news: function(s){
+    var un = unseenGazette(), di = iso(today()), top = un[0] || (S.gazette || []).filter(function(g){ return g.day === di || (g.addedAt || "").slice(0, 10) === di; })[0];
+    var n = s === "g" ? 3 : 1, list = (un.length ? un : (S.gazette || []).slice().sort(function(a, b){ return String(b.addedAt || "").localeCompare(String(a.addedAt || "")); })).slice(0, n);
+    return {a:' data-act="bt-go" data-h="gazette-' + di + '"', cls:"", lbl:"News : " + un.length + " nouvelle" + (un.length > 1 ? "s" : ""),
+      h:'<span class="bt-top"><span class="bt-chip" style="background:#FBE6B4;color:#8E6312">' + btI("news", 16) + '</span><b class="bt-nm">News' + (un.length ? " · " + un.length : "") + '</b>' + (un.length ? '<i class="bt-dot"></i>' : '') + '</span><span class="bt-list bt-news">' + (list.length ? list.map(function(g){ return '<i>' + h(g.title || "") + '</i>'; }).join("") : '<i class="mut">' + (top ? h(top.title || "") : "Rien de neuf pour l'instant") + '</i>') + '</span>'};
+  },
+  vid: function(s){
+    var L = S.vids ? vidLists() : {voir:[]}, n = L.voir.length, a = ' data-act="bt-go" data-h="videos"', lbl = "Vidéos : " + n + " à voir";
+    if (s === "p") return {a:a, cls:"bt-blue", lbl:lbl, h:btI("play") + '<span class="bt-end"><b class="bt-v">' + n + '</b><small>vidéos</small></span>'};
+    return {a:a, cls:"bt-blue", lbl:lbl, h:'<span class="bt-top">' + bL("Vidéos") + btI("play") + '</span><span class="bt-end"><b class="bt-v">' + n + ' à voir</b><small>' + (n ? "Lance la soirée" : "Rien en attente") + '</small></span>'};
+  },
+  meteo: function(s){
+    var f = wPillFaces(), a = ' data-act="bt-go" data-h="meteo"';
+    if (!f) return {a:a, cls:"bt-sun", lbl:"Météo", h:btI("sun") + '<span class="bt-end"><small>Météo…</small></span>'};
+    var c = f[0], lbl = "Météo : " + Math.round(c.t) + " degrés, " + mtLabel(c.code).toLowerCase() + ", pluie " + (c.p || 0) + " %";
+    if (s === "p") return {a:a, cls:"bt-sun", lbl:lbl, h:wIcon(c.code, c.day, 30) + '<span class="bt-end"><b class="bt-v">' + Math.round(c.t) + '°</b><small>pluie ' + (c.p || 0) + ' %</small></span>'};
+    return {a:a, cls:"bt-sun", lbl:lbl, h:'<span class="bt-row">' + wIcon(c.code, c.day, 40) + '<span><b class="bt-v">' + Math.round(c.t) + '°</b><small>' + h(mtLabel(c.code)) + ' · pluie ' + (c.p || 0) + ' %</small></span></span>'};
+  },
+  anniv: function(s){
+    var b = upcomingBirthdays()[0], a = ' data-act="bt-go" data-h="anniv"';
+    var when = b ? (b.days === 0 ? "aujourd'hui" : b.days === 1 ? "demain" : "dans " + b.days + " j") : "";
+    if (s === "p") return {a:a, cls:"bt-pink", lbl:b ? "Anniversaire de " + b.person + " " + when : "Anniversaires", h:btI("cake") + '<span class="bt-end"><b class="bt-v sm">' + h(b ? (b.days === 0 ? "Auj." : b.days + " j") : "—") + '</b><small>' + h(b ? b.person : "Anniv.") + '</small></span>'};
+    return {a:a, cls:"bt-pink", lbl:b ? "Anniversaire de " + b.person + " " + when : "Anniversaires", h:'<span class="bt-row"><span class="bt-chip" style="background:#fff;color:#B03A68">' + btI("cake") + '</span><span>' + bL("Anniversaire", "#8A2E55") + '<b class="bt-t2 one">' + h(b ? b.person + " · " + when : "Aucun à venir") + '</b></span></span>'};
+  },
+  carte: function(s){
+    var c = fidSorted()[0];
+    if (!c) return {a:' data-act="bt-go" data-h="cartes"', cls:"", lbl:"Cartes de fidélité", h:'<span class="bt-row"><span class="bt-chip" style="background:#E9E3F7;color:#6640A6">' + btI("card") + '</span><span>' + bL("Carte") + '<b class="bt-t2 one">Ajoute une carte</b></span></span>'};
+    var col = c.color || "#3E4250", lbl = "Carte " + (c.name || "") + " : ouvrir en mode caisse";
+    if (s === "p") return {a:' data-act="fid-open" data-id="' + h(c._id) + '"', cls:"bt-own", st:"background:" + col + ";color:#fff", lbl:lbl, h:btI("card") + '<span class="bt-end"><b class="bt-t2 one">' + h(c.name || "") + '</b></span>'};
+    return {a:' data-act="fid-open" data-id="' + h(c._id) + '"', cls:"bt-own", st:"background:" + col + ";color:#fff", lbl:lbl, h:'<span class="bt-row"><span class="bt-chip" style="background:rgba(255,255,255,.22);color:#fff">' + btI("card") + '</span><span>' + bL("Carte", "rgba(255,255,255,.85)") + '<b class="bt-t2 one">' + h(c.name || "") + '</b></span></span>'};
+  },
+  mood: function(){
+    var cells = []; for (var i = 6; i >= 0; i--){ var di = iso(addDays(today(), -i)), m = moodOf(di), d = parseISO(di); cells.push('<span class="bt-md">' + (m != null ? mdFace(m, 24) : mdEmpty(24)) + '<i>' + h(JOURS[d.getDay()].charAt(0).toUpperCase()) + '</i></span>'); }
+    return {a:' data-act="home-go" data-k="bienetre"', cls:"", lbl:"Humeur des 7 derniers jours", h:bL("Humeur · 7 jours") + '<span class="bt-mds">' + cells.join("") + '</span>'};
+  },
+  jeu: function(){ return {a:' data-act="bt-go" data-h="jeu"', cls:"bt-game", lbl:"La Veille de Forpharos", h:'<span class="bt-row"><span class="bt-chip" style="background:rgba(255,255,255,.16);color:#fff">' + btI("game") + '</span><span><b class="bt-t2 one">La Veille de Forpharos</b><small>Le phare t\'attend</small></span></span>'}; },
+  eph: function(){
+    var di = iso(today()), e = ephPick(di);
+    return {a:' data-act="bt-go" data-h="gazette-' + di + '"', cls:"bt-cream", lbl:e ? "Ce jour-là, en " + e.y + " : " + e.t : "Ce jour-là", h:'<span class="bt-row"><b class="bt-yr">' + (e ? h(String(e.y)) : "…") + '</b><span>' + bL("Ce jour-là", "#8E6312") + '<b class="bt-t3">' + h(e ? e.t : "L'événement du jour arrive avec les News.") + '</b></span></span>'};
+  }
+};
+function btTileHTML(x){
+  var d = btDef(x.k), r; try { r = BT_R[x.k](x.s); } catch(e){ r = {a:"", cls:"", lbl:d.n, h:bL(d.n)}; }
+  var ed = S.btEdit, sel = ed && S.btSel === x.k;
+  var inner = r.raw != null ? r.raw : '<button type="button" class="bt-b"' + (ed ? ' tabindex="-1"' : r.a) + ' aria-label="' + h(r.lbl || d.n) + '">' + r.h + '</button>';
+  return '<div class="bt-t s-' + x.s + ' k-' + x.k + ' ' + (r.cls || "") + (sel ? " sel" : "") + '" data-bt="' + x.k + '"' + (r.st ? ' style="' + r.st + '"' : '') + '>' + inner
+    + (ed ? '<button type="button" class="bt-x" data-act="bt-rm" data-k="' + x.k + '" aria-label="Retirer le bloc ' + h(d.n) + '">' + btI("minus", 14, 3) + '</button><button type="button" class="bt-sh" data-act="bt-sel" data-k="' + x.k + '" aria-label="' + h(d.n) + ' : choisir la taille ou déplacer"></button>' : '') + '</div>';
+}
+function btGridHTML(){
+  var pc = pcOn(), L = btLayout().filter(function(x){ return !(pc && btDef(x.k).pc === false); });
+  return '<div class="bt' + (S.btEdit ? " edit" : "") + '" id="btGrid">' + L.map(btTileHTML).join("") + '</div>';
+}
+function btHTML(){
+  return '<section class="section gut bt-sec" aria-label="Tableau de bord">' + btGridHTML()
+    + (S.btEdit ? '' : '<div class="bt-foot0"><button type="button" class="bt-mod" data-act="bt-edit">' + btI("pen", 16) + 'Modifier l\'accueil</button></div>') + '</section>';
+}
+/* barres du mode modification (en dehors de #app : elles restent fixes) */
+function btChrome(){
+  var on = !!S.btEdit && (S.view === "accueil" || (pcOn() && S.view === "notes"));
+  document.body.classList.toggle("bt-editing", on);
+  var top = document.getElementById("btTop"), foot = document.getElementById("btFoot");
+  if (!on){ if (top) top.remove(); if (foot) foot.remove(); return; }
+  if (!top){ top = document.createElement("div"); top.id = "btTop"; top.className = "bt-topbar"; document.body.appendChild(top); }
+  top.innerHTML = '<div class="bt-tb-t"><b>Modifier l\'accueil</b><span id="btTbS">Glisse un bloc ici pour le retirer</span></div><button type="button" class="bt-done" data-act="bt-done">Terminé</button>';
+  if (!foot){ foot = document.createElement("div"); foot.id = "btFoot"; foot.className = "bt-footbar"; document.body.appendChild(foot); }
+  var x = S.btSel && btLayout().find(function(y){ return y.k === S.btSel; }), d = x && btDef(x.k);
+  foot.innerHTML = x ? '<button type="button" class="bt-fb del" data-act="bt-rm" data-k="' + x.k + '">Retirer</button><div class="bt-szs" role="group" aria-label="Taille du bloc ' + h(d.n) + '">' + ["p", "l", "g", "b"].filter(function(z){ return d.z.indexOf(z) >= 0; }).map(function(z){ return '<button type="button" class="bt-sz' + (z === x.s ? " on" : "") + '" data-act="bt-size" data-k="' + x.k + '" data-s="' + z + '"' + (z === x.s ? ' aria-pressed="true"' : '') + '>' + BT_SZ[z] + '</button>'; }).join("") + '</div>'
+    : '<button type="button" class="bt-fb" data-act="bt-reset">Disposition d\'origine</button><button type="button" class="bt-fb main" data-act="bt-add">' + btI("plus", 18) + 'Ajouter un bloc</button>';
+}
+function btAddSheet(){
+  var have = {}; btLayout().forEach(function(x){ have[x.k] = 1; });
+  var pc = pcOn();
+  var item = function(d){ var st = d.soon ? "Bientôt" : have[d.k] ? "Déjà là" : d.z.map(function(z){ return BT_SZ[z]; }).join(" · ");
+    return '<button type="button" class="bt-ai' + (have[d.k] ? " here" : "") + (d.soon ? " soon" : "") + '" data-act="bt-add-k" data-k="' + d.k + '"' + (have[d.k] || d.soon ? " disabled" : "") + ' data-n="' + h(flNorm(d.n)) + '"><span class="bt-chip">' + btI(d.ic) + '</span><span class="bt-ai-t"><b>' + h(d.n) + '</b><small>' + h(st) + '</small></span></button>'; };
+  var body = '<label class="bt-q">' + ICON.search + '<input type="search" id="btQ" placeholder="Chercher un bloc" aria-label="Chercher un bloc" autocomplete="off"></label>'
+    + BT_CATS.map(function(c){ var l = BT_DEF.filter(function(d){ return d.c === c[0] && !(pc && d.pc === false); }); return l.length ? '<div class="bt-acat"><p class="bt-ah">' + h(c[1]) + '</p><div class="bt-ag">' + l.map(item).join("") + '</div></div>' : ""; }).join("")
+    + '<p class="bt-ahint">Chaque nouvelle fonction de l\'appli arrive avec son bloc ici.</p>';
+  openSheet("Ajouter un bloc", body, function(){ var q = document.getElementById("btQ"); if (!q) return; q.addEventListener("input", function(){ var v = flNorm(q.value.trim()); document.querySelectorAll(".bt-ai").forEach(function(b){ b.hidden = !!v && b.dataset.n.indexOf(v) < 0; }); document.querySelectorAll(".bt-acat").forEach(function(c){ c.hidden = ![].some.call(c.querySelectorAll(".bt-ai"), function(b){ return !b.hidden; }); }); }); });
+}
+function btAction(act, b){
+  var L = btLayout().map(function(x){ return {k:x.k, s:x.s}; }), k = b && b.dataset.k;
+  switch (act){
+    case "bt-edit": S.btEdit = true; S.btSel = null; render(); try { navigator.vibrate && navigator.vibrate(10); } catch(e){} return true;
+    case "bt-done": S.btEdit = false; S.btSel = null; S.btDraft = null; render(); return true;
+    case "bt-sel": S.btSel = S.btSel === k ? null : k; render(); return true;
+    case "bt-rm": var d = btDef(k); S.btSel = null; btSave(L.filter(function(x){ return x.k !== k; }), "Bloc « " + (d ? d.n : k) + " » retiré."); return true;
+    case "bt-size": L.forEach(function(x){ if (x.k === k) x.s = b.dataset.s; }); btSave(L); return true;
+    case "bt-reset": btSave(BT_DEFAULT, "Disposition d'origine remise."); return true;
+    case "bt-add": btAddSheet(); return true;
+    case "bt-add-k": var d2 = btDef(k); if (!d2 || d2.soon) return true; closeSheet(); L.push({k:k, s:d2.z[0]}); S.btSel = k; btSave(L); toast("Bloc « " + d2.n + " » ajouté.");
+      setTimeout(function(){ var el = document.querySelector('.bt-t[data-bt="' + k + '"]'); if (el) el.scrollIntoView({block:"center", behavior:REDUCED ? "auto" : "smooth"}); }, 80); return true;
+    case "bt-go": location.hash = b.dataset.h; return true;
+  }
+  return false;
+}
+/* glisser-déposer (mode modification) et appui long (hors modification) */
+(function(){
+  var g = null, lp = null, sup = 0;
+  function grid(){ return document.getElementById("btGrid"); }
+  function tileAt(x, y){ var e = document.elementFromPoint(x, y); return e && e.closest ? e.closest("#btGrid .bt-t") : null; }
+  function overTop(y){ var t = document.getElementById("btTop"); return t && y < t.getBoundingClientRect().bottom; }
+  function scrollLoop(){ if (!g || !g.drag) return; var y = g.y, H = innerHeight, tb = document.getElementById("btTop"), tbb = tb ? tb.getBoundingClientRect().bottom : 0;
+    if (y > H - 110) window.scrollBy(0, 9); else if (y > tbb && y < tbb + 46) window.scrollBy(0, -9);
+    g.raf = requestAnimationFrame(scrollLoop); }
+  function startDrag(){
+    var el = g.el, r = el.getBoundingClientRect(); g.drag = true; S.btSel = null;
+    var gh = el.cloneNode(true); gh.classList.add("bt-ghost"); gh.removeAttribute("data-bt"); gh.style.width = r.width + "px"; gh.style.height = r.height + "px"; gh.style.left = r.left + "px"; gh.style.top = r.top + "px";
+    document.body.appendChild(gh); g.gh = gh; g.ox = g.x0 - r.left; g.oy = g.y0 - r.top;
+    el.classList.add("bt-ph"); try { navigator.vibrate && navigator.vibrate(12); } catch(e){}
+    btChrome(); g.raf = requestAnimationFrame(scrollLoop);
+  }
+  function move(x, y){
+    g.x = x; g.y = y;
+    if (!g.drag) return;
+    g.gh.style.transform = "translate(" + (x - g.x0) + "px," + (y - g.y0) + "px) rotate(-3deg) scale(1.05)";
+    var hot = overTop(y), tb = document.getElementById("btTop"); if (tb){ tb.classList.toggle("hot", hot); var ts = document.getElementById("btTbS"); if (ts) ts.textContent = hot ? "Lâche pour retirer le bloc" : "Glisse un bloc ici pour le retirer"; }
+    g.hot = hot; if (hot) return;
+    var t = tileAt(x, y); if (!t || t.dataset.bt === g.k) return;
+    var L = btLayout().map(function(z){ return {k:z.k, s:z.s}; }), from = L.findIndex(function(z){ return z.k === g.k; }), to = L.findIndex(function(z){ return z.k === t.dataset.bt; });
+    if (from < 0 || to < 0 || Date.now() - (g.last || 0) < 140) return;
+    var it = L.splice(from, 1)[0]; L.splice(to, 0, it); S.btDraft = L; g.last = Date.now();
+    /* on déplace le bloc lui-même (pas de redessin : le doigt garde son élément) */
+    var gr = grid(); if (gr && g.el && g.el.parentNode === gr) gr.insertBefore(g.el, from < to ? t.nextSibling : t);
+  }
+  function end(cancel){
+    if (!g) return; var G = g; g = null; clearTimeout(lp); lp = null;
+    if (G.raf) cancelAnimationFrame(G.raf);
+    if (!G.drag){ return; }
+    sup = Date.now();
+    if (G.gh) G.gh.remove();
+    var tb = document.getElementById("btTop"); if (tb) tb.classList.remove("hot");
+    if (G.hot && !cancel){ var d = btDef(G.k); var L = btLayout().map(function(z){ return {k:z.k, s:z.s}; }); S.btDraft = G.start; btSave(L.filter(function(z){ return z.k !== G.k; }), "Bloc « " + (d ? d.n : G.k) + " » retiré."); return; }
+    btSave(btLayout());
+  }
+  document.addEventListener("pointerdown", function(e){
+    if (e.button > 0) return;
+    var t = e.target.closest && e.target.closest("#btGrid .bt-t"); if (!t || (e.target.closest(".bt-x"))) return;
+    g = {el:t, k:t.dataset.bt, x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY, drag:false, id:e.pointerId, start:btLayout().map(function(z){ return {k:z.k, s:z.s}; })};
+    if (S.btEdit){ lp = setTimeout(function(){ lp = null; if (g && !g.drag && Math.hypot(g.x - g.x0, g.y - g.y0) < 9) startDrag(); }, e.pointerType === "mouse" ? 0 : 170); if (e.pointerType === "mouse") e.preventDefault(); }
+    else lp = setTimeout(function(){ lp = null; if (g && Math.hypot(g.x - g.x0, g.y - g.y0) < 9){ sup = Date.now(); g = null; S.btEdit = true; S.btSel = null; try { navigator.vibrate && navigator.vibrate(14); } catch(er){} render(); } }, 520);
+  });
+  document.addEventListener("pointermove", function(e){
+    if (!g || e.pointerId !== g.id) return;
+    if (!g.drag){ g.x = e.clientX; g.y = e.clientY; if (Math.hypot(g.x - g.x0, g.y - g.y0) > 9){ if (S.btEdit && e.pointerType === "mouse") startDrag(); else { clearTimeout(lp); lp = null; if (!g.drag) { g = null; return; } } } else return; }
+    move(e.clientX, e.clientY);
+  });
+  document.addEventListener("touchmove", function(e){ if (g && g.drag && e.cancelable) e.preventDefault(); }, {passive:false});
+  document.addEventListener("pointerup", function(e){ if (g && e.pointerId === g.id) end(false); });
+  document.addEventListener("pointercancel", function(e){ if (g && e.pointerId === g.id && !g.drag) end(true); });
+  document.addEventListener("click", function(e){ if (Date.now() - sup < 400 && e.target.closest && e.target.closest("#btGrid")){ e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("contextmenu", function(e){ if (e.target.closest && e.target.closest("#btGrid .bt-t")) e.preventDefault(); });
+})();
 /* ===== MyWorld_1.11 : blocs de l'accueil réorganisables (appui long, puis glisser) ===== */
 var HT_KEYS = ["co", "td", "nx", "sl"];
 function htOrder(){ var o = (S.settings && S.settings.homeOrder) || [], r = o.filter(function(k){ return HT_KEYS.indexOf(k) >= 0; }); HT_KEYS.forEach(function(k){ if (r.indexOf(k) < 0) r.push(k); }); return r; }
