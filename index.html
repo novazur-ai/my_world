@@ -567,33 +567,33 @@ body.ne-open{overflow:hidden}
 /* MyWorld_1.22 : 3 tailles d'aperçu (G = toute la largeur, comme avant) */
 .ne-body figure[data-size="m"]{width:66%}
 .ne-body figure[data-size="p"]{width:40%;min-width:128px}
-/* MyWorld_1.88 : deux notes en même temps */
-.note-editor.ns-pane{display:flex;flex-direction:column;min-height:0}
-.ns-head{position:relative;flex:none;display:flex;align-items:center;gap:6px;padding:8px 8px 6px 14px;border-bottom:1px solid rgba(127,127,140,.18)}
-.ns-tt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:2px 0;cursor:pointer}
-.ns-tt b{font-size:15px;font-weight:900;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ns-tt small{font-size:11.5px;font-weight:700;opacity:.6}
-.ns-send{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:0;background:#2D7BEF;color:#fff;font:inherit;font-size:13px;font-weight:900;animation:nsIn .18s ease-out}
+/* MyWorld_1.89 : deux notes modifiables en même temps */
+.ns-send{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;margin-right:4px;border-radius:999px;border:0;background:#2D7BEF;color:#fff;font:inherit;font-size:13px;font-weight:900;animation:nsIn .18s ease-out}
 .ns-send[hidden]{display:none}
 @keyframes nsIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-.ns-scroll{flex:1;min-height:0;overflow-y:auto;padding:10px 20px 30px;cursor:text}
-.ns-body{outline:none}.ns-body figure button,.ns-body .fig-x,.ns-body .bd-pen{display:none!important}
-.ns-pane.ns-drop .ns-scroll{box-shadow:inset 0 0 0 3px #2D7BEF}
-.ns-grip{position:absolute;left:50%;top:5px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:currentColor;opacity:.28}
-body:not(.pc) .note-editor.ns-pane{position:relative;inset:auto;z-index:auto;flex:none;height:44%;border-radius:20px 20px 0 0;box-shadow:0 -8px 22px rgba(0,0,0,.2);transition:height .22s cubic-bezier(.2,.8,.2,1)}
-body:not(.pc) .note-editor.ns-pane .ns-head{padding-top:14px;touch-action:none}
-body:not(.pc) .ns-pane.ns-dr-peek,body:not(.pc) .ns-pane.ns-kb{height:62px}
-body:not(.pc) .ns-pane.ns-dr-full{height:74%}
-body:not(.pc) .ns-pane.ns-drag{transition:none}
-body:not(.pc) .ns-pane.ns-kb .ns-tt small,body:not(.pc) .ns-pane.ns-dr-peek .ns-tt small{display:none}
-body.pc.ns-on .note-editor:not(.ns-pane){top:24px!important;bottom:24px;z-index:61;box-shadow:0 24px 70px rgba(5,15,30,.45)}
-body.pc.ns-on.ns-edL .note-editor:not(.ns-pane){left:24px;right:auto;width:var(--nsW)}
-body.pc.ns-on.ns-edR .note-editor:not(.ns-pane){left:calc(24px + var(--nsW) + 12px);right:24px;width:auto}
-body.pc .note-editor.ns-pane{position:fixed;inset:auto;top:24px;bottom:24px;z-index:61;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(5,15,30,.45)}
-body.pc.ns-edL .note-editor.ns-pane{left:calc(24px + var(--nsW) + 12px);right:24px}
-body.pc.ns-edR .note-editor.ns-pane{left:24px;width:var(--nsW)}
+body.ns-on .note-editor.ns-act{box-shadow:0 0 0 2px rgba(45,123,239,.55),0 24px 70px rgba(5,15,30,.45)}
+body.pc.ns-on .note-editor.ns-a,body.pc.ns-on .note-editor.ns-b{top:24px!important;bottom:24px;z-index:61;box-shadow:0 24px 70px rgba(5,15,30,.45)}
+body.pc.ns-on .note-editor.ns-act{box-shadow:0 0 0 2px rgba(45,123,239,.6),0 24px 70px rgba(5,15,30,.45)}
+body.pc.ns-on .note-editor.ns-a{left:24px;right:auto;width:var(--nsW)}
+body.pc.ns-on .note-editor.ns-b{left:calc(24px + var(--nsW) + 12px);right:24px;width:auto}
+body.pc.ns-on .pc-big-btn{display:none!important}
 .ns-sep{position:fixed;top:24px;bottom:24px;left:calc(24px + var(--nsW));width:12px;z-index:62;cursor:col-resize;display:grid;place-items:center;outline:none}
 .ns-sep::after{content:"";width:4px;height:56px;border-radius:2px;background:rgba(255,255,255,.55);transition:background .15s,height .15s}
 .ns-sep:hover::after,.ns-sep.on::after,.ns-sep:focus-visible::after{background:#fff;height:90px}
+body:not(.pc).ns-on{--nsH:46%}
+body:not(.pc).ns-on[data-nsdr="peek"]{--nsH:118px}
+body:not(.pc).ns-on[data-nsdr="full"]{--nsH:76%}
+body:not(.pc).ns-on[data-nsdr="kbb"]{--nsH:calc(100% - 64px)}
+body:not(.pc).ns-on .note-editor.ns-a{bottom:var(--nsH);transition:bottom .22s cubic-bezier(.2,.8,.2,1)}
+body:not(.pc).ns-on .note-editor.ns-b{top:auto;height:var(--nsH);z-index:61;border-radius:22px 22px 0 0;box-shadow:0 -10px 26px rgba(0,0,0,.22);transition:height .22s cubic-bezier(.2,.8,.2,1)}
+body:not(.pc).ns-on.ns-drag .note-editor.ns-a,body:not(.pc).ns-on.ns-drag .note-editor.ns-b{transition:none}
+body:not(.pc).ns-on .note-editor.ns-act{box-shadow:inset 0 0 0 2px rgba(45,123,239,.45)}
+body:not(.pc).ns-on .note-editor.ns-b.ns-act{box-shadow:inset 0 0 0 2px rgba(45,123,239,.45),0 -10px 26px rgba(0,0,0,.22)}
+body:not(.pc).ns-on .note-editor:not(.ns-act) .ne-bar{display:none}
+body:not(.pc).ns-on .note-editor.ns-b .ne-top{padding-top:14px}
+body:not(.pc).ns-on[data-nsdr="peek"] .note-editor.ns-b .ne-meta{display:none}
+.ns-grip{position:absolute;left:50%;top:0;z-index:3;width:120px;height:22px;margin-left:-60px;border:0;background:transparent;padding:0;cursor:grab;touch-action:none}
+.ns-grip::after{content:"";position:absolute;left:41px;top:7px;width:38px;height:4px;border-radius:2px;background:currentColor;opacity:.3}
 .ns-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .ns-it{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:0;background:#F5F7FA;color:var(--text);font:inherit;text-align:left}
 .ns-it>span:last-child{min-width:0;display:flex;flex-direction:column}.ns-it b{font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ns-it small{font-size:12px;font-weight:700;color:#5E6673;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -877,11 +877,11 @@ body.bd-open .toast{z-index:96!important}   /* au-dessus de l'éditeur de planch
 .ne-mn button svg{flex-shrink:0;width:20px;height:20px;opacity:.8}
 .ne-mn .del{color:#C0392B}
 .ne-mn.ne-cpm{min-width:190px}
-#noteEd .cpy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#noteEd .cpb{-webkit-touch-callout:none}
+.note-editor .cpy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.note-editor .cpb{-webkit-touch-callout:none}
 /* MyWorld_1.40 : édition en direct */
 .cp-edin{position:absolute;z-index:4;box-sizing:border-box;margin:0;border:2px solid #2D7BEF;outline:none;box-shadow:0 0 0 3px rgba(45,123,239,.25);min-width:64px}
-#noteEd .cpb[data-cped]{outline:2px solid #2D7BEF;outline-offset:2px}
+.note-editor .cpb[data-cped]{outline:2px solid #2D7BEF;outline-offset:2px}
 .cp-edbar{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;padding:5px 5px 5px 13px;border-radius:14px;background:#26262C;color:#FFFFFF;font-size:13px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.28);animation:neMnIn .18s cubic-bezier(.2,.9,.3,1.15) both;transform-origin:bottom left}
 .cp-edbar button{min-height:36px;padding:0 14px;border:0;border-radius:10px;background:#2D7BEF;color:#FFFFFF;font:inherit;font-weight:900;cursor:pointer}
 /* les messages (et leur « Annuler ») passent devant la note ouverte */
@@ -3370,10 +3370,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.88";
+var APP_VERSION = "MyWorld_1.89";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.89", "d": "2026-12-06", "t": "Deux notes modifiables en même temps", "l": ["Avec une 2e note ouverte, les deux sont modifiables directement : touche l'une ou l'autre et écris, sans bascule.", "« Ajouter ici » envoie ta sélection dans l'autre note ; sur PC, glisse-dépose de l'une à l'autre (photos copiées)."]},
   {"v": "1.88", "d": "2026-12-05", "t": "Deux notes en même temps", "l": ["Menu ⋮ d'une note → « Ouvrir une 2e note » : sur PC les deux côte à côte (séparateur à glisser), sur téléphone la 2e dans un tiroir en bas.", "Touche l'autre note pour écrire dedans ; « Ajouter la sélection ici » y envoie le texte choisi (photos comprises). Sur PC, tu peux aussi glisser-déposer d'une note à l'autre."]},
   {"v": "1.87", "d": "2026-12-05", "t": "Correctifs de l'accueil en blocs", "l": ["Un bloc glissé ne reste plus affiché par-dessus l'écran (deuxième doigt, geste interrompu).", "Le bloc Humeur · 7 jours montre bien les 7 jours."]},
   {"v": "1.86", "d": "2026-12-05", "t": "Nouvel accueil en blocs", "l": ["L'accueil devient une grille de blocs de tailles différentes (Prochain, Nuit, Courses, Rappels, Notes, Films, News, Vidéos, Météo…), sous la semaine.", "« Modifier l'accueil » (ou appui long sur un bloc) : glisse les blocs pour les ranger, dans la barre du haut pour les retirer, touche-en un pour sa taille, et « Ajouter un bloc »."]},
@@ -5305,7 +5306,7 @@ document.addEventListener("keydown", function(e){
   }
   if (e.key === "Escape"){
     var m = document.getElementById("pcMenu"); if (m && !m.hidden){ e.preventDefault(); pcMenuClose(); return; }
-    if (NE && !document.querySelector(".sheet-wrap") && document.getElementById("addRoot").hidden){ var pop = document.getElementById("nePop"); if (pop && !pop.hidden) return; e.preventDefault(); if (NS) nsEnd(); else if (document.body.classList.contains("pc-big")) pcBig(false); else neBack(); }
+    if (NE && !document.querySelector(".sheet-wrap") && document.getElementById("addRoot").hidden){ var pop = document.getElementById("nePop"); if (pop && !pop.hidden) return; e.preventDefault(); if (NS) nsCloseSecond(); else if (document.body.classList.contains("pc-big")) pcBig(false); else neBack(); }
   }
 });
 if (PC_MQ){ var pcChange = function(){ try { if (S.view){ render(); if (NE) pcEdTop(); } } catch(e){} };
@@ -5353,7 +5354,7 @@ function render(){
   if (window.SKY_REMEASURE) SKY_REMEASURE();
   if (S.btEdit && !(v === "accueil" || pcH)){ S.btEdit = false; S.btSel = null; S.btDraft = null; }
   btChrome();   /* MyWorld_1.86 */
-  if (NS && NE) nsRender();   /* MyWorld_1.88 */
+  if (NS) nsLayout();   /* MyWorld_1.89 */
   gameSync();
 }
 /* ===== MyWorld_1.1 : jeu « La Veille de Forpharos » (nom donné en 1.5) =====
@@ -7841,7 +7842,7 @@ function shWatch(){
     S.notesSh = s.docs.map(function(d){ var o = Object.assign({}, d.data()); o._id = d.id; o._sh = true; return o; });
     notesMerge(); S.notesLoaded = true; S.dbState = "ok";
     if (S.guest) markReady("notes");
-    shLive(); renderSoon(); shGuestsSync();
+    nsInsts().forEach(function(ne){ nsWith(ne, shLive); }); renderSoon(); shGuestsSync();
   }, function(e){ S.notesSh = []; notesMerge(); if (S.guest){ S.shErr = (e && e.code) || "err"; markReady("notes"); renderSoon(); } });
 }
 /* MyWorld_1.83 : les personnes invitées sur au moins une note de Théo peuvent créer des notes partagées avec lui
@@ -8016,7 +8017,7 @@ function shOpen(){
   if (b){ shKeys(b); b.addEventListener("input", function(){ shTyping(); clearTimeout(NE.shKT); NE.shKT = setTimeout(function(){ if (NE && NE.note._sh) shKeys(b); }, 400); }); }
   if (S.email && (!n.names || n.names[S.email] !== S.name) && S.name){ var o = {}; o[S.email] = S.name; noteRef(n._id).merge({names:o}).catch(function(){}); }
   shMem();
-  NE.shTick = setInterval(function(){ if (!NE || !NE.note._sh || document.hidden) return; shMem(); }, 2000);
+  var ne1 = NE; NE.shTick = setInterval(function(){ if (!ne1.note._sh || document.hidden) return; nsWith(ne1, shMem); }, 2000);
 }
 function getMedia(id){
   if (S.media[id]) return Promise.resolve(S.media[id]);
@@ -9051,14 +9052,17 @@ function fwAct(act, b){
   }
   return false;
 }
-function openNote(id, preset, from){
+function openNote(id, preset, from, second){
   /* MyWorld_1.68 : la copie de lancement n'a pas le contenu complet des notes : on attend les vraies données (moins d'une seconde en général) */
   if (S.boot && id){ window.addEventListener("carnet-ready", function(){ openNote(id, preset); }, {once:true}); return; }
   try { var O = noteOpens(); O[id] = (O[id] || 0) + 1; localStorage.setItem("mw-nopen", JSON.stringify(O)); } catch(e){}
   var n = id ? S.notes.find(function(x){ return x._id === id; }) : null;
   if (id && !n) return;
   var pcSw = !!NE && pcOn(); if (pcOn()) from = null;   /* MyWorld_1.63 : sur PC la note s'ouvre à droite, sans morphing depuis la carte */
-  if (NE){ S.nsKeep = 1; try { closeNote(true, true); } finally { S.nsKeep = 0; } }
+  var keep = second && NE && !NS ? NE : null;   /* MyWorld_1.89 : 2e note ouverte à côté de la première */
+  if (NS && !second){ var nb0 = NS.b; nsUse(nb0); closeNote(true, true); }
+  if (NE && !keep) closeNote(true, true);
+  if (keep){ nsIdsOff(keep.el); NE = null; }
   var isNew = !n;
   n = n ? Object.assign({}, n) : {_id: db.collection("notes").newId(), title:"", html:"", text:"", folder: (S.noteFolder !== "__all" && S.noteFolder !== "__none") ? S.noteFolder : null, bg:"papier", pinned:false, createdAt: nowISO(), updatedAt: nowISO()};
   if (isNew) n.bg = "noir";
@@ -9077,7 +9081,9 @@ function openNote(id, preset, from){
   document.body.appendChild(el);
   document.body.classList.add("ne-open");
   if (pcOn()){ el.setAttribute("aria-modal", "false"); pcEdTop(); pcMark(n._id); }
-  if (!S.nsSwap) neAnimOpen(el, from);   /* 1.88 : bascule entre deux notes = instantanée */
+  NE.el = el;
+  if (keep){ var L0 = nsLast() || {}; NS = {a:keep, b:NE, ratio:+L0.r || .5, dr:"half"}; nsLayout(); nsMark(); }
+  if (!keep) neAnimOpen(el, from); else if (!REDUCED) el.animate([{opacity:0}, {opacity:1}], {duration:180, easing:"ease-out"});
   var body = el.querySelector("#neBody"), title = el.querySelector("#neTitle");
   body.querySelectorAll("figure[data-media],figure[data-kind=board],figure[data-kind=flow]").forEach(hydrateFigure);
   updateNeMeta();
@@ -9111,9 +9117,8 @@ function openNote(id, preset, from){
   neCpBind(body);
   nfBind(body);   /* MyWorld_1.69 */
   el.querySelector("#neFile").onchange = onPickImage;
-  if ((pcSw || S.nsSwap) && history.state && history.state.ne) history.replaceState({ne:1}, ""); else history.pushState({ne:1}, "");
+  if ((pcSw || keep) && history.state && history.state.ne) history.replaceState({ne:1}, ""); else history.pushState({ne:1}, "");
   if (isNew && !preset) setTimeout(function(){ body.focus(); }, from ? 300 : 60);
-  if (NS && !S.nsSwap){ if (n._id === NS.other) nsEnd(); else { if (n._id !== NS.left) NS.left = n._id; nsRender(true); } }   /* 1.88 */
 }
 /* le curseur reste toujours visible au-dessus de la barre d'outils */
 function keepCaret(){
@@ -9598,7 +9603,7 @@ function noteText(b){
   c.querySelectorAll("br").forEach(function(x){ x.parentNode.insertBefore(document.createTextNode("\n"), x); });
   return (c.textContent || "").replace(/\u200B/g, "").split("\n").map(function(l){ return l.trim(); }).join("\n").replace(/\n{2,}/g, "\n").trim();
 }
-function queueSave(){ if (!NE) return; clearTimeout(NE.timer); NE.timer = setTimeout(saveNote, 700); }
+function queueSave(){ if (!NE) return; clearTimeout(NE.timer); var ne = NE; NE.timer = setTimeout(function(){ nsWith(ne, saveNote); }, 700); }   /* 1.89 : enregistre l'éditeur qui a été modifié */
 function collectNote(ne){
   ne = ne || NE;
   var b = document.getElementById("neBody"), n = ne.note;
@@ -9631,8 +9636,7 @@ function saveNote(){
 }
 function closeNote(skipHistory, noAnim){
   if (!NE) return;
-  if (NS && !S.nsKeep) nsEnd();   /* 1.88 : fermer la note ferme aussi la 2e */
-  var ne = NE, wasSaved = ne.saved;
+  var ne = NE, wasSaved = ne.saved, other = NS ? (ne === NS.a ? NS.b : NS.a) : null;   /* 1.89 : l'autre note reste ouverte */
   if (ne.isNew && !S.guest){ var tt0 = (collectNote(ne).title || "").trim(); if (tt0) setTimeout(function(){ offerNoteKey(tt0); }, 500); }   /* 1.83 : pas de mot-clé dans « Notes partagées » */
   saveNote().then(function(){
     var d = ne.saved ? (ne.last || collectNote(ne)) : {media: []};
@@ -9651,182 +9655,163 @@ function closeNote(skipHistory, noAnim){
   if (el){ el.id = ""; if (document.activeElement && el.contains(document.activeElement)) document.activeElement.blur();
     if (noAnim) el.remove(); else if (pcOn()) el.animate([{opacity:1, transform:"none"}, {opacity:0, transform:"translateX(24px)"}], {duration:160, easing:"ease-in"}).onfinish = function(){ el.remove(); }; else neAnimClose(el, nid, function(){ el.remove(); }); }
   document.body.classList.remove("ne-open");
-  NE = null; S.fwFi = null; pcMark(null); document.body.classList.remove("pc-big"); var pcv = document.getElementById("pcVeil"); if (pcv && !NS) pcv.remove();
+  NE = null; S.fwFi = null; pcMark(null); document.body.classList.remove("pc-big"); var pcv = document.getElementById("pcVeil"); if (pcv) pcv.remove();
+  if (other){   /* MyWorld_1.89 : la note qui reste redevient une note seule */
+    NS = null; nsEndLayout(); nsIdsOn(other.el); NE = other; other.el.classList.remove("ns-a", "ns-b", "ns-act");
+    document.body.classList.add("ne-open"); document.addEventListener("selectionchange", trackRange); document.addEventListener("selectionchange", neFmtState);
+    if (pcOn()){ pcEdTop(); pcMark(other.note._id); }
+    return;
+  }
   if (!skipHistory && history.state && history.state.ne) history.back();
 }
-/* ===== MyWorld_1.88 : deux notes en même temps (maquette inline « 4 pistes » ; choix de Théo : PC = A « côte à côte »,
-   téléphone = B « note de référence » en tiroir, avec les « en plus ») =====
-   La note active garde l'éditeur complet (NE, tous les outils) ; l'autre est affichée dans un panneau (PC : moitié de
-   l'écran, séparateur à glisser ; téléphone : tiroir au-dessus de la barre d'outils, 3 hauteurs). Toucher l'autre note la rend
-   active (bascule instantanée, curseur posé là où on a touché). « Ajouter la sélection ici » envoie le texte choisi (photos,
-   planches, blocs compris : les médias sont copiés) à la fin de l'autre note ; sur PC on peut aussi glisser-déposer dans les
-   deux sens. La dernière paire est gardée (localStorage mw-split) pour « Rouvrir avec … » dans le menu ⋮. */
-var NS = null;
+/* ===== MyWorld_1.89 : deux notes en même temps, TOUTES LES DEUX MODIFIABLES (demande de Théo après 1.88 : « pas top
+   d'avoir qu'une sur deux éditable », pas de bascule) — PC : côte à côte (séparateur à glisser) ; téléphone : la 2e en tiroir
+   en bas, avec les « en plus » (ajouter la sélection dans l'autre note, glisser-déposer, photos copiées, « Rouvrir avec »).
+   Fonctionnement : deux éditeurs complets (chacun son état NE et ses écouteurs) ; le code de l'éditeur s'adresse à
+   « l'éditeur actif » (NE + ids noteEd, neBody, neTitle…) ; l'autre éditeur garde ses ids en réserve (data-nsid). Un
+   toucher / clic / focus dans un éditeur le rend actif AVANT tout traitement (écouteurs en phase de capture) : aucune
+   bascule visible, on écrit directement dans l'une ou l'autre. Tout ce qui s'exécute plus tard (enregistrement, présence
+   dans une note partagée, fusion en direct) se fait dans le bon éditeur grâce à nsWith(éditeur, fonction). */
+var NS = null;   /* {a: éditeur de gauche / du haut, b: éditeur de droite / du tiroir, ratio, dr: hauteur du tiroir} */
 function nsLast(){ try { return JSON.parse(localStorage.getItem("mw-split") || "null"); } catch(e){ return null; } }
 function nsNote(id){ return S.notes.find(function(x){ return x._id === id && !x.deleted; }); }
+function nsInsts(){ return NS ? [NS.a, NS.b] : (NE ? [NE] : []); }
+function nsIdsOff(root){ [root].concat(Array.prototype.slice.call(root.querySelectorAll("[id]"))).forEach(function(e){ if (e.id){ e.setAttribute("data-nsid", e.id); e.removeAttribute("id"); } }); }
+function nsIdsOn(root){ [root].concat(Array.prototype.slice.call(root.querySelectorAll("[data-nsid]"))).forEach(function(e){ var i = e.getAttribute("data-nsid"); if (i){ e.id = i; e.removeAttribute("data-nsid"); } }); }
+function nsUse(ne){
+  if (!ne || ne === NE || !ne.el || !ne.el.isConnected) return;
+  if (NE && NE.el && NE.el.isConnected) nsIdsOff(NE.el);
+  nsIdsOn(ne.el); NE = ne; nsMark();
+}
+function nsWith(ne, fn){
+  if (!ne || ne === NE) return fn();
+  if (!ne.el || !ne.el.isConnected) return;
+  var prev = NE; nsUse(ne);
+  try { return fn(); } finally { if (prev && prev.el && prev.el.isConnected) nsUse(prev); }
+}
+function nsMark(){
+  if (!NS) return;
+  [NS.a, NS.b].forEach(function(ne){ if (ne.el) ne.el.classList.toggle("ns-act", ne === NE); });
+  nsLayout();
+}
+function nsOf(node){ if (!NS || !node || !node.closest) return null; var r = node.closest(".note-editor"); return r === NS.a.el ? NS.a : r === NS.b.el ? NS.b : null; }
+/* toucher / cliquer / focus dans un éditeur = il devient l'éditeur actif, avant tout autre traitement */
+["pointerdown", "focusin", "touchstart"].forEach(function(t){
+  document.addEventListener(t, function(e){
+    if (!NS || (e.target.closest && e.target.closest("[data-ns-skip]"))) return;
+    var ne = nsOf(e.target); if (!ne || ne === NE) return;
+    nsUse(ne);
+    /* outil de la barre touché sans avoir touché le texte : le texte de CET éditeur reprend le focus (sa dernière position) */
+    if (t !== "focusin" && !e.target.closest(".ne-body,.ne-title,input,textarea")){
+      var b = document.getElementById("neBody"); if (b && document.activeElement !== b && !(document.activeElement && ne.el.contains(document.activeElement))){
+        try { b.focus({preventScroll:true}); var s = getSelection(); s.removeAllRanges(); if (ne.range && b.contains(ne.range.startContainer)) s.addRange(ne.range); else { var r = document.createRange(); r.selectNodeContents(b); r.collapse(false); s.addRange(r); } } catch(er){}
+      }
+    }
+  }, true);
+});
 function nsStart(id){
-  if (!NE || !id || id === NE.note._id || !nsNote(id)) return;
-  var L = nsLast() || {};
-  NS = {other:id, left:NE.note._id, ratio:+L.r || .5, dr:"half", cache:{}};
-  try { localStorage.setItem("mw-split", JSON.stringify({a:NE.note._id, b:id, r:NS.ratio})); } catch(e){}
-  document.body.classList.add("ns-on");
-  nsRender(true);
+  if (!NE || NS || !id || id === NE.note._id || !nsNote(id)) return;
+  try { var L = nsLast() || {}; localStorage.setItem("mw-split", JSON.stringify({a:NE.note._id, b:id, r:+L.r || .5})); } catch(e){}
+  openNote(id, null, null, true);
 }
-function nsEnd(){
-  if (!NS) return; NS = null;
-  ["nsPane", "nsSep"].forEach(function(i){ var e = document.getElementById(i); if (e) e.remove(); });
-  document.body.classList.remove("ns-on", "ns-edL", "ns-edR");
-  var v = document.getElementById("pcVeil"); if (v && !document.body.classList.contains("pc-big")) v.remove();
-}
-/* contenu affiché de l'autre note (le cache garde ce qu'on vient d'écrire tant que la base n'a pas renvoyé la note) */
-function nsData(id){
-  var n = nsNote(id) || {}, c = NS && NS.cache[id];
-  if (c && (!n.updatedAt || c.at >= Date.parse(n.updatedAt) - 1500 || n.html !== c.html && Date.now() - c.at < 8000)) return Object.assign({}, n, c);
-  if (c) delete NS.cache[id];
-  return n;
-}
-function nsRender(first){
-  if (!NS || !NE) return;
-  var o = nsData(NS.other); if (!o._id && !nsNote(NS.other)){ nsEnd(); return; }
-  var pc = pcOn(), ed = document.getElementById("noteEd"); if (!ed) return;
-  var bg = noteBg(o.bg), pane = document.getElementById("nsPane");
-  if (!pane){ pane = document.createElement("section"); pane.id = "nsPane"; pane.setAttribute("aria-label", "Deuxième note"); nsBindPane(pane); }
-  if (pc){ if (pane.parentNode !== document.body) document.body.appendChild(pane); }
-  else if (pane.parentNode !== ed || pane.nextSibling !== document.getElementById("neBar")) ed.insertBefore(pane, document.getElementById("neBar"));
-  pane.className = "note-editor ns-pane bg-" + bg.id + (bg.dark ? " dark" : "") + (pc ? "" : " ns-dr-" + NS.dr);
-  pane.style.cssText = noteBgStyle(bg.id) + "--nfs:" + ed.style.getPropertyValue("--nfs");
-  var sig = (o.html || "") + "|" + (o.title || "") + "|" + o.bg + "|" + pc;
-  if (first || pane._sig !== sig || !pane.querySelector(".ns-body")){
-    pane._sig = sig;
-    var sc = pane.querySelector(".ns-scroll"), top = sc ? sc.scrollTop : 0;
-    pane.innerHTML = '<div class="ns-head">' + (pc ? '' : '<span class="ns-grip" aria-hidden="true"></span>')
-      + '<button type="button" class="ns-tt" data-act="ns-tog" aria-label="' + (pc ? "Modifier cette note" : "Agrandir ou réduire la deuxième note") + '"><b>' + h(o.title || "Sans titre") + '</b><small>' + (pc ? "Clique pour écrire dedans" : "Touche le texte pour écrire dedans") + '</small></button>'
-      + '<button type="button" class="ns-send" data-act="ns-send" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Ajouter la sélection ici</button>'
-      + '<button type="button" class="ne-ic ns-x" data-act="ns-close" aria-label="Fermer la deuxième note">' + ICON.close + '</button></div>'
-      + '<div class="ns-scroll"><div class="ne-body ns-body">' + cleanHTML(o.html) + '</div></div>';
-    pane.querySelectorAll(".ns-body figure[data-media],.ns-body figure[data-kind=board],.ns-body figure[data-kind=flow]").forEach(function(f){ try { hydrateFigure(f); } catch(e){} });
-    var ns2 = pane.querySelector(".ns-scroll"); if (ns2 && !first) ns2.scrollTop = top;
-    nsSelState();
-  }
-  /* placement */
-  var edL = NE.note._id === NS.left;
-  document.body.classList.toggle("ns-edL", edL); document.body.classList.toggle("ns-edR", !edL);
+/* fermer la 2e note (tiroir / droite) ; l'autre reste ouverte en note simple */
+function nsCloseSecond(){ if (!NS) return; var b = NS.b; nsUse(b); closeNote(true); }
+function nsLayout(){
+  if (!NS) return;
+  var pc = pcOn(), B = document.body;
+  B.classList.add("ns-on");
+  NS.a.el.classList.add("ns-a"); NS.a.el.classList.remove("ns-b"); NS.b.el.classList.add("ns-b"); NS.b.el.classList.remove("ns-a");
   if (pc){
-    document.body.style.setProperty("--nsW", "calc((100% - 60px) * " + NS.ratio + ")");
-    if (!document.getElementById("pcVeil")){ var v = document.createElement("div"); v.id = "pcVeil"; v.setAttribute("data-act", "ns-close"); v.setAttribute("aria-hidden", "true"); document.body.appendChild(v); }
+    B.style.setProperty("--nsW", "calc((100% - 60px) * " + NS.ratio + ")");
+    if (!document.getElementById("pcVeil")){ var v = document.createElement("div"); v.id = "pcVeil"; v.setAttribute("aria-hidden", "true"); B.appendChild(v); }
     var sep = document.getElementById("nsSep");
-    if (!sep){ sep = document.createElement("div"); sep.id = "nsSep"; sep.className = "ns-sep"; sep.setAttribute("role", "separator"); sep.setAttribute("aria-label", "Largeur des deux notes"); sep.setAttribute("tabindex", "0"); document.body.appendChild(sep); nsBindSep(sep); }
-  } else { var s2 = document.getElementById("nsSep"); if (s2) s2.remove(); }
+    if (!sep){ sep = document.createElement("div"); sep.id = "nsSep"; sep.className = "ns-sep"; sep.setAttribute("role", "separator"); sep.setAttribute("aria-label", "Largeur des deux notes"); sep.setAttribute("tabindex", "0"); B.appendChild(sep); nsBindSep(sep); }
+  } else {
+    var s2 = document.getElementById("nsSep"); if (s2) s2.remove();
+    var kb = window.visualViewport && (visualViewport.height < screen.height * .6);
+    var dr = kb ? (NE === NS.b ? "kbb" : "peek") : NS.dr;
+    B.dataset.nsdr = dr;
+    if (!NS.b.el.querySelector(".ns-grip")){ var g = document.createElement("button"); g.type = "button"; g.className = "ns-grip"; g.setAttribute("data-ns-skip", "1"); g.setAttribute("data-act", "ns-tog"); g.setAttribute("aria-label", "Agrandir ou réduire la deuxième note"); NS.b.el.insertBefore(g, NS.b.el.firstChild); nsBindGrip(g); }
+  }
+  /* bouton « Ajouter la sélection ici » dans l'autre éditeur */
+  [NS.a, NS.b].forEach(function(ne){
+    var top = ne.el.querySelector(".ne-top"); if (!top) return;
+    var bt = top.querySelector(".ns-send");
+    if (!bt){ bt = document.createElement("button"); bt.type = "button"; bt.className = "ns-send"; bt.hidden = true; bt.setAttribute("data-ns-skip", "1"); bt.setAttribute("data-act", "ns-send"); bt.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Ajouter ici</span>'; bt.addEventListener("mousedown", function(e){ e.preventDefault(); }); top.insertBefore(bt, top.children[1] || null); }
+  });
+  nsSelState();
 }
-function nsOpenOther(x, y){
-  if (!NS || !NE) return;
-  var pane = document.getElementById("nsPane"), body = pane && pane.querySelector(".ns-body"), off = null;
-  if (body && x != null){ var r = document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null; if (r && body.contains(r.startContainer)){ var pre = document.createRange(); pre.selectNodeContents(body); pre.setEnd(r.startContainer, r.startOffset); off = pre.toString().length; } }
-  var cur = NE.note._id, d = collectNote(); NS.cache[cur] = {html:d.html, title:d.title, bg:d.bg, at:Date.now()};
-  var other = NS.other; NS.other = cur;
-  S.nsSwap = 1; try { openNote(other); } finally { S.nsSwap = 0; }
-  nsRender(true);
-  var b = document.getElementById("neBody"); if (!b) return;
-  b.focus({preventScroll:true});
-  if (off != null){ var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), n, left = off, rg = document.createRange(), ok = false;
-    while ((n = w.nextNode())){ if (left <= n.length){ rg.setStart(n, left); ok = true; break; } left -= n.length; }
-    if (!ok){ rg.selectNodeContents(b); rg.collapse(false); } else rg.collapse(true);
-    var sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); keepCaret();
-    var rr = rg.getBoundingClientRect(), sc = document.querySelector("#noteEd .ne-scroll"); if (sc && rr && (rr.top || rr.bottom)){ var bx = sc.getBoundingClientRect(); if (rr.top < bx.top || rr.bottom > bx.bottom) sc.scrollTop += rr.top - bx.top - bx.height / 3; } }
+function nsEndLayout(){
+  var B = document.body; B.classList.remove("ns-on"); delete B.dataset.nsdr;
+  ["nsSep"].forEach(function(i){ var e = document.getElementById(i); if (e) e.remove(); });
+  document.querySelectorAll(".note-editor .ns-send,.note-editor .ns-grip").forEach(function(e){ e.remove(); });
+  document.querySelectorAll(".note-editor.ns-a,.note-editor.ns-b").forEach(function(e){ e.classList.remove("ns-a", "ns-b", "ns-act"); });
+  var v = document.getElementById("pcVeil"); if (v && !B.classList.contains("pc-big")) v.remove();
 }
-/* médias copiés vers l'autre note (une note supprimée efface ses médias : chaque note garde les siens) */
+/* sélection dans un éditeur → le bouton « Ajouter ici » apparaît dans l'autre */
+function nsSelHTML(){ var s = getSelection(), b = document.getElementById("neBody"); if (!s.rangeCount || s.isCollapsed || !b) return ""; var r = s.getRangeAt(0); if (!b.contains(r.commonAncestorContainer)) return ""; var d = document.createElement("div"); d.appendChild(r.cloneContents()); return d.innerHTML; }
+function nsSelState(){
+  if (!NS) return; var cur = nsSelHTML(), has = !!cur; if (has){ NS.selHTML = cur; NS.selFrom = NE; } else if (NS.selFrom !== NE) NS.selHTML = "";
+  [NS.a, NS.b].forEach(function(ne){ var bt = ne.el.querySelector(".ns-send"); if (!bt) return; var show = has && ne !== NE; bt.hidden = !show; if (show){ var o = NE.note.title || "l'autre note"; bt.setAttribute("aria-label", "Ajouter la sélection de « " + o + " » ici"); } });
+}
+document.addEventListener("selectionchange", function(){ if (NS) nsSelState(); });
+/* médias copiés vers la note qui reçoit (supprimer une note n'efface jamais les photos de l'autre) */
 function nsCopyMedia(root, toId){
-  var jobs = [], made = [];
+  var made = [], jobs = [];
   var dup = function(id){ return getMedia(id).then(function(m){ if (!m) return id; var ex = {}; Object.keys(m).forEach(function(k){ if (["noteId", "kind", "data", "createdAt"].indexOf(k) < 0) ex[k] = m[k]; }); return putMedia(toId, m.kind, m.data, ex).then(function(nid){ made.push(nid); return nid; }); }).catch(function(){ return id; }); };
   root.querySelectorAll("figure[data-media]").forEach(function(f){ jobs.push(dup(f.dataset.media).then(function(nid){ f.setAttribute("data-media", nid); })); });
-  root.querySelectorAll("figure[data-kind=board]").forEach(function(f){ var d = bdData(f); (d.it || []).forEach(function(it){ if (it.m) jobs.push(dup(it.m).then(function(nid){ it.m = nid; })); }); jobs.push(Promise.resolve().then(function(){ return Promise.all([]); }).then(function(){ f._bd = d; })); });
+  root.querySelectorAll("figure[data-kind=board]").forEach(function(f){ var d = bdData(f); f._bd = d; (d.it || []).forEach(function(it){ if (it.m) jobs.push(dup(it.m).then(function(nid){ it.m = nid; })); }); });
   return Promise.all(jobs).then(function(){ root.querySelectorAll("figure[data-kind=board]").forEach(function(f){ if (f._bd) f.setAttribute("data-b", JSON.stringify(f._bd)); }); return made; });
 }
 function nsFrag(html){ var t = document.createElement("div"); t.innerHTML = cleanHTML(html); t.querySelectorAll("[data-k]").forEach(function(e){ e.removeAttribute("data-k"); }); return t; }
-/* ajoute du contenu à l'autre note ; at = position (Range dans le panneau) ou fin de note */
-function nsSendTo(html, at){
-  if (!NS) return; var id = NS.other, o = nsData(id); if (!o) return;
+/* insère du contenu dans un éditeur : au point visé pour du texte seul, après la ligne visée pour des blocs (jamais dans une photo), sinon à la fin */
+function nsInsert(ne, html, x, y, toastMsg){
   var frag = nsFrag(html); if (!frag.textContent.trim() && !frag.querySelector("figure")) return;
-  nsCopyMedia(frag, id).then(function(made){
-    var pane = document.getElementById("nsPane"), body = pane && pane.querySelector(".ns-body"), before = {html:o.html || "", text:o.text || "", media:(o.media || []).slice(), updatedAt:o.updatedAt};
-    var host = document.createElement("div"); host.innerHTML = cleanHTML(o.html || "");
-    if (at && body && body.contains(at.startContainer)){
-      /* même position dans la copie du contenu : on insère à l'endroit du dépôt */
-      var mark = document.createElement("span"); mark.setAttribute("data-ns", "1"); at.insertNode(mark);
-      host.innerHTML = cleanHTML(body.innerHTML.replace(/<span data-ns="1"><\/span>/, "§§NS§§")).replace("§§NS§§", '<span data-ns="1"></span>');
-      var mk = host.querySelector("span[data-ns]");
-      if (mk){ var blockLevel = frag.querySelector("div,figure,ul,h1,h2,h3"); var anchor = mk; if (blockLevel){ while (anchor.parentNode !== host) anchor = anchor.parentNode; anchor = anchor.nextSibling; mk.remove(); while (frag.firstChild) host.insertBefore(frag.firstChild, anchor); } else { while (frag.firstChild) mk.parentNode.insertBefore(frag.firstChild, mk); mk.remove(); } }
-      else while (frag.firstChild) host.appendChild(frag.firstChild);
-    } else { if (host.lastChild && host.textContent.trim()) host.appendChild(document.createElement("div")).appendChild(document.createElement("br")); while (frag.firstChild) host.appendChild(frag.firstChild); }
-    var newHtml = cleanHTML(host.innerHTML), tmp = document.createElement("div"); tmp.innerHTML = newHtml;
-    var media = (o.media || []).concat(made), patch = {html:newHtml, text:noteText(tmp), media:media, updatedAt:nowISO()};
-    if (!o.thumb && made.length) patch.thumb = made[0];
-    NS.cache[id] = {html:newHtml, title:o.title, bg:o.bg, at:Date.now()};
-    nsRender();
-    noteRef(id).update(patch).then(function(){
-      toast("Ajouté à « " + (o.title || "Sans titre") + " ».", {undo:function(){ if (NS) NS.cache[id] = {html:before.html, title:o.title, bg:o.bg, at:Date.now()}; noteRef(id).update({html:before.html, text:before.text, media:before.media, updatedAt:nowISO()}).catch(dbErr); made.forEach(function(m){ mediaRef(m, mediaIsSh(m)).delete().catch(function(){}); }); nsRender(); }});
-    }).catch(function(e){ if (NS) delete NS.cache[id]; nsRender(); dbErr(e); });
-  });
-}
-function nsSelHTML(){ var s = getSelection(), b = document.getElementById("neBody"); if (!s.rangeCount || s.isCollapsed || !b) return ""; var r = s.getRangeAt(0); if (!b.contains(r.commonAncestorContainer)) return ""; var d = document.createElement("div"); d.appendChild(r.cloneContents()); return d.innerHTML; }
-function nsSelState(){ var p = document.getElementById("nsPane"); if (!p) return; var bt = p.querySelector(".ns-send"); if (!bt) return; var on = !!nsSelHTML(); bt.hidden = !on; p.classList.toggle("ns-can", on); }
-document.addEventListener("selectionchange", function(){ if (NS) nsSelState(); });
-function nsBindPane(p){
-  var down = null;
-  p.addEventListener("mousedown", function(e){ if (e.target.closest(".ns-send")) e.preventDefault(); });
-  p.addEventListener("pointerdown", function(e){ down = {x:e.clientX, y:e.clientY, t:Date.now()}; });
-  /* toucher le texte de l'autre note = la rendre active (sauf sélection en cours, pour la glisser) */
-  p.addEventListener("click", function(e){
-    if (e.target.closest(".ns-head")) return;
-    e.preventDefault(); e.stopPropagation();
-    var s = getSelection(); if (s && !s.isCollapsed && p.contains(s.anchorNode)) return;
-    if (down && Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 10) return;
-    nsOpenOther(e.clientX, e.clientY);
-  }, true);
-  /* téléphone : tirer la poignée pour changer la hauteur du tiroir */
-  p.addEventListener("pointerdown", function(e){
-    if (pcOn() || !e.target.closest(".ns-head") || e.target.closest("button:not(.ns-tt)")) return;
-    var y0 = e.clientY, h0 = p.getBoundingClientRect().height, ed = document.getElementById("noteEd"), H = ed ? ed.getBoundingClientRect().height : innerHeight, moved = false;
-    var mv = function(ev){ var dy = y0 - ev.clientY; if (Math.abs(dy) > 6) moved = true; if (!moved) return; p.style.height = Math.max(52, Math.min(H * .8, h0 + dy)) + "px"; p.classList.add("ns-drag"); };
-    var up = function(ev){ document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); p.classList.remove("ns-drag");
-      if (!moved) return; p.dataset.nomv = Date.now(); var hh = p.getBoundingClientRect().height / H; NS.dr = hh < .2 ? "peek" : hh < .55 ? "half" : "full"; p.style.height = ""; nsRender(); };
-    document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
-  });
-  /* PC : déposer du contenu glissé depuis la note active */
-  p.addEventListener("dragover", function(e){ if (S.nsDrag === "ed"){ e.preventDefault(); e.dataTransfer.dropEffect = "copy"; p.classList.add("ns-drop"); } });
-  p.addEventListener("dragleave", function(){ p.classList.remove("ns-drop"); });
-  p.addEventListener("drop", function(e){ p.classList.remove("ns-drop"); if (S.nsDrag !== "ed") return; e.preventDefault(); var html = e.dataTransfer.getData("text/html") || h(e.dataTransfer.getData("text/plain")).replace(/\n/g, "<br>"); var r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null; S.nsDrag = null; nsSendTo(html, r); });
-  p.addEventListener("dragstart", function(){ S.nsDrag = "pane"; });
-  p.addEventListener("dragend", function(){ S.nsDrag = null; });
-}
-/* note active : glisser vers l'autre note, ou recevoir ce qui vient de l'autre note (médias copiés) */
-document.addEventListener("dragstart", function(e){ if (NS && e.target && e.target.closest && e.target.closest("#neBody")) S.nsDrag = "ed"; }, true);
-document.addEventListener("dragend", function(){ if (S.nsDrag === "ed") S.nsDrag = null; }, true);
-document.addEventListener("drop", function(e){
-  if (!NS || S.nsDrag !== "pane" || !NE) return; var b = document.getElementById("neBody"); if (!b || !b.contains(e.target)) return;
-  e.preventDefault(); S.nsDrag = null;
-  var html = e.dataTransfer.getData("text/html") || h(e.dataTransfer.getData("text/plain")).replace(/\n/g, "<br>"), frag = nsFrag(html), r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
-  nsCopyMedia(frag, NE.note._id).then(function(made){
-    if (!NE) return; NE.added = NE.added.concat(made);
-    var figs = Array.prototype.slice.call(frag.querySelectorAll("figure"));
-    /* bloc (ligne, photo, planche…) : on l'insère après la ligne touchée ; texte seul : au point touché. Jamais dans une photo. */
+  nsCopyMedia(frag, ne.note._id).then(function(made){
+    if (!ne.el || !ne.el.isConnected) return;
+    var b = ne.el.querySelector(".ne-body"); if (!b) return;
+    var r = x != null && document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null;
     var top = r && b.contains(r.startContainer) ? r.startContainer : null; while (top && top.parentNode !== b) top = top.parentNode;
     var inFig = top && top.nodeType === 1 && (top.tagName === "FIGURE" || top.getAttribute("contenteditable") === "false");
-    var block = frag.querySelector("div,figure,ul,ol,h1,h2,h3");
-    if (top && !inFig && !block){ var df = document.createDocumentFragment(); while (frag.firstChild) df.appendChild(frag.firstChild); r.insertNode(df); }
-    else { var after = top ? top.nextSibling : null; while (frag.firstChild) b.insertBefore(frag.firstChild, after); }
-    figs.forEach(function(f){ try { hydrateFigure(f); } catch(er){} });
-    updateNeMeta(); queueSave(); toast("Ajouté à cette note.");
+    var block = frag.querySelector("div,figure,ul,ol,h1,h2,h3"), nodes = Array.prototype.slice.call(frag.childNodes);
+    if (top && !inFig && !block){ var df = document.createDocumentFragment(); nodes.forEach(function(n){ df.appendChild(n); }); r.insertNode(df); }
+    else { var after = top ? top.nextSibling : null; if (!top && b.lastChild && b.textContent.trim()){ var sp = document.createElement("div"); sp.appendChild(document.createElement("br")); b.appendChild(sp); nodes.unshift(sp); } nodes.forEach(function(n){ b.insertBefore(n, after); }); }
+    nodes.forEach(function(n){ if (n.nodeType !== 1) return; (n.tagName === "FIGURE" ? [n] : Array.prototype.slice.call(n.querySelectorAll("figure"))).forEach(function(f){ try { hydrateFigure(f); } catch(er){} }); });
+    ne.added = ne.added.concat(made);
+    nsWith(ne, function(){ updateNeMeta(); queueSave(); });
+    toast(toastMsg || ("Ajouté à « " + (ne.note.title || "Sans titre") + " »."), {undo:function(){ nodes.forEach(function(n){ if (n.parentNode) n.parentNode.removeChild(n); }); nsWith(ne, function(){ updateNeMeta(); queueSave(); }); }});
+    try { (nodes[nodes.length - 1].nodeType === 1 ? nodes[nodes.length - 1] : nodes[nodes.length - 1].parentNode).scrollIntoView({block:"nearest", behavior:REDUCED ? "auto" : "smooth"}); } catch(er){}
   });
+}
+/* glisser-déposer d'un éditeur à l'autre : copie (l'original reste), photos copiées */
+document.addEventListener("dragstart", function(e){ if (NS){ var ne = nsOf(e.target); S.nsDrag = ne && e.target.closest && e.target.closest(".ne-body") ? ne : (ne && e.target.nodeType === 3 ? ne : null); if (!S.nsDrag && ne) S.nsDrag = ne; } }, true);
+document.addEventListener("dragend", function(){ S.nsDrag = null; }, true);
+document.addEventListener("dragover", function(e){ if (!NS || !S.nsDrag) return; var ne = nsOf(e.target); if (ne && ne !== S.nsDrag){ e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } }, true);
+document.addEventListener("drop", function(e){
+  if (!NS || !S.nsDrag) return; var ne = nsOf(e.target), src = S.nsDrag; if (!ne || ne === src) return;
+  e.preventDefault(); e.stopPropagation(); S.nsDrag = null;
+  var html = e.dataTransfer.getData("text/html") || h(e.dataTransfer.getData("text/plain")).replace(/\n/g, "<br>");
+  nsInsert(ne, html, e.clientX, e.clientY);
 }, true);
 function nsBindSep(sep){
   sep.addEventListener("pointerdown", function(e){
     e.preventDefault(); sep.setPointerCapture(e.pointerId); sep.classList.add("on");
-    var mv = function(ev){ var W = innerWidth - 60; NS.ratio = Math.max(.28, Math.min(.72, (ev.clientX - 24 - 6) / W)); document.body.style.setProperty("--nsW", "calc((100% - 60px) * " + NS.ratio + ")"); };
+    var mv = function(ev){ if (!NS) return; var W = innerWidth - 60; NS.ratio = Math.max(.28, Math.min(.72, (ev.clientX - 24 - 6) / W)); document.body.style.setProperty("--nsW", "calc((100% - 60px) * " + NS.ratio + ")"); };
     var up = function(){ sep.removeEventListener("pointermove", mv); sep.removeEventListener("pointerup", up); sep.classList.remove("on"); try { var L = nsLast() || {}; L.r = NS.ratio; localStorage.setItem("mw-split", JSON.stringify(L)); } catch(er){} };
     sep.addEventListener("pointermove", mv); sep.addEventListener("pointerup", up);
   });
-  sep.addEventListener("keydown", function(e){ if (e.key === "ArrowLeft" || e.key === "ArrowRight"){ e.preventDefault(); NS.ratio = Math.max(.28, Math.min(.72, NS.ratio + (e.key === "ArrowLeft" ? -.04 : .04))); nsRender(); } });
+  sep.addEventListener("keydown", function(e){ if (NS && (e.key === "ArrowLeft" || e.key === "ArrowRight")){ e.preventDefault(); NS.ratio = Math.max(.28, Math.min(.72, NS.ratio + (e.key === "ArrowLeft" ? -.04 : .04))); nsLayout(); } });
+}
+/* téléphone : poignée du tiroir (toucher = petite / moitié / grande ; tirer = hauteur libre puis la plus proche) */
+function nsBindGrip(g){
+  g.addEventListener("pointerdown", function(e){
+    if (!NS || pcOn()) return;
+    var y0 = e.clientY, el = NS.b.el, h0 = el.getBoundingClientRect().height, H = innerHeight, moved = false;
+    var mv = function(ev){ var dy = y0 - ev.clientY; if (Math.abs(dy) > 6) moved = true; if (!moved) return; document.body.style.setProperty("--nsH", Math.max(64, Math.min(H * .86, h0 + dy)) + "px"); document.body.classList.add("ns-drag"); };
+    var up = function(){ document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.body.classList.remove("ns-drag"); document.body.style.removeProperty("--nsH");
+      if (!moved) return; g.dataset.mv = Date.now(); var hh = el.getBoundingClientRect().height / H; NS.dr = hh < .22 ? "peek" : hh < .6 ? "half" : "full"; nsLayout(); };
+    document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
+  });
 }
 function nsPick(){
   var cur = NE && NE.note._id, q = "";
@@ -9841,19 +9826,18 @@ function nsAction(act, b){
     case "ns-open": neMenuClose(true); nsPick(); return true;
     case "ns-again": neMenuClose(true); nsStart(b.dataset.id); return true;
     case "ns-pick": closeSheet(); nsStart(b.dataset.id); return true;
-    case "ns-close": nsEnd(); return true;
-    case "ns-tog": if (pcOn()) nsOpenOther(); else { var p = document.getElementById("nsPane"); if (p && Date.now() - (+p.dataset.nomv || 0) < 400) return true; NS.dr = NS.dr === "peek" ? "half" : NS.dr === "half" ? "full" : "peek"; nsRender(); } return true;
-    case "ns-send": var hh = nsSelHTML(); if (hh) nsSendTo(hh, null); return true;
+    case "ns-close": neMenuClose(true); nsCloseSecond(); return true;
+    case "ns-tog": if (Date.now() - (+b.dataset.mv || 0) < 400) return true; NS.dr = NS.dr === "peek" ? "half" : NS.dr === "half" ? "full" : "peek"; nsLayout(); return true;
+    case "ns-send": var to = nsOf(b), hh = nsSelHTML() || (NS.selFrom && NS.selFrom !== to ? NS.selHTML : ""); if (to && hh) nsInsert(to, hh, null, null); return true;
   }
   return false;
 }
-/* clavier ouvert sur téléphone : le tiroir se réduit à sa barre, pour garder la place d'écrire */
-if (window.visualViewport) visualViewport.addEventListener("resize", function(){ if (!NS || pcOn()) return; var p = document.getElementById("nsPane"); if (p) p.classList.toggle("ns-kb", visualViewport.height < innerHeight * .78 || visualViewport.height < screen.height * .6); });
-function neBack(){ if (history.state && history.state.ne) history.back(); else closeNote(true); }
+if (window.visualViewport) visualViewport.addEventListener("resize", function(){ if (NS && !pcOn()) nsLayout(); });
+function neBack(){ if (NS){ closeNote(true); return; } if (history.state && history.state.ne) history.back(); else closeNote(true); }
 window.addEventListener("popstate", function(){
   var st = history.state || {};
   if (!st.dp && DP) closeDraw(false, true);
-  if (!st.ne && !st.dp && NE) closeNote(true);
+  if (!st.ne && !st.dp && NE){ if (NS){ nsCloseSecond(); history.pushState({ne:1}, ""); } else closeNote(true); }   /* 1.89 : retour = d'abord la 2e note */
 });
 function setNoteField(patch){ Object.assign(NE.note, patch); var el = document.getElementById("noteEd"); if (patch.bg){ var bg = noteBg(patch.bg); el.className = "note-editor bg-" + bg.id + (bg.dark ? " dark" : ""); el.style.cssText = noteBgStyle(bg.id) + "--nfs:" + el.style.getPropertyValue("--nfs"); } NE.saved = NE.saved || false; updateNeMeta(); saveNote(); }
 function nePop(html){ neMenuClose(); var p = document.getElementById("nePop"); if (!html || (!p.hidden && p.dataset.k === html.slice(0, 40))){ p.hidden = true; p.innerHTML = ""; return; } p.dataset.k = html.slice(0, 40); p.innerHTML = html; p.hidden = false; }
