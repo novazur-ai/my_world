@@ -22,7 +22,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="My World">
-<link rel="manifest" href="manifest.webmanifest?v=37">
+<link rel="manifest" href="manifest.webmanifest?v=38">
 <link rel="icon" href="icons/icon-192-v6.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-180-v6.png">
 <style>
@@ -584,16 +584,39 @@ body:not(.pc).ns-on{--nsH:46%}
 body:not(.pc).ns-on[data-nsdr="peek"]{--nsH:118px}
 body:not(.pc).ns-on[data-nsdr="full"]{--nsH:76%}
 body:not(.pc).ns-on[data-nsdr="kbb"]{--nsH:calc(100% - 64px)}
-body:not(.pc).ns-on .note-editor.ns-a{bottom:var(--nsH);transition:bottom .22s cubic-bezier(.2,.8,.2,1)}
-body:not(.pc).ns-on .note-editor.ns-b{top:auto;height:var(--nsH);z-index:61;border-radius:22px 22px 0 0;box-shadow:0 -10px 26px rgba(0,0,0,.22);transition:height .22s cubic-bezier(.2,.8,.2,1)}
+body:not(.pc):not(.ns-side).ns-on .note-editor.ns-a{bottom:var(--nsH);transition:bottom .22s cubic-bezier(.2,.8,.2,1)}
+body:not(.pc):not(.ns-side).ns-on .note-editor.ns-b{top:auto;height:var(--nsH);z-index:61;border-radius:22px 22px 0 0;box-shadow:0 -10px 26px rgba(0,0,0,.22);transition:height .22s cubic-bezier(.2,.8,.2,1)}
 body:not(.pc).ns-on.ns-drag .note-editor.ns-a,body:not(.pc).ns-on.ns-drag .note-editor.ns-b{transition:none}
 body:not(.pc).ns-on .note-editor.ns-act{box-shadow:inset 0 0 0 2px rgba(45,123,239,.45)}
 body:not(.pc).ns-on .note-editor.ns-b.ns-act{box-shadow:inset 0 0 0 2px rgba(45,123,239,.45),0 -10px 26px rgba(0,0,0,.22)}
 body:not(.pc).ns-on .note-editor:not(.ns-act) .ne-bar{display:none}
-body:not(.pc).ns-on .note-editor.ns-b .ne-top{padding-top:14px}
+body:not(.pc):not(.ns-side).ns-on .note-editor.ns-b .ne-top{padding-top:14px}
 body:not(.pc).ns-on[data-nsdr="peek"] .note-editor.ns-b .ne-meta{display:none}
 .ns-grip{position:absolute;left:50%;top:0;z-index:3;width:120px;height:22px;margin-left:-60px;border:0;background:transparent;padding:0;cursor:grab;touch-action:none}
 .ns-grip::after{content:"";position:absolute;left:41px;top:7px;width:38px;height:4px;border-radius:2px;background:currentColor;opacity:.3}
+/* MyWorld_1.91 : téléphone en paysage (seulement dans les notes) */
+body.or-land .note-editor .ne-top{padding:calc(2px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px))}
+body.or-land .note-editor .ne-ic{width:40px;height:40px}
+body.or-land .note-editor .ne-scroll{padding-left:max(20px,calc(50% - 360px),calc(env(safe-area-inset-left,0px) + 12px));padding-right:max(20px,calc(50% - 360px),calc(env(safe-area-inset-right,0px) + 12px));padding-bottom:28px}
+body.or-land .note-editor .ne-title{font-size:24px;padding:0}
+body.or-land .note-editor .ne-meta{margin:0 0 8px}
+body.or-land .note-editor .ne-bar{padding:2px max(8px,env(safe-area-inset-right,0px)) calc(2px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+body.ns-side.ns-on .note-editor.ns-a{right:auto;width:var(--nsW)}
+body.ns-side.ns-on .note-editor.ns-b{left:calc(var(--nsW) + 10px);z-index:61}
+body.ns-side.ns-on .note-editor.ns-a .ne-top,body.ns-side.ns-on .note-editor.ns-a .ne-bar{padding-right:6px}
+body.ns-side.ns-on .note-editor.ns-b .ne-top,body.ns-side.ns-on .note-editor.ns-b .ne-bar{padding-left:6px}
+body.ns-side.ns-on .note-editor.ns-a .ne-scroll{padding-right:16px}
+body.ns-side.ns-on .note-editor.ns-b .ne-scroll{padding-left:16px}
+body.ns-side .ns-grip{display:none}
+body.ns-side .ns-sep{top:0;bottom:0;left:var(--nsW);width:10px;background:#0E1726;touch-action:none}
+body.ns-side .ns-sep::after{height:44px}
+#orVeil{display:none;position:fixed;inset:0;z-index:200;place-items:center;align-content:center;gap:14px;padding:24px;background:#0B1424;color:#fff;text-align:center}
+#orVeil b{font-size:20px;font-weight:900}#orVeil span{font-size:14px;font-weight:700;opacity:.75;max-width:330px}
+#orVeil svg{animation:orTurn 1.6s ease-in-out infinite alternate}
+body.or-land:not(.or-free) #orVeil{display:grid;animation:orIn .25s .5s both}
+@keyframes orIn{from{opacity:0}to{opacity:1}}
+@keyframes orTurn{from{transform:rotate(-90deg)}to{transform:rotate(0)}}
+@media (prefers-reduced-motion: reduce){#orVeil svg,body.or-land:not(.or-free) #orVeil{animation:none}}
 .ns-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .ns-it{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:0;background:#F5F7FA;color:var(--text);font:inherit;text-align:left}
 .ns-it>span:last-child{min-width:0;display:flex;flex-direction:column}.ns-it b{font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ns-it small{font-size:12px;font-weight:700;color:#5E6673;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3370,10 +3393,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.90";
+var APP_VERSION = "MyWorld_1.91";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.91", "d": "2026-12-06", "t": "Les notes en paysage", "l": ["Sur téléphone, tourne-le dans les notes : la page Notes et l'éditeur passent en paysage, avec une barre du haut plus compacte pour garder de la place au texte.", "Avec deux notes ouvertes en paysage, elles s'affichent côte à côte (séparateur à glisser), comme sur PC.", "Partout ailleurs, l'appli reste en portrait. Si besoin, réinstalle l'appli depuis Chrome pour que le changement soit pris en compte."]},
   {"v": "1.90", "d": "2026-12-06", "t": "« Ajouter ici » à la bonne place", "l": ["« Ajouter ici » colle ta sélection là où tu avais laissé le curseur dans l'autre note (plus tout en bas), et l'ajout clignote un instant."]},
   {"v": "1.89", "d": "2026-12-06", "t": "Deux notes modifiables en même temps", "l": ["Avec une 2e note ouverte, les deux sont modifiables directement : touche l'une ou l'autre et écris, sans bascule.", "« Ajouter ici » envoie ta sélection dans l'autre note ; sur PC, glisse-dépose de l'une à l'autre (photos copiées)."]},
   {"v": "1.88", "d": "2026-12-05", "t": "Deux notes en même temps", "l": ["Menu ⋮ d'une note → « Ouvrir une 2e note » : sur PC les deux côte à côte (séparateur à glisser), sur téléphone la 2e dans un tiroir en bas.", "Touche l'autre note pour écrire dedans ; « Ajouter la sélection ici » y envoie le texte choisi (photos comprises). Sur PC, tu peux aussi glisser-déposer d'une note à l'autre."]},
@@ -5356,6 +5380,7 @@ function render(){
   if (S.btEdit && !(v === "accueil" || pcH)){ S.btEdit = false; S.btSel = null; S.btDraft = null; }
   btChrome();   /* MyWorld_1.86 */
   if (NS) nsLayout();   /* MyWorld_1.89 */
+  orApply();   /* MyWorld_1.91 */
   gameSync();
 }
 /* ===== MyWorld_1.1 : jeu « La Veille de Forpharos » (nom donné en 1.5) =====
@@ -9087,7 +9112,7 @@ function openNote(id, preset, from, second){
   if (!keep) neAnimOpen(el, from); else if (!REDUCED) el.animate([{opacity:0}, {opacity:1}], {duration:180, easing:"ease-out"});
   var body = el.querySelector("#neBody"), title = el.querySelector("#neTitle");
   body.querySelectorAll("figure[data-media],figure[data-kind=board],figure[data-kind=flow]").forEach(hydrateFigure);
-  updateNeMeta();
+  updateNeMeta(); orApply();   /* MyWorld_1.91 */
   S.fwFi = null; S.fwTab = "voir"; if (fwIsWall(n)) fwMount(el);   /* MyWorld_1.51 : note Films en mur d'affiches */
   if (!isNew){ NE.last = collectNote(); NE.sig = JSON.stringify(NE.last); NE.core = nfCore(NE.last); }
   body.addEventListener("input", function(){ updateNeMeta(); queueSave(); keepCaret(); });
@@ -9656,7 +9681,7 @@ function closeNote(skipHistory, noAnim){
   if (el){ el.id = ""; if (document.activeElement && el.contains(document.activeElement)) document.activeElement.blur();
     if (noAnim) el.remove(); else if (pcOn()) el.animate([{opacity:1, transform:"none"}, {opacity:0, transform:"translateX(24px)"}], {duration:160, easing:"ease-in"}).onfinish = function(){ el.remove(); }; else neAnimClose(el, nid, function(){ el.remove(); }); }
   document.body.classList.remove("ne-open");
-  NE = null; S.fwFi = null; pcMark(null); document.body.classList.remove("pc-big"); var pcv = document.getElementById("pcVeil"); if (pcv) pcv.remove();
+  NE = null; setTimeout(orApply, 0); S.fwFi = null; pcMark(null); document.body.classList.remove("pc-big"); var pcv = document.getElementById("pcVeil"); if (pcv) pcv.remove();
   if (other){   /* MyWorld_1.89 : la note qui reste redevient une note seule */
     NS = null; nsEndLayout(); nsIdsOn(other.el); NE = other; other.el.classList.remove("ns-a", "ns-b", "ns-act");
     document.body.classList.add("ne-open"); document.addEventListener("selectionchange", trackRange); document.addEventListener("selectionchange", neFmtState);
@@ -9717,14 +9742,36 @@ function nsStart(id){
 }
 /* fermer la 2e note (tiroir / droite) ; l'autre reste ouverte en note simple */
 function nsCloseSecond(){ if (!NS) return; var b = NS.b; nsUse(b); closeNote(true); }
+/* MyWorld_1.91 : sur téléphone, le paysage n'est permis que dans les notes ; ailleurs l'appli reste en portrait */
+var OR = {want:""};
+function orPhone(){ return !pcOn() && !!(window.matchMedia && matchMedia("(pointer: coarse)").matches) && Math.min(screen.width, screen.height) < 600; }
+function orLand(){ var o = screen.orientation, t = o && o.type; return t ? t.indexOf("landscape") === 0 : Math.abs(+window.orientation || 0) === 90; }
+function orZone(){ return S.view === "notes" || !!NE; }
+function orApply(){
+  var B = document.body, ph = orPhone(), free = ph && orZone();
+  B.classList.toggle("or-land", ph && orLand()); B.classList.toggle("or-free", free);
+  if (!ph) return;
+  if (!document.getElementById("orVeil")){ var v = document.createElement("div"); v.id = "orVeil"; v.setAttribute("role", "status"); v.innerHTML = '<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><b>Tourne ton téléphone</b><span>My World s\'affiche en portrait. Seules les notes passent en paysage.</span>'; B.appendChild(v); }
+  var want = free ? "free" : "portrait", so = screen.orientation;
+  if (want === OR.want) return; OR.want = want;
+  if (!so || !so.lock) return;
+  if (free){ try { so.unlock(); } catch(e){} }
+  else { try { so.lock("portrait").catch(function(){}); } catch(e){} }
+}
+function orChange(){ orApply(); if (NS) nsLayout(); }
+if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", orChange); else window.addEventListener("orientationchange", orChange);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden){ OR.want = ""; orApply(); } });
 function nsLayout(){
   if (!NS) return;
   var pc = pcOn(), B = document.body;
   B.classList.add("ns-on");
   NS.a.el.classList.add("ns-a"); NS.a.el.classList.remove("ns-b"); NS.b.el.classList.add("ns-b"); NS.b.el.classList.remove("ns-a");
-  if (pc){
-    B.style.setProperty("--nsW", "calc((100% - 60px) * " + NS.ratio + ")");
-    if (!document.getElementById("pcVeil")){ var v = document.createElement("div"); v.id = "pcVeil"; v.setAttribute("aria-hidden", "true"); B.appendChild(v); }
+  var side = !pc && orPhone() && orLand();   /* MyWorld_1.91 : en paysage, côte à côte comme sur PC */
+  B.classList.toggle("ns-side", side);
+  if (pc || side){
+    B.style.setProperty("--nsW", nsWcss());
+    if (side) delete B.dataset.nsdr;
+    if (pc && !document.getElementById("pcVeil")){ var v = document.createElement("div"); v.id = "pcVeil"; v.setAttribute("aria-hidden", "true"); B.appendChild(v); }
     var sep = document.getElementById("nsSep");
     if (!sep){ sep = document.createElement("div"); sep.id = "nsSep"; sep.className = "ns-sep"; sep.setAttribute("role", "separator"); sep.setAttribute("aria-label", "Largeur des deux notes"); sep.setAttribute("tabindex", "0"); B.appendChild(sep); nsBindSep(sep); }
   } else {
@@ -9743,7 +9790,7 @@ function nsLayout(){
   nsSelState();
 }
 function nsEndLayout(){
-  var B = document.body; B.classList.remove("ns-on"); delete B.dataset.nsdr;
+  var B = document.body; B.classList.remove("ns-on", "ns-side"); delete B.dataset.nsdr;
   ["nsSep"].forEach(function(i){ var e = document.getElementById(i); if (e) e.remove(); });
   document.querySelectorAll(".note-editor .ns-send,.note-editor .ns-grip").forEach(function(e){ e.remove(); });
   document.querySelectorAll(".note-editor.ns-a,.note-editor.ns-b").forEach(function(e){ e.classList.remove("ns-a", "ns-b", "ns-act"); });
@@ -9806,10 +9853,11 @@ document.addEventListener("drop", function(e){
   var html = e.dataTransfer.getData("text/html") || h(e.dataTransfer.getData("text/plain")).replace(/\n/g, "<br>");
   nsInsert(ne, html, e.clientX, e.clientY);
 }, true);
+function nsWcss(){ var sd = document.body.classList.contains("ns-side"); return "calc((100% - " + (sd ? 10 : 60) + "px) * " + NS.ratio + ")"; }
 function nsBindSep(sep){
   sep.addEventListener("pointerdown", function(e){
     e.preventDefault(); sep.setPointerCapture(e.pointerId); sep.classList.add("on");
-    var mv = function(ev){ if (!NS) return; var W = innerWidth - 60; NS.ratio = Math.max(.28, Math.min(.72, (ev.clientX - 24 - 6) / W)); document.body.style.setProperty("--nsW", "calc((100% - 60px) * " + NS.ratio + ")"); };
+    var mv = function(ev){ if (!NS) return; var sd = document.body.classList.contains("ns-side"), m = sd ? 0 : 24, gp = sd ? 10 : 12, W = innerWidth - 2 * m - gp; NS.ratio = Math.max(.28, Math.min(.72, (ev.clientX - m - gp / 2) / W)); document.body.style.setProperty("--nsW", nsWcss()); };
     var up = function(){ sep.removeEventListener("pointermove", mv); sep.removeEventListener("pointerup", up); sep.classList.remove("on"); try { var L = nsLast() || {}; L.r = NS.ratio; localStorage.setItem("mw-split", JSON.stringify(L)); } catch(er){} };
     sep.addEventListener("pointermove", mv); sep.addEventListener("pointerup", up);
   });
