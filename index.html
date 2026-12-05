@@ -3370,10 +3370,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.89";
+var APP_VERSION = "MyWorld_1.90";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.90", "d": "2026-12-06", "t": "« Ajouter ici » à la bonne place", "l": ["« Ajouter ici » colle ta sélection là où tu avais laissé le curseur dans l'autre note (plus tout en bas), et l'ajout clignote un instant."]},
   {"v": "1.89", "d": "2026-12-06", "t": "Deux notes modifiables en même temps", "l": ["Avec une 2e note ouverte, les deux sont modifiables directement : touche l'une ou l'autre et écris, sans bascule.", "« Ajouter ici » envoie ta sélection dans l'autre note ; sur PC, glisse-dépose de l'une à l'autre (photos copiées)."]},
   {"v": "1.88", "d": "2026-12-05", "t": "Deux notes en même temps", "l": ["Menu ⋮ d'une note → « Ouvrir une 2e note » : sur PC les deux côte à côte (séparateur à glisser), sur téléphone la 2e dans un tiroir en bas.", "Touche l'autre note pour écrire dedans ; « Ajouter la sélection ici » y envoie le texte choisi (photos comprises). Sur PC, tu peux aussi glisser-déposer d'une note à l'autre."]},
   {"v": "1.87", "d": "2026-12-05", "t": "Correctifs de l'accueil en blocs", "l": ["Un bloc glissé ne reste plus affiché par-dessus l'écran (deuxième doigt, geste interrompu).", "Le bloc Humeur · 7 jours montre bien les 7 jours."]},
@@ -9765,17 +9766,29 @@ function nsCopyMedia(root, toId){
 }
 function nsFrag(html){ var t = document.createElement("div"); t.innerHTML = cleanHTML(html); t.querySelectorAll("[data-k]").forEach(function(e){ e.removeAttribute("data-k"); }); return t; }
 /* insère du contenu dans un éditeur : au point visé pour du texte seul, après la ligne visée pour des blocs (jamais dans une photo), sinon à la fin */
-function nsInsert(ne, html, x, y, toastMsg){
+function nsInsert(ne, html, x, y, toastMsg, rng){
   var frag = nsFrag(html); if (!frag.textContent.trim() && !frag.querySelector("figure")) return;
   nsCopyMedia(frag, ne.note._id).then(function(made){
     if (!ne.el || !ne.el.isConnected) return;
     var b = ne.el.querySelector(".ne-body"); if (!b) return;
-    var r = x != null && document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null;
-    var top = r && b.contains(r.startContainer) ? r.startContainer : null; while (top && top.parentNode !== b) top = top.parentNode;
+    /* 1.90 : « Ajouter ici » = à la dernière position du curseur dans la note qui reçoit (rng) ; glisser-déposer = au point de dépôt */
+    var r = rng && b.contains(rng.startContainer) ? rng.cloneRange() : (x != null && document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null);
+    if (r && !b.contains(r.startContainer)) r = null;
+    var top = null, atBody = r && r.startContainer === b;
+    if (r && !atBody){ top = r.startContainer; while (top && top.parentNode !== b) top = top.parentNode; }
     var inFig = top && top.nodeType === 1 && (top.tagName === "FIGURE" || top.getAttribute("contenteditable") === "false");
     var block = frag.querySelector("div,figure,ul,ol,h1,h2,h3"), nodes = Array.prototype.slice.call(frag.childNodes);
-    if (top && !inFig && !block){ var df = document.createDocumentFragment(); nodes.forEach(function(n){ df.appendChild(n); }); r.insertNode(df); }
-    else { var after = top ? top.nextSibling : null; if (!top && b.lastChild && b.textContent.trim()){ var sp = document.createElement("div"); sp.appendChild(document.createElement("br")); b.appendChild(sp); nodes.unshift(sp); } nodes.forEach(function(n){ b.insertBefore(n, after); }); }
+    if (top && !inFig && !block){ var df = document.createDocumentFragment(); nodes.forEach(function(n){ df.appendChild(n); }); r.collapse(true); r.insertNode(df); }
+    else {
+      var before;
+      if (atBody) before = b.childNodes[r.startOffset] || null;
+      else if (top){ var pre = document.createRange(); pre.selectNodeContents(top); try { pre.setEnd(r.startContainer, r.startOffset); } catch(er){} before = !inFig && !pre.toString().trim() && top.textContent.trim() ? top : top.nextSibling; }   /* curseur en début de ligne : avant la ligne ; sinon après */
+      else { before = null; if (b.lastChild && b.textContent.trim()){ var sp = document.createElement("div"); sp.appendChild(document.createElement("br")); b.appendChild(sp); nodes.unshift(sp); } }
+      nodes.forEach(function(n){ b.insertBefore(n, before); });
+    }
+    /* le curseur de la note qui reçoit passe juste après l'ajout (plusieurs ajouts se suivent dans l'ordre) */
+    var last = nodes[nodes.length - 1]; if (last && last.parentNode){ var nr = document.createRange(); if (last.nodeType === 3) nr.setStart(last, last.length); else nr.setStartAfter(last); nr.collapse(true); ne.range = nr; }
+    nodes.forEach(function(n){ if (n.nodeType === 1 && !REDUCED) n.animate([{backgroundColor:"rgba(45,123,239,.28)"}, {backgroundColor:"rgba(45,123,239,0)"}], {duration:1400, easing:"ease-out"}); });
     nodes.forEach(function(n){ if (n.nodeType !== 1) return; (n.tagName === "FIGURE" ? [n] : Array.prototype.slice.call(n.querySelectorAll("figure"))).forEach(function(f){ try { hydrateFigure(f); } catch(er){} }); });
     ne.added = ne.added.concat(made);
     nsWith(ne, function(){ updateNeMeta(); queueSave(); });
@@ -9828,7 +9841,7 @@ function nsAction(act, b){
     case "ns-pick": closeSheet(); nsStart(b.dataset.id); return true;
     case "ns-close": neMenuClose(true); nsCloseSecond(); return true;
     case "ns-tog": if (Date.now() - (+b.dataset.mv || 0) < 400) return true; NS.dr = NS.dr === "peek" ? "half" : NS.dr === "half" ? "full" : "peek"; nsLayout(); return true;
-    case "ns-send": var to = nsOf(b), hh = nsSelHTML() || (NS.selFrom && NS.selFrom !== to ? NS.selHTML : ""); if (to && hh) nsInsert(to, hh, null, null); return true;
+    case "ns-send": var to = nsOf(b), hh = nsSelHTML() || (NS.selFrom && NS.selFrom !== to ? NS.selHTML : ""); if (to && hh) nsInsert(to, hh, null, null, null, to.range); return true;
   }
   return false;
 }
