@@ -620,7 +620,8 @@ body.ne-open{overflow:hidden}
 .fl-col{width:32px;height:32px;border-radius:50%;border:2px solid transparent}.fl-col.on{border-color:#fff}
 .fl-mb{display:flex;margin-top:12px}
 /* MyWorld_1.75 : notes partagées */
-html.mw-guest nav.tabs,html.mw-guest .pc-bar,html.mw-guest .n-seg,html.mw-guest .n-chips,html.mw-guest #navFade{display:none!important}
+html.mw-guest nav.tabs,html.mw-guest .pc-bar,html.mw-guest .n-seg>button:not(.n-seg-add),html.mw-guest .n-chips,html.mw-guest #navFade{display:none!important}
+html.mw-guest .n-seg{padding:3px}
 .g-head{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}
 .g-head>div{flex:1;min-width:0}
 .g-head h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
@@ -3259,10 +3260,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.82";
+var APP_VERSION = "MyWorld_1.83";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.83", "d": "2026-12-05", "t": "Notes partagées : l'invité peut créer des notes", "l": ["Dans « Notes partagées », la personne invitée peut créer ses propres notes avec le + : elles sont partagées automatiquement avec toi.", "Elle peut supprimer seulement les notes qu'elle a créées ; toi, tu gardes la main sur toutes."]},
   {"v": "1.82", "d": "2026-12-05", "t": "Raccourcis de l'icône", "l": ["Appui long sur l'icône My World : Nouvelle note, Mes cartes et Parler à My World (l'appli s'ouvre micro en écoute).", "Les raccourcis peuvent mettre un jour à apparaître (ou demander de réinstaller l'appli)."]},
   {"v": "1.81", "d": "2026-12-04", "t": "Zoom dans les planches et les workflows", "l": ["Planche de photos et workflow : pince avec deux doigts pour zoomer ou dézoomer toute la page ; un doigt sur le fond la déplace.", "Sur une photo choisie, les deux doigts règlent toujours sa taille et sa rotation."]},
   {"v": "1.80", "d": "2026-12-04", "t": "Correctif : photos de planche par-dessus les menus", "l": ["Les photos d'une planche (et les boutons des photos) ne passent plus au-dessus du panneau des fonds et des autres panneaux de la note."]},
@@ -7577,7 +7579,7 @@ function viewNotes(){
   var selBar = '<div class="nsel-bar" role="toolbar" aria-label="Actions sur la sélection"><button type="button" class="nsel-del" data-act="nsel-del">' + ICON.trash + '<span>Supprimer</span></button><button type="button" data-act="nsel-pin">' + ICON.pin + '<span id="nselPinL">' + nselPinLabel() + '</span></button><button type="button" class="nsel-main" data-act="nsel-move">' + ICON.folder + '<span>Déplacer</span></button></div>';
   if (S.guest || window.MW_GUEST){   /* MyWorld_1.75 : mini-appli « Notes partagées » */
     var nn = liveNotes().length;
-    var gh = '<div class="g-head"><div>' + (pcOn() ? '<h1 class="g-t">Notes partagées</h1>' : '') + '<p>'  + (S.notesLoaded ? (nn ? nn + " note" + (nn > 1 ? "s" : "") + " avec toi" : "Aucune note partagée avec toi pour l'instant.") : "Chargement…") + (S.email ? '<br><small>' + h(S.email) + '</small>' : "") + '</p></div><button type="button" class="g-out" data-act="g-out">Se déconnecter</button></div>';
+    var gh = '<div class="g-head"><div>' + (pcOn() ? '<h1 class="g-t">Notes partagées</h1>' : '') + '<p>'  + (S.notesLoaded ? (nn ? nn + " note" + (nn > 1 ? "s" : "") + " avec toi" : "Aucune note partagée avec toi pour l'instant.") + '<br><small class="g-new">Touche + pour créer une note : elle sera partagée avec Théo.</small>' : "Chargement…") + (S.email ? '<br><small>' + h(S.email) + '</small>' : "") + '</p></div><button type="button" class="g-out" data-act="g-out">Se déconnecter</button></div>';
     if (S.shErr) gh += '<div class="card soft-empty" style="margin-top:12px">Les notes partagées ne sont pas accessibles pour l\'instant (règles de la base ?).</div>';
     return '<section class="section gut" style="margin-top:18px" aria-label="Notes partagées">' + gh + tools + (list.length ? body : "") + '</section>';
   }
@@ -7720,8 +7722,37 @@ function shWatch(){
     S.notesSh = s.docs.map(function(d){ var o = Object.assign({}, d.data()); o._id = d.id; o._sh = true; return o; });
     notesMerge(); S.notesLoaded = true; S.dbState = "ok";
     if (S.guest) markReady("notes");
-    shLive(); renderSoon();
+    shLive(); renderSoon(); shGuestsSync();
   }, function(e){ S.notesSh = []; notesMerge(); if (S.guest){ S.shErr = (e && e.code) || "err"; markReady("notes"); renderSoon(); } });
+}
+/* MyWorld_1.83 : les personnes invitées sur au moins une note de Théo peuvent créer des notes partagées avec lui
+   (règle Firestore : leur adresse doit être dans shared/notes/meta/guests.list, que seule l'appli de Théo écrit) */
+function shGuestsSync(){
+  if (S.guest || !S.email || !S.notesSh) return;
+  var set = {}; S.notesSh.forEach(function(n){ if (n.owner === S.email && !n.deleted) (n.members || []).forEach(function(e){ if (e !== S.email) set[e] = 1; }); });
+  var list = Object.keys(set).sort(), key = list.join(",");
+  if (key === shGuestsSync.last) return;
+  var ref = db.shared("notes/meta").doc("guests");
+  var put = function(){ return ref.set({list:list, at:nowISO()}).then(function(){ shGuestsSync.last = key; }).catch(function(){}); };
+  if (shGuestsSync.last == null) ref.get().then(function(d){ var o = d.exists ? (d.data().list || []).slice().sort().join(",") : null; if (o === key) shGuestsSync.last = key; else put(); }).catch(function(){});
+  else put();
+}
+/* MyWorld_1.83 : note créée dans « Notes partagées » : elle naît directement dans l'espace commun, partagée entre
+   la personne qui l'écrit (propriétaire, seule à pouvoir la supprimer) et Théo */
+function shEnsure(d){
+  if (!S.guest || !NE || !NE.isNew || NE.note._sh) return Promise.resolve();
+  if (NE.shMade) return NE.shMade;
+  var ne = NE, n = ne.note, b = document.getElementById("neBody");
+  if (b) shKeys(b);
+  d = d || collectNote(); d.html = shKeyHTML(d.html);
+  var doc = Object.assign({}, d, {createdAt:n.createdAt || nowISO(), updatedAt:nowISO(), deleted:false, owner:S.email, ownerUid:S.uid, members:[S.email, S.owner], names:{}, by:S.email});
+  doc.names[S.email] = S.name || "";
+  ne.saved = true;
+  ne.shMade = noteRef(n._id).set(doc).then(function(){
+    n._sh = true; n.owner = S.email; n.members = doc.members; n.names = doc.names;
+    if (NE === ne) shOpen();
+  }).catch(function(e){ ne.shMade = null; ne.saved = false; toast(e && e.code === "permission-denied" ? "Tu ne peux pas encore créer de note : demande à Théo de te partager une note d'abord." : "La note n'a pas pu être créée (connexion ?)."); throw e; });
+  return ne.shMade;
 }
 /* clés des blocs du haut (une par paragraphe / titre / liste / photo…) ; un doublon (Entrée copie les attributs) en reçoit une neuve */
 function shKey(){ return Math.random().toString(36).slice(2, 9); }
@@ -7815,7 +7846,7 @@ function shSheet(){
   var n = NE.note, M = n._sh ? (n.members || []) : [S.email];
   var link = location.href.split("#")[0].replace(/[^/]*$/, "") + "notes/";
   openSheet("Partager la note", '<div class="sh-add"><input type="email" id="shIn" placeholder="Adresse Gmail" autocomplete="off" inputmode="email" enterkeyhint="send" aria-label="Adresse Gmail à inviter"><button type="button" class="btn-ink" data-act="sh-invite">Inviter</button></div><p class="sh-err" id="shErr" role="alert"></p>'
-    + '<div class="sh-list">' + M.map(function(e){ var me = e === S.email; return '<div class="sh-row">' + shAv(n._sh ? n : {owner:S.email, members:[S.email]}, e, 32) + '<span class="sh-who"><b>' + h(me ? "Toi" : shWho(n, e)) + '</b><small>' + h(e) + '</small></span>' + (me ? '<span class="sh-role">Propriétaire</span>' : '<button type="button" class="sh-rm" data-act="sh-rm" data-e="' + h(e) + '" aria-label="Retirer ' + h(e) + '">' + ICON.close + '</button>') + '</div>'; }).join("") + '</div>'
+    + '<div class="sh-list">' + M.map(function(e){ var me = e === S.email, own = e === (n._sh ? n.owner : S.email); return '<div class="sh-row">' + shAv(n._sh ? n : {owner:S.email, members:[S.email]}, e, 32) + '<span class="sh-who"><b>' + h(me ? "Toi" : shWho(n, e)) + '</b><small>' + h(e) + '</small></span>' + (own ? '<span class="sh-role">' + (me ? "Propriétaire" : "A créé la note") + '</span>' : me ? "" : '<button type="button" class="sh-rm" data-act="sh-rm" data-e="' + h(e) + '" aria-label="Retirer ' + h(e) + '">' + ICON.close + '</button>') + '</div>'; }).join("") + '</div>'
     + '<button type="button" class="sh-link" data-act="sh-link" data-u="' + h(link) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copier le lien de l\'appli « Notes partagées »</button>'
     + '<p class="sh-hint">La personne ouvre ce lien sur son téléphone, se connecte avec le compte Google invité, puis peut installer l\'appli. Ce qu\'elle écrit arrive ici en direct.</p>',
     function(){ var i = document.getElementById("shIn"); if (i) i.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); shInvite(); } }); });
@@ -7874,6 +7905,7 @@ function getMedia(id){
 }
 function putMedia(noteId, kind, data, extra){
   if (data.length > 950000) return Promise.reject({code:"too_big"});
+  if (S.guest && NE && NE.note._id === noteId && NE.isNew && !NE.note._sh) return shEnsure().then(function(){ return putMedia(noteId, kind, data, extra); });   /* MyWorld_1.83 */
   var sh = S.guest || noteIsSh(noteId);   /* MyWorld_1.75 : média d'une note partagée = espace commun */
   var id = (sh ? db.shared("notes/media") : db.collection("noteMedia")).newId(), doc = Object.assign({noteId:noteId, kind:kind, data:data, createdAt:nowISO()}, extra || {});
   S.media[id] = doc; if (sh){ S.shMedia = S.shMedia || {}; S.shMedia[id] = 1; }
@@ -9471,13 +9503,16 @@ function saveNote(){
   /* MyWorld_1.69 : seulement replié / déplié → la note garde sa date (elle ne remonte pas dans « récentes ») */
   var core = nfCore(d), foldOnly = NE.saved && NE.core === core && n.updatedAt; NE.core = core;
   d.updatedAt = foldOnly ? n.updatedAt : nowISO(); Object.assign(n, d); NE.saved = true; updateNeMeta();
+  if (S.guest && NE.isNew && !n._sh){   /* MyWorld_1.83 : 1er enregistrement = création ; ceux qui arrivent pendant la création suivent */
+    var ne0 = NE, first = !NE.shMade, pm = shEnsure(d);
+    return (first ? pm : pm.then(function(){ if (NE === ne0){ NE.base = d.html; NE.baseTitle = d.title || ""; NE.baseBg = d.bg; } return noteRef(n._id).merge(Object.assign({}, d, {deleted:false, by:S.email || ""})); })).catch(function(){}); }
   if (n._sh || S.guest){ NE.base = d.html; NE.baseTitle = d.title || ""; NE.baseBg = d.bg; return noteRef(n._id).merge(Object.assign({}, d, {deleted:false, by:S.email || ""})).catch(dbErr); }   /* MyWorld_1.75 */
   return noteRef(n._id).set(Object.assign({}, d, {deleted:false})).catch(dbErr);
 }
 function closeNote(skipHistory, noAnim){
   if (!NE) return;
   var ne = NE, wasSaved = ne.saved;
-  if (ne.isNew){ var tt0 = (collectNote(ne).title || "").trim(); if (tt0) setTimeout(function(){ offerNoteKey(tt0); }, 500); }
+  if (ne.isNew && !S.guest){ var tt0 = (collectNote(ne).title || "").trim(); if (tt0) setTimeout(function(){ offerNoteKey(tt0); }, 500); }   /* 1.83 : pas de mot-clé dans « Notes partagées » */
   saveNote().then(function(){
     var d = ne.saved ? (ne.last || collectNote(ne)) : {media: []};
     /* médias retirés de la note : on les efface */
@@ -9527,7 +9562,7 @@ function neMenu(){
     + (navigator.share ? '<button type="button" role="menuitem" data-act="ne-share">' + SH + 'Partager le texte</button>' : "")
     + (fwOffer(n) ? '<button type="button" role="menuitem" data-act="fw-mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (fwOn() ? '<path d="M5 6h14M5 12h14M5 18h9"/>' : '<rect x="3.5" y="4" width="7" height="10" rx="1.5"/><rect x="13.5" y="4" width="7" height="10" rx="1.5"/><path d="M4 18h6M14 18h6"/>') + '</svg>' + (fwOn() ? "Afficher en texte" : "Mur d'affiches") + '</button>' : "")
     + (nfHas() ? '<button type="button" role="menuitem" data-act="nf-all" data-v="1">' + ICON.fold + 'Tout replier</button><button type="button" role="menuitem" data-act="nf-all" data-v="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 19h16"/><path d="M9 12.5l3-3 3 3"/><path d="M12 9.5V17"/></svg>Tout déplier</button>' : "")
-    + (S.guest ? "" : '<hr><button type="button" role="menuitem" class="del" data-act="ne-del">' + ICON.trash + 'Supprimer la note</button>');
+    + (S.guest && !(n.owner === S.email || (NE.isNew && !n._sh)) ? "" : '<hr><button type="button" role="menuitem" class="del" data-act="ne-del">' + ICON.trash + 'Supprimer la note</button>');   /* 1.83 : l'invité supprime seulement les notes qu'il a créées */
   m.style.top = (r.bottom - er.top + 4) + "px"; m.style.right = Math.max(8, er.right - r.right + 4) + "px";
   ed.appendChild(bg); ed.appendChild(m); btn.setAttribute("aria-expanded", "true");
   var first = m.querySelector("button"); if (first) first.focus({preventScroll: true});
@@ -11745,7 +11780,7 @@ function processShare(){
 }
 window.addEventListener("carnet-ready", function(){ setTimeout(processShare, 300); });
 window.startData = function(dbApi, calApi, uid, info){
-  info = info || {}; S.email = info.email || ""; S.name = info.name || "";
+  info = info || {}; S.email = info.email || ""; S.name = info.name || ""; S.owner = (info.owner || "").toLowerCase();
   if (info.guest){ S.guest = 1; S.uid = uid || ""; db = dbApi; mcp = null; BOOT_WAIT.splice(0).forEach(function(r){ r(); }); shWatch(); markReady("items"); markReady("settings"); return; }   /* MyWorld_1.75 : « Notes partagées » */
   /* MyWorld_1.68 : la copie est-elle bien celle de ce compte ? sinon on repart de zéro */
   if (S.boot && uid && S.boot !== uid){ S.items = []; S.notes = []; S.settings = null; S.sleep = []; S.mood = []; S.gazette = []; S.gcal = []; S.notesLoaded = false; S.boot = null; render(); }

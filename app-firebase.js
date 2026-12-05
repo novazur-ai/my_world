@@ -241,7 +241,7 @@ onAuthStateChanged(auth, async (user) => {
     gate.hidden = true; document.body.classList.remove("locked");
     if (started) return; started = true;
     window.APP_SIGNOUT = () => { if (window.APP_BOOT_CLEAR) window.APP_BOOT_CLEAR(); return signOut(auth).then(() => location.reload()); };
-    window.startData(makeDb(user.uid), null, user.uid, { guest: true, email: (user.email || "").toLowerCase(), name: user.displayName || "" });
+    window.startData(makeDb(user.uid), null, user.uid, { guest: true, email: (user.email || "").toLowerCase(), name: user.displayName || "", owner: ALLOWED_EMAIL });
     return;
   }
   if ((user.email || "").toLowerCase() !== ALLOWED_EMAIL.toLowerCase()){

@@ -14,20 +14,34 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
     // MyWorld_1.75 « Notes partagées » : une note partagée (shared/notes/items/{id}) se lit et s'écrit seulement par les
-    // adresses de sa liste « members » (compte Google vérifié). Seul le propriétaire (owner) crée la note, change la liste,
-    // le propriétaire ou la suppression, et l'efface. Ses photos / dessins / sons (shared/notes/media/{id}) suivent la
-    // liste de la note indiquée par leur champ noteId.
+    // adresses de sa liste « members » (compte Google vérifié). Ses photos / dessins / sons (shared/notes/media/{id})
+    // suivent la liste de la note indiquée par leur champ noteId.
+    // MyWorld_1.83 : une personne invitée sur au moins une note de Théo (liste shared/notes/meta/guests, écrite seulement
+    // par l'appli de Théo) peut créer une note partagée entre elle et Théo, dont elle est la propriétaire (owner) : elle
+    // seule (et Théo) peut la supprimer. Théo garde la main sur toutes les notes partagées.
+    function isTheo() { return signedIn() && request.auth.token.email == "t.mallet06@gmail.com"; }
+    match /shared/notes/meta/{doc} {
+      allow read, write: if isTheo();
+    }
     match /shared/notes/items/{id} {
       allow read: if signedIn() && request.auth.token.email in resource.data.members;
-      allow create: if signedIn() && request.auth.token.email == "t.mallet06@gmail.com"
+      allow create: if signedIn()
         && request.resource.data.owner == request.auth.token.email
-        && request.auth.token.email in request.resource.data.members;
+        && request.auth.token.email in request.resource.data.members
+        && (isTheo()
+            || (request.resource.data.members.size() == 2
+                && "t.mallet06@gmail.com" in request.resource.data.members
+                && request.auth.token.email in get(/databases/$(database)/documents/shared/notes/meta/guests).data.list));
       allow update: if signedIn() && request.auth.token.email in resource.data.members
-        && (request.auth.token.email == resource.data.owner
+        && (isTheo()
+            || (request.auth.token.email == resource.data.owner
+                && request.resource.data.members == resource.data.members
+                && request.resource.data.owner == resource.data.owner)
             || (request.resource.data.members == resource.data.members
                 && request.resource.data.owner == resource.data.owner
                 && request.resource.data.get("deleted", false) == resource.data.get("deleted", false)));
-      allow delete: if signedIn() && request.auth.token.email == resource.data.owner;
+      allow delete: if isTheo() && request.auth.token.email in resource.data.members
+        || (signedIn() && request.auth.token.email == resource.data.owner);
     }
     match /shared/notes/media/{mid} {
       allow read, delete: if signedIn() && request.auth.token.email in get(/databases/$(database)/documents/shared/notes/items/$(resource.data.noteId)).data.members;
