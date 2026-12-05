@@ -1890,7 +1890,7 @@ body.ne-open:not(.pc) .hgame::before,body.ne-open:not(.pc) .hgame *,body.game-on
 .hn-card.hn-films b{-webkit-line-clamp:1}
 .hn-pst{flex:1;min-height:0;display:flex;gap:6px;justify-content:center}
 .nc-pst{display:flex;gap:7px;margin-top:8px}
-.nc-pst .fw-pst{position:relative;display:block;flex:1;min-width:0;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#2A2629;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.nc-pst .fw-pst{position:relative;display:block;flex:1;min-width:0;max-width:110px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#2A2629;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .nc-pst .fw-pst img{width:100%;height:100%;object-fit:cover;display:block}
 .hn-pst .fw-pst{position:relative;display:block;width:auto;height:100%;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#2A2629;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .hn-pst .fw-pst img{width:100%;height:100%;object-fit:cover;display:block}
@@ -3263,10 +3263,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.84";
+var APP_VERSION = "MyWorld_1.85";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.85", "d": "2026-12-05", "t": "Affiches des films dans la page Notes", "l": ["Page Notes du téléphone : la carte d'une note Films montre 2 affiches au lieu de la liste des titres."]},
   {"v": "1.84", "d": "2026-12-05", "t": "Affiches des films sur PC", "l": ["Sur ordinateur, la carte d'une note Films montre 3 affiches au lieu de la liste des titres, comme sur l'accueil du téléphone."]},
   {"v": "1.83", "d": "2026-12-05", "t": "Notes partagées : l'invité peut créer des notes", "l": ["Dans « Notes partagées », la personne invitée peut créer ses propres notes avec le + : elles sont partagées automatiquement avec toi.", "Elle peut supprimer seulement les notes qu'elle a créées ; toi, tu gardes la main sur toutes."]},
   {"v": "1.82", "d": "2026-12-05", "t": "Raccourcis de l'icône", "l": ["Appui long sur l'icône My World : Nouvelle note, Mes cartes et Parler à My World (l'appli s'ouvre micro en écoute).", "Les raccourcis peuvent mettre un jour à apparaître (ou demander de réinstaller l'appli)."]},
@@ -7564,7 +7565,7 @@ function noteCard(n){
   var bg = noteBg(n.bg), thumb = n.thumb ? '<div class="nc-img"><img data-mid="' + h(n.thumb) + '" alt="" decoding="async"></div>' : "";
   var preview = (n.text || "").split("\n").filter(function(l){ return l.trim(); }).slice(0, 5).join("\n");
   var sel = S.nSel && S.nSel.indexOf(n._id) >= 0;
-  var fp = pcOn() && !thumb ? hnFilmPair(n, 3) : null;   /* MyWorld_1.84 : sur PC, une note Films montre 3 affiches (même tirage qu'à l'accueil du téléphone) */
+  var fp = !thumb ? hnFilmPair(n, pcOn() ? 3 : 2) : null;   /* MyWorld_1.84 (PC : 3 affiches) / 1.85 (téléphone : 2) : une note Films montre ses affiches (même tirage qu'à l'accueil) */
   return '<button type="button" class="ncard2 bg-' + bg.id + (bg.dark ? " dark" : "") + (sel ? " sel" : "") + (NE && NE.note._id === n._id ? " pc-on" : "") + '" data-act="note-open" data-id="' + h(n._id) + '" style="' + noteBgStyle(bg.id) + '"' + (S.nSel ? ' aria-pressed="' + sel + '"' : '') + '>'
     + '<span class="nc-chk" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'
     + thumb + '<span class="nc-body">' + (n.title ? '<span class="nc-t">' + h(n.title) + '</span>' : "")
