@@ -3338,10 +3338,11 @@ var DECO = (function(){
 
 </script>
 <script>
-var APP_VERSION = "MyWorld_1.86";
+var APP_VERSION = "MyWorld_1.87";
 /* MyWorld_1.33 : nouveautés affichées dans les Réglages. À CHAQUE VERSION (appli ou jeu) : ajouter une entrée EN TÊTE,
    {v: numéro, d: date AAAA-MM-JJ, t: titre court, l: 1 à 3 phrases simples, sans jargon}. */
 var MW_NEWS = [
+  {"v": "1.87", "d": "2026-12-05", "t": "Correctifs de l'accueil en blocs", "l": ["Un bloc glissé ne reste plus affiché par-dessus l'écran (deuxième doigt, geste interrompu).", "Le bloc Humeur · 7 jours montre bien les 7 jours."]},
   {"v": "1.86", "d": "2026-12-05", "t": "Nouvel accueil en blocs", "l": ["L'accueil devient une grille de blocs de tailles différentes (Prochain, Nuit, Courses, Rappels, Notes, Films, News, Vidéos, Météo…), sous la semaine.", "« Modifier l'accueil » (ou appui long sur un bloc) : glisse les blocs pour les ranger, dans la barre du haut pour les retirer, touche-en un pour sa taille, et « Ajouter un bloc »."]},
   {"v": "1.85", "d": "2026-12-05", "t": "Affiches des films dans la page Notes", "l": ["Page Notes du téléphone : la carte d'une note Films montre 2 affiches au lieu de la liste des titres."]},
   {"v": "1.84", "d": "2026-12-05", "t": "Affiches des films sur PC", "l": ["Sur ordinateur, la carte d'une note Films montre 3 affiches au lieu de la liste des titres, comme sur l'accueil du téléphone."]},
@@ -11339,7 +11340,7 @@ var BT_R = {
     return {a:' data-act="fid-open" data-id="' + h(c._id) + '"', cls:"bt-own", st:"background:" + col + ";color:#fff", lbl:lbl, h:'<span class="bt-row"><span class="bt-chip" style="background:rgba(255,255,255,.22);color:#fff">' + btI("card") + '</span><span>' + bL("Carte", "rgba(255,255,255,.85)") + '<b class="bt-t2 one">' + h(c.name || "") + '</b></span></span>'};
   },
   mood: function(){
-    var cells = []; for (var i = 6; i >= 0; i--){ var di = iso(addDays(today(), -i)), m = moodOf(di), d = parseISO(di); cells.push('<span class="bt-md">' + (m != null ? mdFace(m, 24) : mdEmpty(24)) + '<i>' + h(JOURS[d.getDay()].charAt(0).toUpperCase()) + '</i></span>'); }
+    var cells = []; for (var i = 6; i >= 0; i--){ var di = iso(addDays(today(), -i)), m = moodOf(di), d = parseISO(di); cells.push('<span class="bt-md">' + (m != null ? mdFace(m, 19) : mdEmpty(19)) + '<i>' + h(JOURS[d.getDay()].charAt(0).toUpperCase()) + '</i></span>'); }
     return {a:' data-act="home-go" data-k="bienetre"', cls:"", lbl:"Humeur des 7 derniers jours", h:bL("Humeur · 7 jours") + '<span class="bt-mds">' + cells.join("") + '</span>'};
   },
   jeu: function(){ return {a:' data-act="bt-go" data-h="jeu"', cls:"bt-game", lbl:"La Veille de Forpharos", h:'<span class="bt-row"><span class="bt-chip" style="background:rgba(255,255,255,.16);color:#fff">' + btI("game") + '</span><span><b class="bt-t2 one">La Veille de Forpharos</b><small>Le phare t\'attend</small></span></span>'}; },
@@ -11367,6 +11368,7 @@ function btHTML(){
 function btChrome(){
   var on = !!S.btEdit && (S.view === "accueil" || (pcOn() && S.view === "notes"));
   document.body.classList.toggle("bt-editing", on);
+  if (!on && window.btDragReset) btDragReset();
   var top = document.getElementById("btTop"), foot = document.getElementById("btFoot");
   if (!on){ if (top) top.remove(); if (foot) foot.remove(); return; }
   if (!top){ top = document.createElement("div"); top.id = "btTop"; top.className = "bt-topbar"; document.body.appendChild(top); }
@@ -11390,7 +11392,7 @@ function btAction(act, b){
   var L = btLayout().map(function(x){ return {k:x.k, s:x.s}; }), k = b && b.dataset.k;
   switch (act){
     case "bt-edit": S.btEdit = true; S.btSel = null; render(); try { navigator.vibrate && navigator.vibrate(10); } catch(e){} return true;
-    case "bt-done": S.btEdit = false; S.btSel = null; S.btDraft = null; render(); return true;
+    case "bt-done": if (window.btDragReset) btDragReset(); S.btEdit = false; S.btSel = null; S.btDraft = null; render(); return true;
     case "bt-sel": S.btSel = S.btSel === k ? null : k; render(); return true;
     case "bt-rm": var d = btDef(k); S.btSel = null; btSave(L.filter(function(x){ return x.k !== k; }), "Bloc « " + (d ? d.n : k) + " » retiré."); return true;
     case "bt-size": L.forEach(function(x){ if (x.k === k) x.s = b.dataset.s; }); btSave(L); return true;
@@ -11434,6 +11436,7 @@ function btAction(act, b){
   function end(cancel){
     if (!g) return; var G = g; g = null; clearTimeout(lp); lp = null;
     if (G.raf) cancelAnimationFrame(G.raf);
+    document.querySelectorAll(".bt-ghost").forEach(function(x){ x.remove(); });
     if (!G.drag){ return; }
     sup = Date.now();
     if (G.gh) G.gh.remove();
@@ -11443,6 +11446,7 @@ function btAction(act, b){
   }
   document.addEventListener("pointerdown", function(e){
     if (e.button > 0) return;
+    if (g) return;   /* 1.87 : un glisser est déjà en cours (2e doigt) */
     var t = e.target.closest && e.target.closest("#btGrid .bt-t"); if (!t || (e.target.closest(".bt-x"))) return;
     g = {el:t, k:t.dataset.bt, x0:e.clientX, y0:e.clientY, x:e.clientX, y:e.clientY, drag:false, id:e.pointerId, start:btLayout().map(function(z){ return {k:z.k, s:z.s}; })};
     if (S.btEdit){ lp = setTimeout(function(){ lp = null; if (g && !g.drag && Math.hypot(g.x - g.x0, g.y - g.y0) < 9) startDrag(); }, e.pointerType === "mouse" ? 0 : 170); if (e.pointerType === "mouse") e.preventDefault(); }
@@ -11455,7 +11459,9 @@ function btAction(act, b){
   });
   document.addEventListener("touchmove", function(e){ if (g && g.drag && e.cancelable) e.preventDefault(); }, {passive:false});
   document.addEventListener("pointerup", function(e){ if (g && e.pointerId === g.id) end(false); });
-  document.addEventListener("pointercancel", function(e){ if (g && e.pointerId === g.id && !g.drag) end(true); });
+  document.addEventListener("pointercancel", function(e){ if (g && e.pointerId === g.id){ if (g.drag) g.hot = false; end(!g.drag); } });
+  window.btDragReset = function(){ if (g){ if (g.raf) cancelAnimationFrame(g.raf); clearTimeout(lp); lp = null; g = null; } document.querySelectorAll(".bt-ghost").forEach(function(x){ x.remove(); }); var tb = document.getElementById("btTop"); if (tb) tb.classList.remove("hot"); };
+  document.addEventListener("visibilitychange", function(){ if (document.hidden && g && g.drag) end(false); });
   document.addEventListener("click", function(e){ if (Date.now() - sup < 400 && e.target.closest && e.target.closest("#btGrid")){ e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener("contextmenu", function(e){ if (e.target.closest && e.target.closest("#btGrid .bt-t")) e.preventDefault(); });
 })();
